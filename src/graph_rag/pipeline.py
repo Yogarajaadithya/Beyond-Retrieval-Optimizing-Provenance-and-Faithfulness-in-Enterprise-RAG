@@ -1,0 +1,123 @@
+"""
+pipeline.py — Graph RAG full pipeline.
+Wires together: GraphRetriever → GPT-5.4 answer generation.
+Returns answer with cited sources and provenance.
+"""
+
+import os
+from dataclasses import dataclass, field
+from openai import AzureOpenAI
+from dotenv import load_dotenv
+from .graph_retriever import GraphRetriever, GraphRetrievalResult
+
+load_dotenv()
+
+client = AzureOpenAI(
+    api_key=os.getenv("AZURE_OPENAI_API_KEY"),
+    api_version=os.getenv("AZURE_OPENAI_API_VERSION"),
+    azure_endpoint=os.getenv("AZURE_OPENAI_API_BASE"),
+)
+
+DEPLOYMENT = os.getenv("AZURE_OPENAI_DEPLOYMENT_NAME", "gpt-5.4")
+
+SYSTEM_PROMPT = """You are a helpful assistant answering questions about the University of Michigan Faculty Handbook.
+
+You will be given a question and a list of relevant source excerpts retrieved from a knowledge graph of the handbook.
+Each source is labelled [Source 1], [Source 2], etc. and includes the page number and section.
+
+Instructions:
+- Answer the question thoroughly using ONLY the provided sources.
+- Extract and present ALL relevant details, facts, and specifics available in the sources — do not summarise away useful information.
+- Cite sources inline using [Source N] notation after every claim.
+- If the answer spans multiple sources, cite each one where relevant.
+- If the sources genuinely do not contain enough information to answer, say "I don't have enough information in the provided sources to answer this question."
+- Use bullet points or structured formatting when listing multiple facts or steps.
+"""
+
+ANSWER_PROMPT = """Question: {question}
+
+Sources:
+{context}"""
+
+
+@dataclass
+class GraphRAGResult:
+    """Final result from the Graph RAG pipeline."""
+    query: str
+    answer: str
+    keywords: list[str]
+    sources: list[dict]  # list of source dicts with provenance
+    retrieval: GraphRetrievalResult
+    llm_calls: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+
+
+class GraphRAGPipeline:
+    """End-to-end Graph RAG pipeline: retrieve from Neo4j → generate with GPT-5.4."""
+
+    def __init__(self, top_k: int = 5) -> None:
+        self.retriever = GraphRetriever(top_k=top_k)
+
+    def query(self, question: str) -> GraphRAGResult:
+        """
+        Run full Graph RAG pipeline:
+        1. Retrieve relevant subgraph from Neo4j
+        2. Format context
+        3. Generate answer with GPT-5.4
+        4. Return answer + provenance
+        """
+        # Step 1: Retrieve from knowledge graph
+        retrieval = self.retriever.retrieve(question)
+
+        # Step 2: Generate answer
+        prompt = ANSWER_PROMPT.format(
+            context=retrieval.context_text,
+            question=question,
+        )
+
+        prompt_tokens = 0
+        completion_tokens = 0
+        try:
+            response = client.chat.completions.create(
+                model=DEPLOYMENT,
+                messages=[
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": prompt},
+                ],
+                temperature=0,
+            )
+            answer = response.choices[0].message.content.strip()
+            if response.usage:
+                prompt_tokens     = response.usage.prompt_tokens or 0
+                completion_tokens = response.usage.completion_tokens or 0
+        except Exception as e:
+            answer = f"Error generating answer: {e}"
+
+        # Step 3: Build source list for output
+        sources = []
+        for i, src in enumerate(retrieval.sources, 1):
+            sources.append({
+                "source_num": i,
+                "entity": src.entity_name,
+                "type": src.entity_type,
+                "doc_name": src.doc_name,
+                "page_number": src.page_number,
+                "section": src.section,
+                "text_span": src.text_span,
+                "relationships": src.relationships,
+            })
+
+        return GraphRAGResult(
+            query=question,
+            answer=answer,
+            keywords=retrieval.keywords,
+            sources=sources,
+            retrieval=retrieval,
+            llm_calls=1,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+        )
+
+    def close(self) -> None:
+        self.retriever.close()

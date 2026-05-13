@@ -1,0 +1,26 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Build outputs
+dist/
+build/
+logs/
+*.log
+results/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data files — generated or large (PDFs and LlamaParse / PageIndex / chunk JSONs)
+data/documents/**/*.pdf
+data/documents/**/*.json
+data/pageindex/*.json
+data/processed/*.json
