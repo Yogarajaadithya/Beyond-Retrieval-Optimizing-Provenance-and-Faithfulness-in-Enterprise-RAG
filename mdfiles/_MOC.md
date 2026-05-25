@@ -1,0 +1,182 @@
+# Map of Content — Thesis Knowledge Base
+
+This folder is the **curated, thesis-ready knowledge base** for the project:
+
+> **Beyond Retrieval: Optimizing Provenance and Faithfulness in Enterprise RAG**
+> Master's Thesis · Yogaraja Adithya Somasundar · Supervisor: Prof. Dr. Iftikhar Ahmed
+
+The goal: every concept, decision, finding, and implementation detail that the thesis will need is captured here as atomic, linkable notes. Designed to be pushed to Obsidian later as a personal knowledge graph.
+
+---
+
+## How to navigate this vault
+
+Start here for any task:
+
+| If you're writing… | Go to… |
+|---|---|
+| The **Methodology** chapter | [[01-concepts]] + [[02-decisions]] |
+| The **Implementation** chapter | [[04-implementation]] |
+| The **Findings / Evaluation** chapter | [[03-findings]] |
+| The **Related Work** chapter | [[05-research]] + [[06-citations]] |
+| The **Limitations** chapter | concept notes tagged with `#limitation` |
+| Trying to **debug something** | [[07-log]] for chronological context |
+| **Citing a paper** | [[06-citations]] — one file per paper, BibTeX-ready |
+| **Recalling a decision** | [[02-decisions]] — dated ADR-style records |
+
+---
+
+## Folder map
+
+### `01-concepts/` — Atomic, reusable knowledge units
+
+The heart of the vault. Every important *thing* in the thesis gets its own note here. These are the most-linked notes — everything else references them via `[[wikilinks]]`.
+
+Examples: [[Vector-RAG-Paradigm]], [[Graph-RAG-Paradigm]], [[PageIndex-Paradigm]], [[Provenance-Collapse]], [[Body-Text-Rule-Limitation]], [[Graph-RAG-Keyword-Brittleness]], [[Test-Dataset-Pilot]], [[Query-Archetype-Taxonomy]], [[Citation-Faithfulness-Grading]], [[Graph-RAG-Pillar-1-Lucene-BM25]], [[Graph-RAG-Pillar-4-PPR]], [[Graph-RAG-Pillar-5-Chunk-Direct]], [[Graph-RAG-Pillar-9-Observability]].
+
+**Write convention**: TitleCase-Hyphenated.md. Each note opens with a 1–2 sentence definition, then "How we use it" (linking to implementation), then "Why it matters" (linking to thesis claims).
+
+### `02-decisions/` — Architectural decision records (ADR-style)
+
+Every significant choice that shaped the project. Dated, chronological. Each captures: context, decision, alternatives considered, consequences, status.
+
+Examples: [[2026-04-14_use-llamaparse-for-provenance]], [[2026-05-11_thesis-multidoc-database]], [[2026-05-13_lexical-graph-rework-option-b]], [[2026-05-18_pageindex-doc-description-routing]], [[2026-05-20_test-dataset-pilot-design-adr]], [[2026-05-25_defer-pillar-7-hybrid-retriever]].
+
+**Write convention**: `YYYY-MM-DD_kebab-case.md`.
+
+### `03-findings/` — Empirical results (citable in the thesis)
+
+Concrete experimental observations. Each finding is dated and includes: what was tested, what was observed, what it means.
+
+Examples: [[2026-05-11_six-paradigm-failure-modes]], [[2026-05-13_2-3-vote-query-failure-trace]], [[2026-05-13_doc-3-ingested-across-all-3-modes]], [[2026-05-14_three-paradigm-2-3-vote-comparison]], [[2026-05-14_option-b-lexical-graph-rework-success]], [[2026-05-18_pageindex-four-problems-classified]], [[2026-05-20_pilot-launched-graph-rag-retrieval-bug-confirmed]], [[2026-05-25_pillar-1-bm25-implemented-verified]].
+
+**Headline result so far**: the corpus is at 12 docs across all 3 modes (2026-05-20); the [[Test-Dataset-Pilot|14-question pilot]] launched and immediately surfaced [[Graph-RAG-Keyword-Brittleness]] — a fixable retrieval bug previously misdiagnosed as a paradigm limitation. Awaiting [[Graph-RAG-Round-3-Research-2026-05-20]] to ground the fix on canonical production patterns.
+
+**Write convention**: `YYYY-MM-DD_kebab-case.md`.
+
+### `04-implementation/` — What was built, code-anchored
+
+One note per major code component, anchored to the actual file paths. The Implementation chapter writes itself from these.
+
+Examples: [[Normal-RAG-Pipeline]], [[Graph-RAG-Pipeline]], [[PageIndex-Pipeline]], [[Citation-Validator-G-Y-R]], [[Entity-Extractor]].
+
+**Write convention**: TitleCase-Hyphenated.md, mirrors naming of the code module it describes.
+
+### `05-research/` — External research summaries
+
+Deep research transcripts + summary notes. Cross-references the raw transcripts in `docs/`.
+
+Examples: [[Graph-RAG-At-Scale-Research-2026-05-13]], [[Body-Text-Rule-Extraction-Research-2026-05-13]], [[PageIndex-At-Scale-Research-2026-05-18]], [[PageIndex-Router-Split-Research-2026-05-20]], [[Graph-RAG-Round-3-Research-2026-05-20]] (pending).
+
+### `06-citations/` — One paper per file, bibliography-ready
+
+Each cited paper has its own note with: BibTeX entry, 1-paragraph summary, what the paper claims, what our thesis cites it for. Assembling the bibliography becomes mechanical.
+
+Examples: [[Edge-2024-GraphRAG]], [[Chung-2026-GraphCompliance]], [[Horner-2025-Legal-Formalization]], [[Niklaus-2018-OpenIE-Survey]].
+
+**Write convention**: `FirstAuthor-Year-ShortTitle.md`.
+
+### `07-log/` — Session diary (chronological)
+
+Process narrative — what happened when, in plain English. Least-linked of the folders, but valuable for reconstructing the work timeline if needed.
+
+Examples: [[2026-05-11_multi-doc-foundation]], [[2026-05-13_failure-discovery]].
+
+**Write convention**: `YYYY-MM-DD_kebab-case.md`.
+
+### `08-thesis-drafts/` — Actual chapter WIP
+
+Skeletons for now. Filled in by synthesizing the other folders.
+
+Convention: `01-Introduction.md`, `02-Related-Work.md`, etc. — numbered for chapter order.
+
+---
+
+## Cross-linking conventions
+
+- **Atomic notes link liberally**: `[[Provenance-Collapse]]`, `[[Edge-2024-GraphRAG]]`, etc.
+- **Decisions and findings link to concepts**: each decision references the concepts it affects
+- **Implementation notes link to concepts**: "This implements [[Per-Doc-Diversification]]"
+- **Citations link from concepts**: "See [[Edge-2024-GraphRAG]] for the canonical Microsoft approach"
+- **Findings cite citations**: "This finding aligns with [[Niklaus-2018-OpenIE-Survey]]"
+
+In Obsidian, this produces a rich knowledge graph where everything connects through concepts and citations.
+
+---
+
+## Tags (for cross-cutting concerns)
+
+Use these tags consistently:
+
+| Tag | Use for |
+|---|---|
+| `#paradigm-limitation` | Concepts that document a fundamental limitation of a paradigm |
+| `#engineering-bug` | Concepts/findings that are implementation-specific bugs |
+| `#thesis-finding` | Findings that should appear in the thesis Evaluation/Findings chapter |
+| `#decision` | Tags on concept notes that reference a decision |
+| `#provenance` | Notes related to provenance tracking (a core thesis theme) |
+| `#multi-doc` | Notes specific to the multi-doc upgrade |
+| `#future-work` | Items deferred to thesis Future Work section |
+
+---
+
+## Source-of-truth relationship to other docs
+
+This `mdfiles/` vault is the **curated synthesis** for thesis writing. Other docs serve different purposes:
+
+| File / folder | Purpose | Relationship to mdfiles |
+|---|---|---|
+| `CLAUDE.md` | Project context for AI assistants — stable architectural picture | Source for [[Vector-RAG-Paradigm]], [[Graph-RAG-Paradigm]], etc. |
+| `upgrade.md` | Granular execution log — every step recorded | Source for `07-log/` and many findings/decisions |
+| `memory.md` | Quick-reference infrastructure notes | Source for concrete details (DB names, ports, etc.) |
+| `to-do.md` | Open pending tasks | Source for `#future-work` items |
+| `docs/data_flow.md` | Architecture diagram | Linked from `04-implementation/` notes |
+| `docs/research_*.md` | Raw deep research transcripts | Summarized in `05-research/`, citations split into `06-citations/` |
+| `guidelines_claude.md` | Coding behavior rules | Not in mdfiles — operational, not thesis content |
+
+**These source files are kept intact** — the user maintains them manually. `mdfiles/` curates from them.
+
+---
+
+## Evolution Timeline (the change-history arc)
+
+The thesis has one major architectural evolution story so far — the Graph RAG schema. Read [[Graph-RAG-Schema-Evolution]] for the full linear narrative. Compact arc:
+
+| Phase | What | Note |
+|---|---|---|
+| 0 | Single-doc entity-property schema (`thesis123`) — worked, latent bug invisible | [[2026-04-14_use-llamaparse-for-provenance]] |
+| 1 | Multi-doc, same schema (`thesis-multidoc`) — [[Provenance-Collapse]] becomes active | [[2026-05-11_professor-corrections-corpus-and-archetypes]] |
+| 2 | The concrete failure: 2/3-vote query returns "I don't have enough information" | [[2026-05-13_2-3-vote-query-failure-trace]] |
+| 3 | First decision: skip the rework, document as paradigm finding | [[2026-05-11_skip-graph-rag-schema-rework]] (superseded) |
+| 4 | Deep research: failure is HALF engineering bug + HALF paradigm limitation | [[Graph-RAG-At-Scale-Research-2026-05-13]] |
+| 5 | Reversal: adopt the canonical lexical-graph schema (Option B) | [[2026-05-13_lexical-graph-rework-option-b]] |
+| 6 | Implemented + verified (`thesis-mdv2`) — Graph RAG now succeeds on the 2/3-vote query | [[2026-05-14_option-b-lexical-graph-rework-success]] |
+| 7 | What seemed to remain: [[Body-Text-Rule-Limitation]] — the legitimate, citation-backed paradigm finding | [[Body-Text-Rule-Extraction-Research-2026-05-13]] |
+| 8 | 12-doc corpus completed (2026-05-20). The [[Test-Dataset-Pilot|14-question pilot]] launches → live-tested → systematic Graph-RAG failures surface on shared-entity / cross-doc questions | [[2026-05-20_test-dataset-pilot-design-adr]] |
+| 9 | Cypher diagnostic reclassifies the failures: F1/F2 are **retrieval-rank implementation bugs** under one-dominant-doc conditions (FH = 60 % of all entities), NOT paradigm limitations. Extraction + schema confirmed fine | [[2026-05-20_pilot-launched-graph-rag-retrieval-bug-confirmed]] · [[Graph-RAG-Keyword-Brittleness]] |
+| 10 | Round-3 Deep Research issued (Neo4j-focused, bug-grounded). Implementation deferred until research returns | [[Graph-RAG-Round-3-Research-2026-05-20]] (pending) |
+| 11 | **2026-05-25 — Round-3 returned + Pillar 1 (Lucene BM25 on Entity.name + Chunk.text) implemented & verified ✅.** F1 + most of F2 resolved by a single Cypher change. All three previously-failing pilot questions (Q-3.2, Q-5.1, Q-5.2) now produce correct, fully-cited answers. Q-1.1 still abstains as predicted — that question tests F3 (Body-Text-Rule-Limitation, paradigm-level) | [[Graph-RAG-Round-3-Research-2026-05-20]] (filled) · [[2026-05-25_pillar-1-bm25-implemented-verified]] |
+| 12 | **2026-05-25 (same session) — Pillar 2 (score-mass per-doc cap) attempted, REGRESSED at 12-doc scale, REVERTED ⚖️.** The 40 % cap forced too much cross-doc diversity at our small-corpus scale, pulling in off-topic Climate Action sources and regressing Q-5.1 back toward abstention. Code preserved for re-enable at 100+ doc scale. Matches the research's own caveat: "likely overkill at 12-doc scale once IDF is doing the heavy lifting." Scale-specific empirical finding worth recording | [[2026-05-25_pillar-1-bm25-implemented-verified]] (Pillar 2 section) |
+| 13 | **2026-05-25 (same session, PM) — Pillar 1.5 (acronym-aware keyword extraction) ✅.** Detect uppercase 2–6 char tokens case-sensitively in the original-case query, strip plural-s, prepend to keyword list. Closes the `"ICOIs"` (plural) vs `"ICOI Committee"` (Lucene `StandardAnalyzer` indexes singular) tokenization mismatch. Pilot abstentions 9/14 → 5/14 (Q-2.1, Q-2.2, Q-4.1, Q-5.1 fixed) | [[2026-05-25_pillar-1-bm25-implemented-verified]] (Pillar 1.5 section) |
+| 14 | **2026-05-25 (same session, PM) — Pillar 4 (Personalized PageRank) BLOCKED 🚫.** Probed Neo4j: `CALL gds.list() → ProcedureNotFound`. Graph Data Science library not installed in `thesis-mdv2`. Pillar 4 requires manual install via Neo4j Desktop → Plugins → GDS Library → Install → restart. Spec estimate ~3 hrs once unblocked | [[2026-05-25_pillar-1-bm25-implemented-verified]] (Pillar 4 blocker note) |
+| 15 | **2026-05-25 (same session, PM) — Pillar 5.2 + 5.3 (chunk tagging + question-class boosting) ✅.** Tagged 63 chunks `has_deadline` and 203 `has_modal` via Python regex. Added `_classify_question(query)` + `search_chunks_by_keywords(... require_any_tag)` chunk-direct retrieval path. **Q-1.1 (the canonical F3 24-hour rule case) now answered correctly** — "must be reported within 24 hours" with exact citation to SPG 601.33 §D. F3 split into two grades: F3-tagged (fixed by Pillar 5) vs F3-untagged (remaining paradigm limitation) | [[2026-05-25_pillar-1-bm25-implemented-verified]] (Pillar 5 section) · [[Body-Text-Rule-Limitation]] |
+| 16 | **2026-05-25 (same session, evening) — Pillar 4 (Personalized PageRank, GDS 2.27.0) implemented & verified ✅.** User installed Neo4j GDS plugin → blocker resolved. Added `_ensure_ppr_projection()` + `search_by_ppr(seed_names, …)` to graph_store (lazy projection of `:Entity`-`:RELATES_TO`, 6381 nodes / 6729 edges, UNDIRECTED). Added `_rrf_fuse(bm25, ppr, k=60)` and wired into `retrieve()`: PPR seeded on top-5 BM25 entities, RRF-fused. **Q-3.2 — the long-standing relational failure case — now answers correctly** ("ICOI Committee makes the determination and recommendation..."). Q-7.2 (predicted should_abstain) now correctly abstains. Correct abstentions 1→2, unexpected abstentions 3→2 | [[2026-05-25_pillar-1-bm25-implemented-verified]] (Pillar 4 IMPLEMENTED section) |
+| 17 | **2026-05-25 (same session, evening) — Abstention heuristic refined; clean pilot reads ✅.** Replaced substring-match `detect_abstain()` with a 2-condition rule (opens-with-refusal OR no-`[Source N]`-citation). Effect on Pillar-4-active pilot: total abstentions 5/14 → **3/14**; correct abstentions **2/2 perfect**; unexpected abstentions **3 → 0**. True system performance: 11/14 answered, 2/2 unanswerable refused, 1 likely_fail correctly identified | [[2026-05-25_pillar-1-bm25-implemented-verified]] (Refined heuristic section) |
+| 18 | **2026-05-25 (same session, evening) — Pillar 9 (Observability + Answer-stage validation) ✅.** Directly addresses the professor's "logging — what the model did, the steps" requirement. Added `GraphRetrievalResult.trace: dict` populated under env var `GRAPH_RAG_TRACE=1` (off by default, zero production overhead) capturing per-pillar intermediates: keywords, chunk_direct_tags/top, bm25_top, ppr_seeds+top, rrf_top, final_sources, per-phase timings_ms. New module `src/graph_rag/trace_logger.py` writes per-query JSON to `logs/graph_rag/` plus `validate_answer_citations()` reporting citations_count, unique_sources_cited, all_citations_valid, uncited_sources, citation_coverage. Verified end-to-end on Q-3.2 (citation_coverage=0.4, PPR=62ms of 71ms total) | [[2026-05-25_pillar-1-bm25-implemented-verified]] (Pillar 9 section) |
+| 19 | **2026-05-25 (same session) — Pillar 7 (Hybrid Retriever, Normal + Graph fusion) DEFERRED 📌.** User confirmed Graph RAG must remain vectorless. Audit confirmed no merge happened across all of today's pillars — Lucene BM25, GDS PageRank, regex tagging, RRF are all sparse/structural. Pillar 7 is the only place a Normal+Graph fusion would live and explicitly breaks the vectorless invariant. Decision: defer to end-of-project; revisit only if pilot scale-up reveals a question class where neither paradigm wins alone. Spec preserved; primitives (`_rrf_fuse`) ready for reuse if un-deferred later | [[2026-05-25_defer-pillar-7-hybrid-retriever]] |
+
+A second arc is now opening — the **PageIndex multi-doc evolution**. Compact arc so far:
+
+| Phase | What | Note |
+|---|---|---|
+| 0 | Vanilla PageIndex: one tree per pipeline, single-doc | [[PageIndex-Paradigm]] |
+| 1 | Multi-tree routing extension (first-node-summary router + naive concat) | [[Multi-Tree-Routing]] |
+| 2 | Diagnostic re-run surfaces 4 problems (P1 routing, P2 latency, P3 no cross-doc, P4 granularity) | [[2026-05-11_diagnostic-suite-fixes]] |
+| 3 | Deep research + code check: P1 bug, P2 re-diagnosed (already one-shot ⇒ collapses into P4), P3 paradigm-inherent, P4 mini-contribution | [[PageIndex-At-Scale-Research-2026-05-18]] · [[2026-05-18_pageindex-four-problems-classified]] |
+| 4 | P1 fixed & verified (2-step: description-only insufficient → description + TOC-titles); P2/P3/P4 **deferred to project wrap-up** per user 2026-05-20 (Round 2 research strengthened the case for pipeline split + 2-stage hierarchical selection but blocks on a second Azure model deployment) | [[2026-05-18_pageindex-doc-description-routing]] · [[2026-05-18_pageindex-four-problems-classified]] · [[PageIndex-Router-Split-Research-2026-05-20]] |
+
+When future evolution stories accumulate (extraction-prompt evolution, chunking evolution, etc.), add them here and consider promoting to a dedicated `09-history/` folder.
+
+---
+
+## Last reviewed: 2026-05-25

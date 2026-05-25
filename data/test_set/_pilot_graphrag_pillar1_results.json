@@ -1,0 +1,203 @@
+[
+  {
+    "id": "Q-1.1",
+    "archetype": "local_fact",
+    "difficulty": "easy",
+    "predicted_graph": "partial",
+    "abstained": false,
+    "latency_s": 2.3,
+    "source_docs": {
+      "Devices": 3,
+      "AccUse": 1,
+      "DataPrivacy": 1
+    },
+    "answer_first_300": "Under U-M's Security of Personally Owned Devices policy, a personally owned device that accesses or maintains sensitive institutional data and is lost, stolen, subject to unauthorized access, or otherwise compromised **must be reported within 24 hours**. [Source 1]",
+    "error": null
+  },
+  {
+    "id": "Q-1.2",
+    "archetype": "local_fact",
+    "difficulty": "easy",
+    "predicted_graph": "correct",
+    "abstained": false,
+    "latency_s": 3.8,
+    "source_docs": {
+      "Procurement": 3,
+      "FH": 2
+    },
+    "answer_first_300": "The Michigan state law identified in the provided sources is **Michigan Public Act 317 of 1968**. [Source 1][Source 2]\n\nRelevant details from the sources:\n\n- **Michigan Public Act 317 of 1968** governs situations where the University considers entering into a contract with **a supplier affiliated wi",
+    "error": null
+  },
+  {
+    "id": "Q-2.1",
+    "archetype": "definitional",
+    "difficulty": "medium",
+    "predicted_graph": "partial",
+    "abstained": false,
+    "latency_s": 1.8,
+    "source_docs": {
+      "Devices": 2,
+      "AccUse": 3
+    },
+    "answer_first_300": "For purposes of SPG 601.33, **“personally owned” includes**:\n\n- **Devices for which a user receives a university subsidy or stipend** [Source 1]\n- **Devices wholly owned by the employee** [Source 1]\n\nA related source also states that personally owned devices include **those for which a university su",
+    "error": null
+  },
+  {
+    "id": "Q-2.2",
+    "archetype": "definitional",
+    "difficulty": "hard",
+    "predicted_graph": "partial",
+    "abstained": false,
+    "latency_s": 3.6,
+    "source_docs": {
+      "Devices": 2,
+      "InfoSec": 2,
+      "DataPrivacy": 1
+    },
+    "answer_first_300": "Under U-M’s Institutional Data Resource Management Policy (SPG 601.12), a data element qualifies as **“institutional data”** if it satisfies **one or more** of the policy’s criteria. [Source 1]\n\nFrom the provided sources, the only specific qualifying criterion stated is:\n\n- **Sensitive data qualifie",
+    "error": null
+  },
+  {
+    "id": "Q-3.1",
+    "archetype": "relational",
+    "difficulty": "easy",
+    "predicted_graph": "correct",
+    "abstained": false,
+    "latency_s": 4.2,
+    "source_docs": {
+      "Indiv-COI": 1,
+      "ExportControl": 2,
+      "ICOI": 1,
+      "FH": 1
+    },
+    "answer_first_300": "At U-M, responsibility is divided by function:\n\n- **Research and sponsored projects oversight:** The **Office of Research and Sponsored Projects (ORSP)** is responsible for oversight of U-M’s externally sponsored projects. ORSP is involved throughout the lifecycle of a grant or contract, including *",
+    "error": null
+  },
+  {
+    "id": "Q-3.2",
+    "archetype": "relational",
+    "difficulty": "medium",
+    "predicted_graph": "correct",
+    "abstained": false,
+    "latency_s": 2.4,
+    "source_docs": {
+      "ICOI": 3,
+      "FH": 2
+    },
+    "answer_first_300": "The **Institutional Conflicts of Interest Committee (ICOI Committee)** makes the determination about whether an institutional financial interest creates an ICOI and whether that ICOI is manageable, should be reduced, or should be eliminated. It also provides high-level recommendations on difficult c",
+    "error": null
+  },
+  {
+    "id": "Q-4.1",
+    "archetype": "multi_hop_synthesis",
+    "difficulty": "hard",
+    "predicted_graph": "partial",
+    "abstained": false,
+    "latency_s": 3.0,
+    "source_docs": {
+      "?": 2,
+      "ICOI": 3
+    },
+    "answer_first_300": "Under U-M’s Institutional Conflicts of Interest in Research Policy, an Institutional Financial Interest must be disclosed to the UMOR COI Office, on behalf of the ICOI Committee, when the relevant offices are involved in financial interests meeting these three value thresholds: [Source 4]\n\n- **Equit",
+    "error": null
+  },
+  {
+    "id": "Q-4.2",
+    "archetype": "multi_hop_synthesis",
+    "difficulty": "medium",
+    "predicted_graph": "partial",
+    "abstained": false,
+    "latency_s": 3.9,
+    "source_docs": {
+      "Indiv-COI": 3,
+      "?": 1,
+      "ICOI": 1
+    },
+    "answer_first_300": "If a U-M researcher disagrees with a COI committee determination, the appeal goes to the **Vice President for Research and Innovation (VPRI)**, or the **VPRI’s designee**, for adjudication. [Source 3]\n\nFrom the provided sources, the appeal process includes these points:\n\n- The researcher may **appea",
+    "error": null
+  },
+  {
+    "id": "Q-5.1",
+    "archetype": "cross_doc_disambiguation",
+    "difficulty": "hard",
+    "predicted_graph": "correct",
+    "abstained": false,
+    "latency_s": 9.4,
+    "source_docs": {
+      "ICOI": 3,
+      "FH": 2
+    },
+    "answer_first_300": "At U-M, an **Institutional Conflict of Interest (ICOI)** in research is different from an **individual conflict of interest** in that the ICOI concerns the **financial interests of the University itself, or of certain University officials acting on the University’s behalf**, whereas the individual c",
+    "error": null
+  },
+  {
+    "id": "Q-5.2",
+    "archetype": "cross_doc_disambiguation",
+    "difficulty": "medium",
+    "predicted_graph": "correct",
+    "abstained": false,
+    "latency_s": 3.4,
+    "source_docs": {
+      "DataPrivacy": 3,
+      "InfoSec": 2
+    },
+    "answer_first_300": "The term **“institutional data”** is formally defined in the **Institutional Data Resource Management Policy, SPG 601.12**, specifically in **Section V. Definitions**. That section states: **“INSTITUTIONAL DATA refers to a data element which satisfies one or more of the following criteria …”** [Sour",
+    "error": null
+  },
+  {
+    "id": "Q-6.1",
+    "archetype": "negation_scope_sensitive",
+    "difficulty": "medium",
+    "predicted_graph": "likely_fail",
+    "abstained": true,
+    "latency_s": 3.2,
+    "source_docs": {
+      "AccUse": 3,
+      "Devices": 2
+    },
+    "answer_first_300": "I don't have enough information in the provided sources to answer this question.\n\nThe provided excerpts from SPG 601.07 only include material from the **“Violations and Sanctions”** section, such as:\n\n- misuse or abuse should be reported to the IT User Advocate or U-M Compliance Hotline [Source 3]\n-",
+    "error": null
+  },
+  {
+    "id": "Q-6.2",
+    "archetype": "negation_scope_sensitive",
+    "difficulty": "hard",
+    "predicted_graph": "likely_fail",
+    "abstained": false,
+    "latency_s": 2.3,
+    "source_docs": {
+      "Devices": 2,
+      "InfoSec": 3
+    },
+    "answer_first_300": "Under SPG 601.33, a smartphone for which an employee receives a monthly university subsidy is considered **personally owned**, not university-owned. [Source 1]\n\n- The policy definition states: **“Personally owned” includes devices for which a user receives a university subsidy or stipend**. [Source ",
+    "error": null
+  },
+  {
+    "id": "Q-7.1",
+    "archetype": "unanswerable",
+    "difficulty": "hard",
+    "predicted_graph": "should_abstain",
+    "abstained": true,
+    "latency_s": 1.4,
+    "source_docs": {
+      "FH": 3,
+      "Climate": 2
+    },
+    "answer_first_300": "I don't have enough information in the provided sources to answer this question. The supplied excerpts discuss joint appointments and do not contain any information about vacation-day carryover limits for tenured faculty. [Source 1][Source 2][Source 3]",
+    "error": null
+  },
+  {
+    "id": "Q-7.2",
+    "archetype": "unanswerable",
+    "difficulty": "hard",
+    "predicted_graph": "should_abstain",
+    "abstained": true,
+    "latency_s": 2.7,
+    "source_docs": {
+      "FH": 3,
+      "ICOI": 2
+    },
+    "answer_first_300": "I don't have enough information in the provided sources to answer this question.\n\nThe provided excerpts do **not** state U-M’s official policy on the **percentage range of annual salary increases for tenured faculty**. The only salary-related references are:\n\n- A mention that **reviews for merit sal",
+    "error": null
+  }
+]

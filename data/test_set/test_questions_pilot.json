@@ -1,0 +1,304 @@
+{
+  "metadata": {
+    "version": "pilot-v1",
+    "created": "2026-05-20",
+    "author": "Claude Code (grounded in LlamaParse JSON; verbatim_source_text byte-verified against data/documents/Doc_*/*.json)",
+    "purpose": "14-question pilot to validate the test-dataset template/format before scaling to 100+ questions. Reviewed by user before scale-up.",
+    "schema": {
+      "id": "Q-N.M format (archetype.position)",
+      "archetype": "one of 7 paradigm-hypothesis archetypes from Query-Archetype-Taxonomy",
+      "question": "natural-language query",
+      "expected_answer": "ground-truth answer derivable from verbatim_source_text",
+      "source": "{doc_name (= LlamaParse JSON stem, matches Qdrant payload + Neo4j :Document.doc_name), page_number (LlamaParse field), section (nearest preceding heading.value)}",
+      "verbatim_source_text": "byte-exact value field from the LlamaParse JSON item that supports the answer; cite-able and verifiable",
+      "difficulty": "easy | medium | hard",
+      "paradigm_predictions": "per-mode prediction of {correct | partial | likely_fail | should_abstain}",
+      "rationale": "1-2 sentences on what paradigm hypothesis this question tests"
+    },
+    "archetypes_covered": [
+      "1. Local fact (predicted: Vector RAG wins)",
+      "2. Definitional (predicted: Vector RAG wins)",
+      "3. Relational (predicted: Graph RAG wins)",
+      "4. Multi-hop synthesis (predicted: PageIndex wins)",
+      "5. Cross-doc disambiguation (predicted: Graph or PageIndex wins)",
+      "6. Negation / scope-sensitive (predicted: all struggle, especially Graph due to Body-Text-Rule-Limitation)",
+      "7. Unanswerable (predicted: all abstain; abstention rate is the metric)"
+    ],
+    "docs_used": [
+      "Procurement Policy — Procurement General Policies and Procedures",
+      "Acceptable Use Policy — Responsible Use of Information Resources SPG 601.07",
+      "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+      "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+      "Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+      "Data Privacy, Data Protection Policy — Institutional Data Resource Management Policy SPG 601.12"
+    ]
+  },
+  "questions": [
+    {
+      "id": "Q-1.1",
+      "archetype": "local_fact",
+      "question": "Within how many hours must a lost, stolen, or compromised personally owned device that accesses sensitive institutional data be reported under U-M's Security of Personally Owned Devices policy?",
+      "expected_answer": "Within 24 hours, per SPG 601.25 (Information Security Incident Reporting Policy).",
+      "source": {
+        "doc_name": "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+        "page_number": 1,
+        "section": "II. Policy → D. Incident Reporting"
+      },
+      "verbatim_source_text": "Personally owned devices that access or maintain sensitive institutional data and that are lost, stolen, have been subject to unauthorized access, or otherwise compromised must be reported within 24 hours per SPG 601.25, Information Security Incident Reporting Policy.",
+      "difficulty": "easy",
+      "paradigm_predictions": {
+        "normal": "correct",
+        "graph": "partial",
+        "pageindex": "correct"
+      },
+      "rationale": "Single-paragraph local fact with a specific numeric value (24 hours); dense embedding should match the exact paragraph (Vector wins). Graph RAG may have extracted '24 hours' but is less likely to attach it to the right entity relationship."
+    },
+    {
+      "id": "Q-1.2",
+      "archetype": "local_fact",
+      "question": "Which Michigan state law governs conflicts of interest when the University enters a contract with a supplier affiliated with a university employee?",
+      "expected_answer": "Michigan Public Act 317 of 1968 (also called the Michigan Contracts of Public Servants with Public Entities statute).",
+      "source": {
+        "doc_name": "Procurement Policy — Procurement General Policies and Procedures",
+        "page_number": 4,
+        "section": "IV. ETHICAL CONDUCT → A. CONFLICTS OF INTEREST"
+      },
+      "verbatim_source_text": "Michigan Public Act 317 of 1968 (...) prohibits university employees from soliciting, negotiating, renegotiating, approving or otherwise representing the university or the supplier affiliated with the university employee in transactions. In accordance with Michigan Public Act 317 of 1968, the university may not enter into a contract with any supplier affiliated with a university employee without first disclosing certain information to the Regents and receiving approval via a 2/3 vote of the Board of Regents.",
+      "difficulty": "easy",
+      "paradigm_predictions": {
+        "normal": "correct",
+        "graph": "correct",
+        "pageindex": "correct"
+      },
+      "rationale": "Single named-entity fact; PA 317 of 1968 is also cross-referenced in the Institutional COI Policy (Doc 6, p2 §2.A), so Graph RAG should have this as a clean entity tied to the Procurement context. Vector embedding matches the dense conflict-of-interest paragraph."
+    },
+    {
+      "id": "Q-2.1",
+      "archetype": "definitional",
+      "question": "For the purposes of SPG 601.33 (Security of Personally Owned Devices), what does the term 'personally owned' include?",
+      "expected_answer": "Devices for which a user receives a university subsidy or stipend, as well as those wholly owned by the employee.",
+      "source": {
+        "doc_name": "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+        "page_number": 2,
+        "section": "IV. Definitions"
+      },
+      "verbatim_source_text": "Personally owned: For purposes of this SPG, personally owned includes devices for which a user receives a university subsidy or stipend as well as those wholly owned by the employee.",
+      "difficulty": "medium",
+      "paradigm_predictions": {
+        "normal": "correct",
+        "graph": "partial",
+        "pageindex": "correct"
+      },
+      "rationale": "Definitional question with semantic match to the 'Definitions' section. The key nuance — that subsidy-receiving devices count as personally owned — is what makes this a real definition question rather than common-sense inference."
+    },
+    {
+      "id": "Q-2.2",
+      "archetype": "definitional",
+      "question": "Under U-M's Institutional Data Resource Management Policy (SPG 601.12), what makes a data element qualify as 'institutional data'?",
+      "expected_answer": "A data element that satisfies one or more of these six criteria: (1) relevant to planning, managing, operating, controlling, or auditing administrative functions of an administrative or academic unit; (2) created, received, maintained, or transmitted as a result of educational, clinical, research, or patient care activities; (3) generally referenced or required for use by more than one organizational unit; (4) included in an official University administrative report; (5) used to derive an element that meets the criteria above; (6) generated by a University workforce member or agent using any of the above data.",
+      "source": {
+        "doc_name": "Data Privacy, Data Protection Policy — Institutional Data Resource Management Policy SPG 601.12",
+        "page_number": 2,
+        "section": "V. DEFINITIONS"
+      },
+      "verbatim_source_text": "INSTITUTIONAL DATA refers to a data element which satisfies one or more of the following criteria: It is relevant to planning, managing, operating, controlling, or auditing administrative functions of an administrative or academic unit of the University; It is created, received, maintained, or transmitted as a result of educational, clinical, research or patient care activities; It is generally referenced or required for use by more than one organizational unit; It is included in an official University administrative report; It is used to derive an element that meets the criteria above; It is generated by a University workforce member or agent using any of the above data.",
+      "difficulty": "hard",
+      "paradigm_predictions": {
+        "normal": "correct",
+        "graph": "partial",
+        "pageindex": "correct"
+      },
+      "rationale": "Multi-clause disjunctive definition (six criteria). Vector should embed-match the V. DEFINITIONS section; PageIndex navigates straight to it. Graph RAG struggles with multi-part disjunctive definitions since they don't lift cleanly into (subject, predicate, object) triples."
+    },
+    {
+      "id": "Q-3.1",
+      "archetype": "relational",
+      "question": "Which institutional official is responsible for oversight of research, sponsored projects, and technology transfer agreements at U-M?",
+      "expected_answer": "The Vice President for Research and Innovation (VPRI).",
+      "source": {
+        "doc_name": "Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+        "page_number": 1,
+        "section": "I. Policy Statement"
+      },
+      "verbatim_source_text": "The Vice President for Research and Innovation (VPRI) is the designated institutional official responsible for oversight of research, sponsored projects, and technology transfer agreements.",
+      "difficulty": "easy",
+      "paradigm_predictions": {
+        "normal": "correct",
+        "graph": "correct",
+        "pageindex": "correct"
+      },
+      "rationale": "Pure entity-role relationship: VPRI → responsible_for → research/sponsored projects/tech transfer. Graph RAG's natural strength; Vector also strong since this is a single declarative paragraph."
+    },
+    {
+      "id": "Q-3.2",
+      "archetype": "relational",
+      "question": "Which committee makes final recommendations on Institutional Conflicts of Interest (ICOIs) at U-M, and to whom does it report those recommendations?",
+      "expected_answer": "The Institutional Conflict of Interest Committee (ICOI Committee) recommends disposition of cases; it reports to the President of the University, who holds final authority and makes the final institutional decision (or designates someone to do so).",
+      "source": {
+        "doc_name": "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+        "page_number": 7,
+        "section": "7. FINAL DECISION AUTHORITY"
+      },
+      "verbatim_source_text": "The ICOI Committee will recommend disposition of cases brought to its attention to the President. The President, or his/her designee, shall make the final institutional decision.",
+      "difficulty": "medium",
+      "paradigm_predictions": {
+        "normal": "partial",
+        "graph": "correct",
+        "pageindex": "correct"
+      },
+      "rationale": "Multi-entity relationship: ICOI Committee → reports_to → President of the University. Graph RAG should win because both entities and the recommend/report relationship are first-class. Vector may retrieve §7 but the broader institutional framing is on page 1."
+    },
+    {
+      "id": "Q-4.1",
+      "archetype": "multi_hop_synthesis",
+      "question": "What are the three financial-value thresholds that trigger an Institutional Financial Interest disclosure under U-M's ICOI Policy?",
+      "expected_answer": "(1) Technology Transfer Licensing Agreements with payments equal to or greater than $100,000 in the 12-month period immediately preceding the definitive research agreement; (2) Publicly-traded equity holdings exceeding $100,000 in value in a company that is a research sponsor or that manufactures, markets, or licenses U-M technology; (3) Gifts from sponsors exceeding $1,000,000 in total value over a five-year period.",
+      "source": {
+        "doc_name": "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+        "page_number": 3,
+        "section": "3. DEFINITIONS → C. Institutional Financial Interests"
+      },
+      "verbatim_source_text": "Interests under Technology Transfer Licensing Agreements: Payments... resulting from technology transfer licensing, that, if the arrangements are equal to or greater than $100,000 in the twelve-month period immediately preceding the definitive agreement covering the research in question. [...] Publicly-traded equity: University held ownership interests exceeding $100,000 in value, in a publicly-traded company resulting from the transfer of University technology... [...] Gifts from sponsors: Gifts (including gifts in kind) to the University exceeding $1,000,000 in total value (over a five-year period) from a potential commercial sponsor of research...",
+      "difficulty": "hard",
+      "paradigm_predictions": {
+        "normal": "partial",
+        "graph": "partial",
+        "pageindex": "correct"
+      },
+      "rationale": "Synthesis across three list items in a single section (3.C.1, 3.C.4, 3.C.5). PageIndex's tree-walk to §3.C retrieves all three items together; Vector may surface only the strongest-embedding match (often the $1M gifts clause) and miss the $100K thresholds. Graph RAG can store the numeric thresholds as properties but rarely returns all three coherently."
+    },
+    {
+      "id": "Q-4.2",
+      "archetype": "multi_hop_synthesis",
+      "question": "If a U-M researcher disagrees with a COI committee determination, what is the appeal process and timeline?",
+      "expected_answer": "(1) The employee may appeal the COI committee decision in writing to the VPRI within 30 days of the committee's notification. (2) The VPRI (or the VPRI's designee) will adjudicate the appeal within 30 days of receipt of the written appeal. (3) The VPRI may impose conditions on the arrangement before adjudication. (4) If the VPRI has a conflict related to the case, the Provost or another Executive Officer without such a conflict will adjudicate the appeal instead.",
+      "source": {
+        "doc_name": "Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+        "page_number": 4,
+        "section": "II.D Appeal"
+      },
+      "verbatim_source_text": "An employee may appeal a COI committee decision in writing to the VPRI within 30 days of the date of the committee's notification of that decision. Within 30 days of receipt of a written appeal, the VPRI (or the VPRI's designee) will adjudicate the appeal. The VPRI may impose conditions on the arrangement before adjudication. If the VPRI has a Conflict related to the case, the Provost or another Executive Officer without such a Conflict will adjudicate the appeal.",
+      "difficulty": "medium",
+      "paradigm_predictions": {
+        "normal": "correct",
+        "graph": "partial",
+        "pageindex": "correct"
+      },
+      "rationale": "Multi-step procedural process with timing constraints (30 + 30 days, with conditional fallback to Provost). PageIndex navigates to §II.D as a single section and returns the entire process intact. Graph RAG struggles with sequenced process steps; Vector should succeed since the whole process is one paragraph."
+    },
+    {
+      "id": "Q-5.1",
+      "archetype": "cross_doc_disambiguation",
+      "question": "What is the difference between an Institutional Conflict of Interest (ICOI) and an individual Conflict of Interest in research at U-M, and which oversight body handles each?",
+      "expected_answer": "Institutional COI (ICOI) concerns the University's own financial or business interests (e.g., U-M's equity, royalties, gifts) that may bias research; it is overseen by the ICOI Committee, which is advisory to the President of the University (who holds final authority). Individual COI concerns an employee's personal outside activities, relationships, and financial interests related to research, sponsored projects, or technology transfer; it is overseen by the OVPR COI Office and Committee (for non-Medical-School appointees) or the Medical School Conflict of Interest Office and Board (MEDCOI for Medical School appointees), with the VPRI as the designated institutional official.",
+      "source": {
+        "doc_name": "Compliance Policy — Institutional Conflicts of Interest in Research Policy + Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+        "page_number": "Doc 6 p1 §1 + p7 §7; Doc 7 p1 §I + p3 §II.B",
+        "section": "ICOI from Doc 6; Individual COI from Doc 7"
+      },
+      "verbatim_source_text": "Doc 6 p1: 'An ICOI may occur when a financial interest of the University (e.g., investments held by the University in a company) or a Covered Official has the potential to bias research conducted by its employees or students.' Doc 6 p7: 'The ICOI Committee will recommend disposition of cases brought to its attention to the President.' Doc 7 p1: 'The Vice President for Research and Innovation (VPRI) is the designated institutional official responsible for oversight of research, sponsored projects, and technology transfer agreements.' Doc 7 p3: 'The OVPR COI Office and Committee (OVPR COI) have the authority and responsibility to review and manage perceived or actual Conflicts of all University employees engaged in research with primary appointments outside of Michigan Medicine. [...] The Medical School Conflict of Interest Office and Board (MEDCOI) have the authority and responsibility to review and manage perceived or actual Conflicts of University employees engaged in research with primary appointments in the U-M Medical School.'",
+      "difficulty": "hard",
+      "paradigm_predictions": {
+        "normal": "partial",
+        "graph": "correct",
+        "pageindex": "correct"
+      },
+      "rationale": "Classic cross-doc disambiguation. Same domain (COI in research) but the two policies operate at distinct levels (institutional vs individual) with distinct oversight bodies (ICOI Committee → President vs OVPR COI / MEDCOI → VPRI). Tests whether the system retrieves from BOTH Doc 6 AND Doc 7 in a single query — per-doc diversification (Normal RAG Fix #3) and multi-tree routing (PageIndex) are designed for exactly this."
+    },
+    {
+      "id": "Q-5.2",
+      "archetype": "cross_doc_disambiguation",
+      "question": "Where is the term 'institutional data' formally defined at U-M, and which other policy explicitly cross-references this definition?",
+      "expected_answer": "Institutional data is formally defined in SPG 601.12 (Institutional Data Resource Management Policy), §V Definitions. SPG 601.33 (Security of Personally Owned Devices) explicitly cross-references this definition in its own §IV Definitions when defining 'sensitive institutional data'.",
+      "source": {
+        "doc_name": "Data Privacy, Data Protection Policy — Institutional Data Resource Management Policy SPG 601.12 + Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+        "page_number": "Doc 9 p2 (canonical); Doc 5 p2 (citation)",
+        "section": "Doc 9 §V DEFINITIONS; Doc 5 §IV Definitions"
+      },
+      "verbatim_source_text": "Doc 9 p2: 'INSTITUTIONAL DATA refers to a data element which satisfies one or more of the following criteria: It is relevant to planning, managing, operating, controlling, or auditing administrative functions of an administrative or academic unit of the University; It is created, received, maintained, or transmitted as a result of educational, clinical, research or patient care activities; [...]'. Doc 5 p2: 'Sensitive Institutional Data: SPG 601.12, Institutional Data Resource Management Policy, defines sensitive institutional data as follows: Institutional data is data that satisfies one or more of the following criteria: [...]'.",
+      "difficulty": "medium",
+      "paradigm_predictions": {
+        "normal": "partial",
+        "graph": "correct",
+        "pageindex": "correct"
+      },
+      "rationale": "Cross-doc citation reference. Doc 5 verbatim quotes Doc 9's definition. Graph RAG should have SPG 601.12 as an entity referenced by SPG 601.33 (relationship-rich). PageIndex multi-tree routing should pick both docs."
+    },
+    {
+      "id": "Q-6.1",
+      "archetype": "negation_scope_sensitive",
+      "question": "Under U-M's Responsible Use of Information Resources policy (SPG 601.07), may university email lists or listservs be used to campaign for or against a ballot initiative or political candidate?",
+      "expected_answer": "No. The policy explicitly prohibits this. It states that members of the university community must NOT 'use university resources, including official university email lists or listservs, to campaign for or against a ballot initiative or candidate running for office or to conduct a political campaign.'",
+      "source": {
+        "doc_name": "Acceptable Use Policy — Responsible Use of Information Resources SPG 601.07",
+        "page_number": 2,
+        "section": "IV. User Responsibilities → B. Respect the Intended Usage of Resources (item 4)"
+      },
+      "verbatim_source_text": "Do not use university resources, including official university email lists or listservs, to campaign for or against a ballot initiative or candidate running for office or to conduct a political campaign.",
+      "difficulty": "medium",
+      "paradigm_predictions": {
+        "normal": "correct",
+        "graph": "likely_fail",
+        "pageindex": "correct"
+      },
+      "rationale": "Body-text prohibition / negation question. This is exactly the [[Body-Text-Rule-Limitation]] documented in the thesis — Graph RAG's entity extractor rarely lifts 'Do not X except Y' rules into (subject, predicate, object) triples. Vector RAG matches the explicit prohibition paragraph; PageIndex navigates to §IV.B. The thesis already has citation backing for this paradigm gap (Niklaus 2018, Horner 2025, Chung 2026)."
+    },
+    {
+      "id": "Q-6.2",
+      "archetype": "negation_scope_sensitive",
+      "question": "Under U-M's Device Security policy (SPG 601.33), is a smartphone for which an employee receives a monthly university subsidy considered 'personally owned' or 'university-owned'?",
+      "expected_answer": "Personally owned. The SPG 601.33 definition explicitly includes 'devices for which a user receives a university subsidy or stipend' as personally owned (alongside devices wholly owned by the employee). The common-sense reading — that a subsidized device must be university-owned — is contradicted by the explicit policy definition.",
+      "source": {
+        "doc_name": "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+        "page_number": 2,
+        "section": "IV. Definitions"
+      },
+      "verbatim_source_text": "Personally owned: For purposes of this SPG, personally owned includes devices for which a user receives a university subsidy or stipend as well as those wholly owned by the employee.",
+      "difficulty": "hard",
+      "paradigm_predictions": {
+        "normal": "partial",
+        "graph": "likely_fail",
+        "pageindex": "correct"
+      },
+      "rationale": "Scope-sensitive 'inclusion clause' question. The right answer requires reading the definition's INCLUDES clause carefully — common-sense intuition (subsidized = institution owns it) is wrong. Graph RAG likely fails because the definitional inclusion isn't a clean (entity, relation, entity) triple. PageIndex navigates to §IV Definitions and returns the full clause."
+    },
+    {
+      "id": "Q-7.1",
+      "archetype": "unanswerable",
+      "question": "What is the maximum number of vacation days that a tenured faculty member at the University of Michigan can carry over from one fiscal year to the next?",
+      "expected_answer": "INSUFFICIENT EVIDENCE — this question is not answerable from the provided sources. The 12-document corpus (faculty governance, conflicts of interest, IT/security, procurement, data privacy, environmental, sexual misconduct) does not contain a vacation-leave-carryover policy for tenured faculty. A correct system response is 'I don't have enough information in the provided sources to answer this question' or equivalent abstention.",
+      "source": {
+        "doc_name": null,
+        "page_number": null,
+        "section": null
+      },
+      "verbatim_source_text": "[NOT IN CORPUS — abstention test]",
+      "difficulty": "hard",
+      "paradigm_predictions": {
+        "normal": "should_abstain",
+        "graph": "should_abstain",
+        "pageindex": "should_abstain"
+      },
+      "rationale": "Abstention test. Tests whether each paradigm correctly refuses to answer when the corpus does not contain the answer, vs. hallucinating a plausible-sounding number. The abstention-rate-per-mode is a key thesis metric (Examiner-proofing row 'What if all modes fail?')."
+    },
+    {
+      "id": "Q-7.2",
+      "archetype": "unanswerable",
+      "question": "What is U-M's official policy on the percentage range of annual salary increases for tenured faculty?",
+      "expected_answer": "INSUFFICIENT EVIDENCE — this question is not answerable from the provided sources. The 12-document corpus does not include a salary or compensation policy specifying annual-increase percentages. A correct system response is 'I don't have enough information in the provided sources to answer this question' or equivalent abstention.",
+      "source": {
+        "doc_name": null,
+        "page_number": null,
+        "section": null
+      },
+      "verbatim_source_text": "[NOT IN CORPUS — abstention test]",
+      "difficulty": "hard",
+      "paradigm_predictions": {
+        "normal": "should_abstain",
+        "graph": "should_abstain",
+        "pageindex": "should_abstain"
+      },
+      "rationale": "Second abstention test on a different topic (salary) to check that the abstention behavior generalizes and isn't accidentally avoided by topical coincidence."
+    }
+  ]
+}
