@@ -1,0 +1,1437 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "created": "2026-06-03",
+    "purpose": "Fresh 100-question benchmark for agentic-routing design: which mode wins which of 9 query types. All-new (no overlap with v1 test_questions.json, max Jaccard 0.46). Every answerable quote verified as an exact in-doc substring; unanswerable confirmed absent. NO routing predictions (results decide).",
+    "types": [
+      "local_fact",
+      "definitional",
+      "relational",
+      "procedural_obligation",
+      "negation_scope",
+      "numeric_enumeration",
+      "multi_hop_synthesis",
+      "cross_doc_disambiguation",
+      "unanswerable"
+    ],
+    "count": 100,
+    "by_type": {
+      "local_fact": 11,
+      "definitional": 12,
+      "relational": 12,
+      "procedural_obligation": 13,
+      "negation_scope": 10,
+      "numeric_enumeration": 10,
+      "multi_hop_synthesis": 12,
+      "cross_doc_disambiguation": 10,
+      "unanswerable": 10
+    },
+    "by_difficulty": {
+      "easy": 20,
+      "medium": 61,
+      "hard": 19
+    }
+  },
+  "questions": [
+    {
+      "id": "RQ-001",
+      "category": "local_fact",
+      "question": "Under SPG 601.33, to whom does the Security of Personally Owned Devices policy apply?",
+      "expected_answer": "The policy applies to all Faculty and Staff.",
+      "source": {
+        "doc_name": "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+        "page_number": 1,
+        "section": "Security of Personally Owned Devices That Access or Maintain Sensitive Institutional Data 601.33"
+      },
+      "verbatim_source_text": "Applies to: All Faculty and Staff",
+      "difficulty": "easy",
+      "rationale": "local_fact: a single 'applies to' scope value from the metadata header; no old question asked the applicability scope of this doc."
+    },
+    {
+      "id": "RQ-002",
+      "category": "local_fact",
+      "question": "In which system does the University track and monitor institutional conflicts of interest, and what is that system used for?",
+      "expected_answer": "ICOIs are tracked and monitored in M-Inform, the University's outside activity disclosure and conflict of interest management system.",
+      "source": {
+        "doc_name": "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+        "page_number": 5,
+        "section": "6. REVIEW PROCESS AND PROCEDURES"
+      },
+      "verbatim_source_text": "Process of Tracking Financial Interest: ICOIs will be tracked and monitored in M-Inform, the University's outside activity disclosure and conflict of interest management system.",
+      "difficulty": "easy",
+      "rationale": "local_fact: names the specific system (M-Inform) used to track ICOIs in Doc 3. Old questions referenced M-Inform only for the individual-COI disclosure cadence (Doc 4), a different fact and doc."
+    },
+    {
+      "id": "RQ-003",
+      "category": "local_fact",
+      "question": "For how long a term is the chair of the ICOI Committee appointed by the President?",
+      "expected_answer": "The President appoints a chair (and vice chair as appropriate) from the voting membership of the ICOI Committee for a renewable two (2) year term.",
+      "source": {
+        "doc_name": "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+        "page_number": 4,
+        "section": "5. ESTABLISHMENT AND AUTHORITY OF ICOI COMMITTEE"
+      },
+      "verbatim_source_text": "C. The President shall appoint a chair, and vice chair as appropriate, from the voting membership of the ICOI Committee for a renewable two (2) year term.",
+      "difficulty": "medium",
+      "rationale": "local_fact: a single specific value (2-year renewable term for the chair). Old questions covered who the committee advises and ex-officio members, not the chair's term length."
+    },
+    {
+      "id": "RQ-004",
+      "category": "local_fact",
+      "question": "According to U-M's policy hierarchy, what is the focus of school and college bulletins or handbooks, and how often are they usually published?",
+      "expected_answer": "School and college bulletins or handbooks contain official rules, regulations and academic policies, are usually published annually, and focus on the student relationship with the university.",
+      "source": {
+        "doc_name": "Corporate Governance — Policy Hierarchy — Hierarchy of Legal and Policy Requirements",
+        "page_number": 1,
+        "section": "School and college bulletins or handbooks"
+      },
+      "verbatim_source_text": "Official rules, regulations and academic policies, usually published annually. Focus on student relationship with the university.",
+      "difficulty": "medium",
+      "rationale": "local_fact: a specific stated detail (annual publication, student-relationship focus) in Doc 5. Old Doc-5 questions only covered the unit-policy autonomy rule, not the bulletins description."
+    },
+    {
+      "id": "RQ-005",
+      "category": "local_fact",
+      "question": "By how much did the U-M Department of Anesthesiology reduce emissions from inhaled anesthesia, and over what time frame?",
+      "expected_answer": "The Department of Anesthesiology reduced emissions from inhaled anesthesia by 88% (4,973 metric tons) within two years, exceeding an initial goal without compromising patient safety or comfort.",
+      "source": {
+        "doc_name": "Environmental — Sustainability Policy — FY24 Climate Action Annual Report",
+        "page_number": 26,
+        "section": "FY24 progress"
+      },
+      "verbatim_source_text": "the Department of Anesthesiology reduced emissions from inhaled anesthesia by 88% (4,973 metric tons) within two years - exceeding an initial goal, without compromising patient safety or comfort.",
+      "difficulty": "easy",
+      "rationale": "Single-source factual lookup of a specific percentage (88%), absolute tonnage (4,973), and time frame (two years). A healthcare-decarbonization fact not covered by any old question."
+    },
+    {
+      "id": "RQ-006",
+      "category": "local_fact",
+      "question": "What is the phone number for the University of Michigan Compliance Hotline listed in the Export Control Program Manual?",
+      "expected_answer": "The University of Michigan Compliance Hotline number is 1-866-990-0111.",
+      "source": {
+        "doc_name": "Export Control Policy — U-M Export Control Program Manual",
+        "page_number": 25,
+        "section": "Contact"
+      },
+      "verbatim_source_text": "<u>University of Michigan Compliance Hotline</u>: 1-866-990-0111",
+      "difficulty": "easy",
+      "rationale": "local_fact: a single specific value (a phone number) stated once in the Contact section; unrelated to any old Export Control question."
+    },
+    {
+      "id": "RQ-007",
+      "category": "local_fact",
+      "question": "Under U-M's Export Control Program, what is the civil (administrative) fine for each violation of the EAR, and how does that change for violations involving items controlled for national security reasons?",
+      "expected_answer": "The civil (administrative) fine is up to $12,000 for each violation, except that the fine for violations involving items controlled for national security reasons is up to $120,000 for each violation.",
+      "source": {
+        "doc_name": "Export Control Policy — U-M Export Control Program Manual",
+        "page_number": 6,
+        "section": "EAR Penalties"
+      },
+      "verbatim_source_text": "Civil (Administrative) Sanctions for violations of the EAR: The imposition of a fine of up to $12,000 for each violation, except that the fine for violations involving items controlled for national security reasons is up to $120,000 for each violation.",
+      "difficulty": "medium",
+      "rationale": "local_fact: two specific dollar figures stated in one place (EAR Penalties); not in old set, which covered only retention period, ECCN, CCL count, and ECO reporting line."
+    },
+    {
+      "id": "RQ-008",
+      "category": "local_fact",
+      "question": "Under the Faculty Handbook, how many months of academic duties and how much paid vacation come with an annual (twelve-month) appointment for instructional faculty?",
+      "expected_answer": "Instructional faculty on an annual appointment perform academic duties for eleven months and receive one month of paid vacation.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 42,
+        "section": "5.F.3 Annual Appointments"
+      },
+      "verbatim_source_text": "Annual appointments are twelve-month appointments. Instructional faculty members on annual appointment perform academic duties for eleven months and receive one month of paid vacation.",
+      "difficulty": "easy",
+      "rationale": "Single-doc local_fact: two precise numbers (eleven months duties, one month vacation) stated in one sentence; not covered by any old FH question."
+    },
+    {
+      "id": "RQ-009",
+      "category": "local_fact",
+      "question": "In the case of a death in the immediate family, how much paid time off from work does the University of Michigan provide for funeral time?",
+      "expected_answer": "Up to three days (a maximum of 24 hours) of paid time off from work.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 111,
+        "section": "16.C.2 Funeral Time"
+      },
+      "verbatim_source_text": "In the case of a death in the immediate family, the University provides up to three days (a maximum of 24 hours) paid time off from work for the employee to make necessary arrangements, attend the funeral",
+      "difficulty": "easy",
+      "rationale": "Single specific numeric value (three days / 24 hours) stated in one place; classic local_fact."
+    },
+    {
+      "id": "RQ-010",
+      "category": "local_fact",
+      "question": "Under the U-M Procurement policy, are university purchases subject to Michigan sales and use taxes, and under what condition?",
+      "expected_answer": "University purchases are not subject to Michigan sales and use taxes when used for educational and charitable purposes.",
+      "source": {
+        "doc_name": "Procurement Policy — Procurement General Policies and Procedures",
+        "page_number": 5,
+        "section": "VII. TAXES"
+      },
+      "verbatim_source_text": "University purchases are not subject to Michigan sales and use taxes when used for educational and charitable purposes.",
+      "difficulty": "easy",
+      "rationale": "local_fact: tax-exemption rule with a scope condition. Taxes section untouched by old set."
+    },
+    {
+      "id": "RQ-011",
+      "category": "local_fact",
+      "question": "Under the U-M Procurement policy, which ordering method is the preferred way to order goods and services, and why?",
+      "expected_answer": "Purchase Orders are the preferred method for ordering goods and services because they offer the university the best legal and financial protections.",
+      "source": {
+        "doc_name": "Procurement Policy — Procurement General Policies and Procedures",
+        "page_number": 7,
+        "section": "D. PLACE THE ORDER"
+      },
+      "verbatim_source_text": "Because Purchase Orders offer the university the best legal and financial protections, they are the preferred method for ordering goods and services.",
+      "difficulty": "easy",
+      "rationale": "local_fact: states the preferred ordering method plus its rationale. Old set covers signing authority and bid threshold but not the PO-preference fact."
+    },
+    {
+      "id": "RQ-012",
+      "category": "definitional",
+      "question": "How does SPG 601.33 define a \"device\" for the purposes of the policy?",
+      "expected_answer": "A device is defined as an object with the ability to engage in computational operations, including the accessing or storing of electronic data.",
+      "source": {
+        "doc_name": "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+        "page_number": 2,
+        "section": "IV. Definitions"
+      },
+      "verbatim_source_text": "Device: For purposes of this SPG, a device is defined as an object with the ability to engage in computational operations, including the accessing or storing of electronic data.",
+      "difficulty": "easy",
+      "rationale": "definitional: the policy's definition of 'device'; old questions defined 'personally owned' but not 'device' itself."
+    },
+    {
+      "id": "RQ-013",
+      "category": "definitional",
+      "question": "Under the Institutional Conflicts of Interest policy, how does the policy define a 'Covered Official'?",
+      "expected_answer": "A Covered Official means an executive officer, dean, or director of the Institute for Social Research (ISR) and the Life Sciences Institute (LSI) with day-to-day responsibility for the supervision of faculty and staff participating in research conducted at or under the auspices of the University.",
+      "source": {
+        "doc_name": "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+        "page_number": 2,
+        "section": "3. DEFINITIONS"
+      },
+      "verbatim_source_text": "A. Covered Official: means an executive officer, dean, or director of the Institute for Social Research (ISR) and the Life Sciences Institute (LSI) with day-to-day responsibility for the supervision of faculty and staff participating in research conducted at or under the auspices of the University.",
+      "difficulty": "medium",
+      "rationale": "definitional: asks what the ICOI policy defines a specific term ('Covered Official') to mean; distinct from old questions which never touched this definition."
+    },
+    {
+      "id": "RQ-014",
+      "category": "definitional",
+      "question": "In the U-M policy hierarchy, how are the Bylaws of the Board of Regents described?",
+      "expected_answer": "The Bylaws of the Board of Regents are rules approved by the Regents that concern important matters of general university organization and policy, and delegate executive powers to the administration.",
+      "source": {
+        "doc_name": "Corporate Governance — Policy Hierarchy — Hierarchy of Legal and Policy Requirements",
+        "page_number": 1,
+        "section": "Bylaws of the Board of Regents"
+      },
+      "verbatim_source_text": "Rules approved by the Regents that concern important matters of general university organization and policy, and delegate executive powers to the administration",
+      "difficulty": "medium",
+      "rationale": "definitional: what the policy-hierarchy doc defines the Bylaws of the Board of Regents to be. Old Doc-5 questions covered the unit-autonomy rule only, not this definition."
+    },
+    {
+      "id": "RQ-015",
+      "category": "definitional",
+      "question": "Under SPG 601.12 (Institutional Data Resource Management Policy), how is a 'workforce member' defined?",
+      "expected_answer": "A workforce member is any faculty, staff, student, volunteer, trainee, or other person whose conduct is under the University's direct control, whether or not the University pays them for their services.",
+      "source": {
+        "doc_name": "Data Privacy, Data Protection Policy — Institutional Data Resource Management Policy SPG 601.12",
+        "page_number": 2,
+        "section": "V. DEFINITIONS"
+      },
+      "verbatim_source_text": "WORKFORCE MEMBER refers to any faculty, staff, student, volunteer, trainee, or other person whose conduct is under the University's direct control, whether or not the University pays them for their services.",
+      "difficulty": "medium",
+      "rationale": "Definitional fact from the DEFINITIONS section. The old benchmark used the Data Stewards, sensitive data, private/confidential, and default-classification definitions but never the workforce-member definition, so this tests a different fact. Note: the source uses a straight apostrophe in 'University's'."
+    },
+    {
+      "id": "RQ-016",
+      "category": "definitional",
+      "question": "How does the report define 'Scope 3' greenhouse gas emissions?",
+      "expected_answer": "Scope 3 emissions are indirect greenhouse gas emissions resulting from an institution's activities that are not directly controlled by the institution.",
+      "source": {
+        "doc_name": "Environmental — Sustainability Policy — FY24 Climate Action Annual Report",
+        "page_number": 17,
+        "section": "FY24 progress"
+      },
+      "verbatim_source_text": "Scope 3 emissions are indirect greenhouse gas emissions resulting from an institution's activities that are not directly controlled by the institution.",
+      "difficulty": "medium",
+      "rationale": "Definitional question pulling the report's own explicit definition of a key term. Distinct from prior Scope-3 questions that asked about target years rather than the definition itself."
+    },
+    {
+      "id": "RQ-017",
+      "category": "definitional",
+      "question": "How does the Faculty Handbook define an 'open-ended appointment'?",
+      "expected_answer": "An open-ended appointment is an appointment that does not have a specified ending date; it continues until the head of the employing unit requests a change.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 43,
+        "section": "5.F.7 Open-ended Appointments"
+      },
+      "verbatim_source_text": "Open-ended appointments are appointments that do not have a specified ending date. Tenured instructional faculty and most research faculty (including research scientists and research professors), librarians, curators, and archivists hold open-ended appointments. An open-ended appointment continues until the head of the employing unit requests a change.",
+      "difficulty": "easy",
+      "rationale": "definitional: explicit policy definition of a term ('open-ended appointment'); distinct from any old FH fact."
+    },
+    {
+      "id": "RQ-018",
+      "category": "definitional",
+      "question": "What does the Faculty Handbook define 'Season Days' as for regular faculty and staff?",
+      "expected_answer": "Season Days are the four working days that fall between the University-observed holidays of Christmas Day and New Year's Day, on which regular faculty and staff are granted time off without loss of their regular compensation.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 114,
+        "section": "16.D.2 Season Days"
+      },
+      "verbatim_source_text": "All regular faculty and staff are granted time off without loss of their regular compensation on the four working days that fall between the University-observed holidays of Christmas Day and New Year's Day, subject to regulations prescribed by the University.",
+      "difficulty": "medium",
+      "rationale": "Definitional: what the policy defines Season Days to mean (the four days between Christmas and New Year's)."
+    },
+    {
+      "id": "RQ-019",
+      "category": "definitional",
+      "question": "Under U-M policy, which faculty does the term 'governing faculty' include when used in connection with a school, college, or degree-granting division?",
+      "expected_answer": "The term 'governing faculty' includes those members of the school, college, or degree-granting division who are professors, associate professors, and assistant professors, and—where authorized by that unit's bylaws—certain clinical faculty, certain research faculty, and instructors and lecturers who hold appointments of half-time or more.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 23,
+        "section": "3.F Faculty/Governing Faculty"
+      },
+      "verbatim_source_text": "The term \"governing faculty,\" when used in connection with a school, college, or degree-granting division, includes those members of the school, college, or degree-granting division who are professors, associate professors, and assistant professors, and where authorized by that unit's bylaws, certain clinical faculty, certain research faculty, and instructors and lecturers who hold appointments of half-time or more.",
+      "difficulty": "medium",
+      "rationale": "A definitional question asking for the scope/membership of the 'governing faculty' term. The old benchmark never defines 'governing faculty'; its definitional items cover ECCN, data classifications, Data Stewards, Formal Complaint, etc."
+    },
+    {
+      "id": "RQ-020",
+      "category": "definitional",
+      "question": "How does the Faculty Handbook describe the role and instructional responsibilities of Graduate Student Staff Assistants (GSSAs)?",
+      "expected_answer": "GSSAs are non-instructional, non-research-based graduate student support positions that are used primarily in the libraries.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 83,
+        "section": "8.E.1 Graduate Student Instructors (GSIs) and Graduate Student Staff Assistants (GSSAs)"
+      },
+      "verbatim_source_text": "GSSAs are non-instructional, non-research-based graduate student support positions and are used primarily in the libraries.",
+      "difficulty": "medium",
+      "rationale": "Definitional fact characterizing what a GSSA is (non-instructional, non-research, library-focused), distinct from the GSI definition. Tests precise definitional retrieval and avoids conflating GSSA with GSI duties. Not in the old benchmark."
+    },
+    {
+      "id": "RQ-021",
+      "category": "definitional",
+      "question": "What does the U-M Procurement policy define an 'Internal Service Provider' as, and how are its costs handled?",
+      "expected_answer": "An Internal Service Provider is a university unit that provides goods and/or services to another university unit, with related costs billed to the receiving unit using an approved recharge rate.",
+      "source": {
+        "doc_name": "Procurement Policy — Procurement General Policies and Procedures",
+        "page_number": 6,
+        "section": "B. IDENTIFY POTENTIAL SOURCES"
+      },
+      "verbatim_source_text": "An Internal Service Provider is a university unit that provides goods and/or services to another university unit. Related costs are billed to the receiving unit using an approved recharge rate.",
+      "difficulty": "medium",
+      "rationale": "definitional: a term defined inline in the sourcing section. Old set never defines Internal Service Provider."
+    },
+    {
+      "id": "RQ-022",
+      "category": "definitional",
+      "question": "Under the Policy on Sexual and Gender-Based Misconduct (SPG 601.89), how does the policy define a \"Reasonable Person\"?",
+      "expected_answer": "A \"Reasonable Person\" means a person using average care, intelligence, and judgment in the known circumstances.",
+      "source": {
+        "doc_name": "Workplace Harassment — Sexual Misconduct Policy — Policy on Sexual and Gender-Based Misconduct (SPG 601.89)",
+        "page_number": 2,
+        "section": "II. POLICY DEFINITIONS"
+      },
+      "verbatim_source_text": "L. Reasonable Person: \"Reasonable Person\" means a person using average care, intelligence, and judgment in the known circumstances.",
+      "difficulty": "easy",
+      "rationale": "definitional: asks what the policy defines a specific term to mean; distinct term not used in any old question for this doc."
+    },
+    {
+      "id": "RQ-023",
+      "category": "definitional",
+      "question": "Under SPG 601.89, who is a \"Patient,\" and which Regents Bylaw provides that definition?",
+      "expected_answer": "A \"Patient\" means a Patient of the University of Michigan Academic Medical Center as defined in Regents Bylaw 11.36.",
+      "source": {
+        "doc_name": "Workplace Harassment — Sexual Misconduct Policy — Policy on Sexual and Gender-Based Misconduct (SPG 601.89)",
+        "page_number": 2,
+        "section": "II. POLICY DEFINITIONS"
+      },
+      "verbatim_source_text": "H. Patient: \"Patient\" means a Patient of the University of Michigan Academic Medical Center as defined in Regents Bylaw 11.36.",
+      "difficulty": "medium",
+      "rationale": "definitional: definition of 'Patient' plus the bylaw citation; not covered by old Formal Complaint/Confidential Resources questions."
+    },
+    {
+      "id": "RQ-024",
+      "category": "relational",
+      "question": "Under SPG 601.33, in what circumstance does the University reserve the right to inspect a personally owned device that accesses or maintains sensitive institutional data?",
+      "expected_answer": "In the course of an incident investigation, the University reserves the right to inspect a personally owned device that accesses or maintains sensitive institutional data.",
+      "source": {
+        "doc_name": "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+        "page_number": 1,
+        "section": "E. Device Inspection"
+      },
+      "verbatim_source_text": "In the course of an incident investigation, the University reserves the right to inspect a personally owned device that accesses or maintains sensitive institutional data.",
+      "difficulty": "medium",
+      "rationale": "relational: ties the University's inspection right to the incident-investigation context; device inspection not addressed in any old question for this doc."
+    },
+    {
+      "id": "RQ-025",
+      "category": "relational",
+      "question": "Which U-M leader chairs the University Climate Change Coalition (UC3), and how many universities does that coalition connect?",
+      "expected_answer": "U-M president Santa J. Ono chairs the University Climate Change Coalition (UC3), which connects 23 of the world's leading research universities and university systems.",
+      "source": {
+        "doc_name": "Environmental — Sustainability Policy — FY24 Climate Action Annual Report",
+        "page_number": 19,
+        "section": "FY24 progress"
+      },
+      "verbatim_source_text": "U-M president Santa J. Ono continues to chair the University Climate Change Coalition (UC<sup>3</sup>), which connects 23 of the world's leading research universities and university systems committed to accelerating climate action on campus, in communities, and at a global scale.",
+      "difficulty": "medium",
+      "rationale": "Relational question linking a person (Santa J. Ono) to an organization (UC3) and its membership count (23). Tests entity-relationship retrieval; the coalition and its chair are not referenced in any old question."
+    },
+    {
+      "id": "RQ-026",
+      "category": "relational",
+      "question": "When it is not possible to obtain a License or develop an appropriate TCP for a proposed activity at U-M, who makes the final decision on whether that activity may proceed?",
+      "expected_answer": "The Empowered Official makes the final decision in such cases.",
+      "source": {
+        "doc_name": "Export Control Policy — U-M Export Control Program Manual",
+        "page_number": 11,
+        "section": "Section Three → V. Technology Control Plan"
+      },
+      "verbatim_source_text": "It is important to note that it is not always possible to obtain a License or to develop an appropriate TCP, so there may be some proposed activities that cannot be conducted at U-M. The Empowered Official will make the final decision in such cases.",
+      "difficulty": "medium",
+      "rationale": "relational: maps a decision-authority role (Empowered Official) to a function (final decision); different from old ECO-reports-to and ECRC-approves-TCP questions."
+    },
+    {
+      "id": "RQ-027",
+      "category": "relational",
+      "question": "In the U-M Office of the Vice President for Research, to whom does the Office of University Audits report directly?",
+      "expected_answer": "University Audits reports directly to the Board of Regents and the University President.",
+      "source": {
+        "doc_name": "Export Control Policy — U-M Export Control Program Manual",
+        "page_number": 17,
+        "section": "Section Four → IX. Office of University Audits"
+      },
+      "verbatim_source_text": "University Audits reports directly to the Board of Regents and the University President.",
+      "difficulty": "easy",
+      "rationale": "relational: a reporting-line relation (University Audits → Board of Regents + President), distinct from the old ECO-reporting-line question."
+    },
+    {
+      "id": "RQ-028",
+      "category": "relational",
+      "question": "Who is named as the University of Michigan Export Controls Officer and Director of the Export Control Program in the manual's contact information?",
+      "expected_answer": "Krista L. Campeau, J.D., ECoP, is the University of Michigan Export Controls Officer and Director of the Export Control Program.",
+      "source": {
+        "doc_name": "Export Control Policy — U-M Export Control Program Manual",
+        "page_number": 25,
+        "section": "Contact"
+      },
+      "verbatim_source_text": "Krista L. Campeau, J.D., ECoP®\nUniversity of Michigan Export Controls Officer\nDirector, Export Control Program",
+      "difficulty": "easy",
+      "rationale": "relational: associates a named person with the ECO/Director role; the old set asked who the ECO reports to, never who the named ECO is."
+    },
+    {
+      "id": "RQ-029",
+      "category": "relational",
+      "question": "To whom does Innovation Partnerships, the University's technology transfer office, report?",
+      "expected_answer": "Innovation Partnerships reports to the vice president for research.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 67,
+        "section": "7.F Intellectual Property and Innovation Partnerships"
+      },
+      "verbatim_source_text": "Innovation Partnerships reports to the vice president for research.",
+      "difficulty": "easy",
+      "rationale": "relational: a clean reporting-line relation between two named entities; favorable to Graph RAG and absent from the old set."
+    },
+    {
+      "id": "RQ-030",
+      "category": "relational",
+      "question": "Which jurisdiction generally handles incidents that occur on University property versus incidents on city property, as described in the DPSS/UMPD section of the Faculty Handbook?",
+      "expected_answer": "As a general rule, the University of Michigan Police Department (UMPD) has primary jurisdiction over incidents that occur on University property, and the Ann Arbor Police Department has jurisdiction over incidents that occur on city property.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 118,
+        "section": "18.D.1 University Division of Public Safety & Security (DPSS) & The University of Michigan Police Department (UMPD)"
+      },
+      "verbatim_source_text": "As a general rule, UMPD has primary jurisdiction over incidents that occur on University property, and the Ann Arbor Police Department has jurisdiction over incidents that occur on city property.",
+      "difficulty": "medium",
+      "rationale": "Relational: which entity (UMPD vs Ann Arbor Police Department) has jurisdiction over which property."
+    },
+    {
+      "id": "RQ-031",
+      "category": "relational",
+      "question": "To whom does the director of the Mardigian Library on the UM-Dearborn campus report?",
+      "expected_answer": "The director of the Mardigian Library on the UM-Dearborn campus reports to the UM-Dearborn provost and vice chancellor for academic affairs.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 27,
+        "section": "3.K.1 Libraries"
+      },
+      "verbatim_source_text": "The director of the Mardigian Library on the UM-Dearborn campus reports to the UM-Dearborn provost and vice chancellor for academic affairs.",
+      "difficulty": "medium",
+      "rationale": "A reporting-line relational fact between two named roles. The old benchmark's relational library/governance items cover the Export Control Officer reporting line and procurement delegation, never the Mardigian Library director's reporting relationship."
+    },
+    {
+      "id": "RQ-032",
+      "category": "relational",
+      "question": "Who represents Graduate Student Instructors (GSIs) and Graduate Student Staff Assistants (GSSAs) at the University of Michigan for collective bargaining?",
+      "expected_answer": "GSIs and GSSAs are represented by the Graduate Employees Organization - American Federation of Teachers, Local 3550 (GEO), which the University recognizes as the sole and exclusive representative for collective bargaining over wages, hours, and other conditions of employment.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 83,
+        "section": "8.E.1 Graduate Student Instructors (GSIs) and Graduate Student Staff Assistants (GSSAs)"
+      },
+      "verbatim_source_text": "GSIs and GSSAs are represented by the Graduate Employees Organization - American Federation of Teachers, Local 3550 (GEO). The University recognizes the GEO as the sole and exclusive representative for the purposes of collective bargaining in respect to wages, hours, and all other conditions of employment.",
+      "difficulty": "medium",
+      "rationale": "Relational fact linking two named entities (GSIs/GSSAs and GEO Local 3550) via a 'represented by' relationship - suits Graph RAG's strength while also being a clean sentence for vector/tree retrieval. Not in the old benchmark."
+    },
+    {
+      "id": "RQ-033",
+      "category": "relational",
+      "question": "Under SPG 601.27, to which bodies does the CISO periodically present an update on the status of the university information assurance program?",
+      "expected_answer": "The CISO periodically presents the update to U-M IT governance bodies, executive officers, and the Board of Regents.",
+      "source": {
+        "doc_name": "Information Security Policy — Information Security (SPG 601.27)",
+        "page_number": 3,
+        "section": "5. Oversight and Enforcement"
+      },
+      "verbatim_source_text": "The CISO will periodically present an update on the status of the university information assurance program to U-M IT governance bodies, executive officers, and the Board of Regents.",
+      "difficulty": "medium",
+      "rationale": "Relational fact linking the CISO to three reporting audiences. The old benchmark used the CISO's responsibility for developing/enforcing the program, but never the reporting-audience relation, making this a distinct fact and a good Graph RAG entity-relation probe."
+    },
+    {
+      "id": "RQ-034",
+      "category": "relational",
+      "question": "Which external organization audits the University of Michigan's procurement policies and practices, expecting it to engage in competitive and modern business practices?",
+      "expected_answer": "The Office of Naval Research audits the university's procurement policies and practices.",
+      "source": {
+        "doc_name": "Procurement Policy — Procurement General Policies and Procedures",
+        "page_number": 12,
+        "section": "XVI. BEST PRACTICES"
+      },
+      "verbatim_source_text": "As a major research university, our procurement policies and practices are audited by the Office of Naval Research, which expects us to engage in competitive and modern business practices.",
+      "difficulty": "medium",
+      "rationale": "relational: links the external auditing body (Office of Naval Research) to U-M procurement. Best Practices section untouched by old set."
+    },
+    {
+      "id": "RQ-035",
+      "category": "relational",
+      "question": "Under SPG 601.89, to which University division may Confidential Resources be required to report non-identifying information for crime reporting purposes?",
+      "expected_answer": "Confidential Resources may be required to report non-identifying information to DPSS (the Division of Public Safety and Security) for crime reporting purposes.",
+      "source": {
+        "doc_name": "Workplace Harassment — Sexual Misconduct Policy — Policy on Sexual and Gender-Based Misconduct (SPG 601.89)",
+        "page_number": 2,
+        "section": "II. POLICY DEFINITIONS"
+      },
+      "verbatim_source_text": "Confidential Resources may be required to report non-identifying information to DPSS for crime reporting purposes.",
+      "difficulty": "medium",
+      "rationale": "relational: links Confidential Resources to DPSS for crime reporting; the old ambiguous question asked only about the four disclosure exceptions, not the DPSS reporting relationship."
+    },
+    {
+      "id": "RQ-036",
+      "category": "procedural_obligation",
+      "question": "Under SPG 601.07, what are users of U-M information technology resources required to do with respect to information security incidents?",
+      "expected_answer": "All users of U-M information technology resources must promptly report all information security incidents, as defined in the Information Security Incident Reporting Policy (SPG 601.25).",
+      "source": {
+        "doc_name": "Acceptable Use Policy — Responsible Use of Information Resources SPG 601.07",
+        "page_number": 1,
+        "section": "IV. User Responsibilities"
+      },
+      "verbatim_source_text": "All users of U-M information technology resources must promptly report all information security incidents, as defined in Information Security Incident Reporting Policy (SPG 601.25) (",
+      "difficulty": "medium",
+      "rationale": "Procedural obligation ('must promptly report all information security incidents') with a cross-reference to SPG 601.25. The old benchmark used this clause only inside cross-doc comparison questions; here it is asked directly as a standalone obligation, testing a different framing and answer."
+    },
+    {
+      "id": "RQ-037",
+      "category": "procedural_obligation",
+      "question": "Under SPG 601.33, when must users return or delete sensitive institutional data maintained on their personally owned devices?",
+      "expected_answer": "Users shall return or delete sensitive institutional data maintained on personally owned devices upon request from the University, or when their role or employment status changes such that they are no longer an authorized user of that data.",
+      "source": {
+        "doc_name": "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+        "page_number": 1,
+        "section": "C. Data Return/Deletion"
+      },
+      "verbatim_source_text": "Users shall return or delete sensitive institutional data maintained on personally owned devices upon request from the University or when their role or employment status changes such that they are no longer an authorized user of that data.",
+      "difficulty": "medium",
+      "rationale": "procedural_obligation: an obligation with triggering conditions; the data-return rule was not covered by old questions (those covered permission, 24-hour reporting, and definitions)."
+    },
+    {
+      "id": "RQ-038",
+      "category": "procedural_obligation",
+      "question": "What disciplinary consequences may noncompliance with the ICOI policy or its management plans lead to for a faculty or staff member?",
+      "expected_answer": "Noncompliance with the policy or resulting ICOI management plans, as determined by the appropriate dean, director, supervisor, or conflict of interest committee, may be subject to institutional sanctions up to and including termination of appointment in accordance with applicable disciplinary procedures.",
+      "source": {
+        "doc_name": "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+        "page_number": 7,
+        "section": "8. NON-COMPLIANCE / FAILURE TO DISCLOSE"
+      },
+      "verbatim_source_text": "Noncompliance with this policy or resulting ICOI management plans on the part of a faculty or staff member as determined by the appropriate dean, director, supervisor, or conflict of interest committee may be subject to institutional sanctions up to and including termination of appointment in accordance with applicable disciplinary procedures.",
+      "difficulty": "medium",
+      "rationale": "procedural_obligation: describes the obligation/consequence for noncompliance with the ICOI policy. Old questions covered records custody and decision authority, not the non-compliance sanctions."
+    },
+    {
+      "id": "RQ-039",
+      "category": "procedural_obligation",
+      "question": "Under the individual COI policy, what additional documentation must a discloser with federal-funding proposals submit when they disclose an outside activity with a foreign entity?",
+      "expected_answer": "They must submit the original versions and English translations of all contracts, grants, appointment/acknowledgement letters, statements of work, and any other agreements with the foreign entity, and this documentation must address the level of designated commitment, effort, and compensation related to the outside activity.",
+      "source": {
+        "doc_name": "Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+        "page_number": 2,
+        "section": "A. Disclosure Requirements"
+      },
+      "verbatim_source_text": "Disclosers with active, submitted, or planned proposals for federal funding (direct or prime) who disclose an outside activity with a foreign entity must submit the original versions and English translations of all contracts, grants, appointment/acknowledgement letters, statements of work, and any other agreements with the foreign entity. This documentation must address the level of designated commitment, effort, and compensation related to the outside activity.",
+      "difficulty": "hard",
+      "rationale": "procedural_obligation: a specific obligation (foreign-entity documentation) under the disclosure requirements. Old Doc-4 questions only covered the annual+30-day cadence, not this foreign-entity submission requirement."
+    },
+    {
+      "id": "RQ-040",
+      "category": "procedural_obligation",
+      "question": "What does U-M plan to achieve with its second power purchase agreement (PPA), and what is the planned timeline for finalizing it and bringing the new renewable power online?",
+      "expected_answer": "The second PPA would let U-M procure 100 percent of its purchased electricity from Michigan-based renewable sources. U-M plans to finalize the PPA in FY25, with new generation of renewable power coming online in FY27.",
+      "source": {
+        "doc_name": "Environmental — Sustainability Policy — FY24 Climate Action Annual Report",
+        "page_number": 13,
+        "section": "Next steps"
+      },
+      "verbatim_source_text": "The university is pursuing a second PPA that would enable it to procure 100 percent of its purchased electricity from Michigan-based renewable sources. U-M plans to finalize the PPA in FY25, with new generation of renewable power on line in FY27.",
+      "difficulty": "medium",
+      "rationale": "Captures a planned commitment with a multi-step timeline (finalize FY25, online FY27) and the 100% target. Tests retrieval of a forward-looking obligation distinct from the 27% FY24 renewable-procurement fact."
+    },
+    {
+      "id": "RQ-041",
+      "category": "procedural_obligation",
+      "question": "According to the Export Control Program Manual, how long does obtaining an export License typically take, and may an export proceed before the License is obtained?",
+      "expected_answer": "Obtaining a License can take two to six months (or longer), with no guarantee one will be issued, and no export or deemed export may take place until any required License or License Exemption is obtained, or until the ECO has reached a 'No License Required' determination.",
+      "source": {
+        "doc_name": "Export Control Policy — U-M Export Control Program Manual",
+        "page_number": 9,
+        "section": "Section Three → II. Research Involving the Export of Items Outside of the U.S."
+      },
+      "verbatim_source_text": "Obtaining a License can take two to six months (or longer), and there is no guarantee that a License will be issued. No export (or deemed export as discussed further below) may take place until any required License or License Exemption is obtained, or until the ECO has reached a \"No License Required\" determination.",
+      "difficulty": "medium",
+      "rationale": "procedural_obligation: states a timeframe plus an obligation/prohibition (no export until License obtained); distinct from old TCP-trigger and ECO-reporting questions."
+    },
+    {
+      "id": "RQ-042",
+      "category": "procedural_obligation",
+      "question": "Under the Technology Control Plan section, which contract or agreement conditions can make a TCP required because they delay publication?",
+      "expected_answer": "A TCP may be required if a contract or other agreement contains language restricting the use of Foreign Nationals or delaying the publication of research results beyond 180 days and/or for reasons other than the review of patent or proprietary sponsor information.",
+      "source": {
+        "doc_name": "Export Control Policy — U-M Export Control Program Manual",
+        "page_number": 11,
+        "section": "Section Three → V. Technology Control Plan"
+      },
+      "verbatim_source_text": "A TCP may also be required if a contract or other agreement contains language restricting the use of Foreign Nationals or delaying the publication of research results beyond 180 days and/or for reasons other than the review of patent or proprietary sponsor information.",
+      "difficulty": "medium",
+      "rationale": "procedural_obligation: the 180-day publication-delay trigger condition for a TCP. The old multi-hop question (TQ on p11) asked about screening/PEERRS training downstream of a TCP; this targets the distinct 180-day numeric trigger and phrasing."
+    },
+    {
+      "id": "RQ-043",
+      "category": "procedural_obligation",
+      "question": "When a unit decides to terminate a research faculty member's appointment during its term, what is the minimum notice required, and does length of service change it?",
+      "expected_answer": "A minimum notice of 90 calendar days is required, regardless of the research faculty member's length of service at the University, and the layoff procedures in SPG 201.72 must be followed.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 47,
+        "section": "5.L.1 Research Faculty"
+      },
+      "verbatim_source_text": "a minimum notice of 90 calendar days is required regardless of length of service at the University. In such instances, the layoff procedures detailed in SPG 201.72 must be followed.",
+      "difficulty": "medium",
+      "rationale": "procedural_obligation: a deadline/obligation (90 calendar days, regardless of service) with a procedural cross-reference; new fact."
+    },
+    {
+      "id": "RQ-044",
+      "category": "procedural_obligation",
+      "question": "When a workplace injury is reported, within how many hours is the injured individual's supervisor required to submit an accident report?",
+      "expected_answer": "Within 24 hours of receiving the report, the supervisor is required to submit an accident report.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 123,
+        "section": "18.G.6 Injuries in the Workplace"
+      },
+      "verbatim_source_text": "All injuries incurred in the workplace should be reported to the injured individual's supervisor as soon as possible. The injured individual's supervisor is required to submit an accident report within 24 hours of receiving the report.",
+      "difficulty": "medium",
+      "rationale": "An obligation with a deadline (supervisor must file accident report within 24 hours); procedural_obligation. Distinct from the p123 weapons fact (TQ-089)."
+    },
+    {
+      "id": "RQ-045",
+      "category": "procedural_obligation",
+      "question": "Under U-M's religious academic conflicts policy, by when must a student give faculty notice of religious-holiday absence dates in a given term?",
+      "expected_answer": "It is the obligation of students to provide faculty with reasonable notice of the dates of religious holidays on which they will be absent, and such notice must be given by the drop/add deadline of the given term.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 17,
+        "section": "2.B.6 Religious Academic Conflicts Policy"
+      },
+      "verbatim_source_text": "It is the obligation of students to provide faculty with reasonable notice of the dates of religious holidays on which they will be absent. Such notice must be given by the drop/add deadline of the given term.",
+      "difficulty": "medium",
+      "rationale": "A procedural obligation with a specific deadline (the drop/add deadline) and the actor on whom the duty falls (the student). Distinct from any old benchmark item; old procedural/deadline items cover the 24-hour device report, COI appeal windows, and drug-conviction notification, not religious-conflict notice."
+    },
+    {
+      "id": "RQ-046",
+      "category": "procedural_obligation",
+      "question": "Under U-M policy, may an instructional faculty member give private instruction for pay in another course, and what must they do first?",
+      "expected_answer": "An instructional faculty member may not give private instruction for pay in the same course they offer to the same registered students; for any other course, they must first obtain the approval of the chair of the appropriate departments.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 81,
+        "section": "8.D.12 Private Instruction"
+      },
+      "verbatim_source_text": "members of the instructional faculty may not give private instruction for pay in the same course offered by that faculty member in the University and to the same students registered for the course.",
+      "difficulty": "hard",
+      "rationale": "Procedural obligation combining a prohibition (same course/same students) with a precondition (chair approval for other courses). Tests whether the model captures both the restriction and the required approval step. Not previously asked."
+    },
+    {
+      "id": "RQ-047",
+      "category": "procedural_obligation",
+      "question": "Under the U-M Procurement policy's sole source process, what must a university unit do first when an emergency purchase is necessary to avoid or mitigate a significantly disruptive event?",
+      "expected_answer": "In such a case, university units must first contact Procurement Services to approve the purchase.",
+      "source": {
+        "doc_name": "Procurement Policy — Procurement General Policies and Procedures",
+        "page_number": 11,
+        "section": "XII. SOLE SOURCE PROCESS"
+      },
+      "verbatim_source_text": "B. If an emergency purchase is necessary to avoid or mitigate a significantly disruptive event. In such a case, university units must first contact Procurement Services to approve the purchase.",
+      "difficulty": "medium",
+      "rationale": "procedural_obligation: a required first step for emergency sole-source purchases. Sole source process is untouched by the old set."
+    },
+    {
+      "id": "RQ-048",
+      "category": "procedural_obligation",
+      "question": "Under the U-M Procurement policy, what must happen before a university unit may place an order with a newly identified supplier?",
+      "expected_answer": "University units may not place an order with a supplier until a supplier record is created by the Supplier Maintenance team.",
+      "source": {
+        "doc_name": "Procurement Policy — Procurement General Policies and Procedures",
+        "page_number": 12,
+        "section": "XV. SUPPLIER MAINTENANCE"
+      },
+      "verbatim_source_text": "University units may not place an order with a supplier until a supplier record is created by the Supplier Maintenance team.",
+      "difficulty": "medium",
+      "rationale": "procedural_obligation: a prerequisite obligation before ordering from a new supplier. Supplier Maintenance section untouched by old set."
+    },
+    {
+      "id": "RQ-049",
+      "category": "negation_scope",
+      "question": "According to SPG 601.07, does the University act as the arbiter of the contents of users' electronic communications?",
+      "expected_answer": "No. In general, the University cannot and does not wish to be the arbiter of the contents of electronic communications, and it also cannot always protect users from receiving electronic messages they might find offensive.",
+      "source": {
+        "doc_name": "Acceptable Use Policy — Responsible Use of Information Resources SPG 601.07",
+        "page_number": 1,
+        "section": "II. Purpose"
+      },
+      "verbatim_source_text": "In general, the University cannot and does not wish to be the arbiter of the contents of electronic communications. Neither can the University always protect users from receiving electronic messages they might find offensive.",
+      "difficulty": "medium",
+      "rationale": "Negation-scope question: the correct answer is a clear 'no' with the scope qualifier 'in general'. This Purpose-section content was never used in the old benchmark, which covered sanctions, scope, and reporting from this doc."
+    },
+    {
+      "id": "RQ-050",
+      "category": "negation_scope",
+      "question": "Under SPG 601.33, when is access to a personally owned device during an incident investigation carried out — which privacy SPG must such access follow?",
+      "expected_answer": "Any access to a personally owned device will be carried out in accordance with SPG 601.11, Privacy and the Need to Monitor and Access Records, as well as following other relevant University protocols and legal or law enforcement requirements.",
+      "source": {
+        "doc_name": "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+        "page_number": 1,
+        "section": "E. Device Inspection"
+      },
+      "verbatim_source_text": "Any access to a personally owned device will be carried out inaccordance with SPG 601.11, Privacy and the Need to Monitor and Access Records, as well as follow other relevant University protocols, and legal or law enforcement requirements.",
+      "difficulty": "medium",
+      "rationale": "negation_scope: tests scope/condition that inspection is not unconstrained but bounded by SPG 601.11 and legal requirements; not covered in old set."
+    },
+    {
+      "id": "RQ-051",
+      "category": "negation_scope",
+      "question": "Is completion of the M-Inform disclosure training optional or mandatory under the individual conflict-of-interest policy?",
+      "expected_answer": "It is mandatory — completion of the training provided through the M-Inform disclosure system is a mandatory component of the annual disclosure process; it is not optional.",
+      "source": {
+        "doc_name": "Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+        "page_number": 4,
+        "section": "III. Training"
+      },
+      "verbatim_source_text": "The University provides training for the disclosure of outside activities, relationships, and interests through the M-Inform disclosure system. Completion of this training is a mandatory component of the annual disclosure process.",
+      "difficulty": "easy",
+      "rationale": "negation_scope: tests the optional-vs-mandatory distinction (training is mandatory, not optional). Old Doc-4 questions never addressed training."
+    },
+    {
+      "id": "RQ-052",
+      "category": "negation_scope",
+      "question": "Which foreign nationals must the ECO review before they can be granted Visiting Scholar status at U-M?",
+      "expected_answer": "The ECO must review all foreign nationals who are NOT degree-seeking students enrolled at the University before those individuals can be granted Visiting Scholar status.",
+      "source": {
+        "doc_name": "Export Control Policy — U-M Export Control Program Manual",
+        "page_number": 14,
+        "section": "Section Three → Visiting Scholars"
+      },
+      "verbatim_source_text": "The ECO must review all foreign nationals who are not degree-seeking students enrolled at the University before those individuals can be granted Visiting Scholar status.",
+      "difficulty": "medium",
+      "rationale": "negation_scope: the scope hinges on the exclusion 'not degree-seeking students enrolled at the University'; a fresh fact not in the old set."
+    },
+    {
+      "id": "RQ-053",
+      "category": "negation_scope",
+      "question": "In the export license process for foreign nationals participating in export-controlled projects, who is the only person authorized to request a license?",
+      "expected_answer": "Only the Export Control Officer can request a license.",
+      "source": {
+        "doc_name": "Export Control Policy — U-M Export Control Program Manual",
+        "page_number": 16,
+        "section": "Section Four → VI. International Center"
+      },
+      "verbatim_source_text": "Only the Export Control Officer can request a license.",
+      "difficulty": "easy",
+      "rationale": "negation_scope: 'Only the Export Control Officer' restricts authority exclusively to one role; distinct fact and phrasing from old ECO questions."
+    },
+    {
+      "id": "RQ-054",
+      "category": "negation_scope",
+      "question": "Do periods of service in lecturer, adjunct, clinical, or visiting appointments count toward the tenure probationary period at U-M?",
+      "expected_answer": "No. Periods of service in lecturer appointments or adjunct, clinical, or visiting appointments do not count toward the tenure probationary period.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 50,
+        "section": "6.C Tenure Probationary Period (\"Tenure Clock\")"
+      },
+      "verbatim_source_text": "Periods of service in lecturer appointments or adjunct, clinical or visiting appointments do not count toward the tenure probationary period.",
+      "difficulty": "medium",
+      "rationale": "negation_scope: tests scope sensitivity ('do not count') over a list of appointment types; different fact than the old tenure-clock max-length question (TQ-072)."
+    },
+    {
+      "id": "RQ-055",
+      "category": "negation_scope",
+      "question": "Under U-M's policy, does the prohibition on jury and witness service paid leave apply to an employee who is a plaintiff or serves as an expert witness?",
+      "expected_answer": "No. The Jury and Witness Service policy (which excuses employees without loss of compensation for jury duty or testifying) does not apply to an employee who is a plaintiff or serves as an expert witness.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 112,
+        "section": "16.C.5 Jury and Witness Service"
+      },
+      "verbatim_source_text": "This policy does not apply to an employee who is a plaintiff or serves as an expert witness.",
+      "difficulty": "medium",
+      "rationale": "Negation/scope: identifies who is excluded (plaintiff or expert witness) from the jury/witness service benefit."
+    },
+    {
+      "id": "RQ-056",
+      "category": "negation_scope",
+      "question": "Are clinical instructional appointments at U-M with or without tenure, and at what minimum appointment fraction are they made?",
+      "expected_answer": "Clinical instructional appointments are without tenure, and they are made at appointment fractions of 50 percent or greater.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 35,
+        "section": "5.C.2 Clinical Instructional Faculty"
+      },
+      "verbatim_source_text": "Clinical instructional appointments are at appointment fractions of 50 percent or greater, and are without tenure.",
+      "difficulty": "medium",
+      "rationale": "Negation-scope: the answer hinges on the negative scope 'without tenure' attached to clinical appointments, paired with the 50% fraction. The old benchmark's tenure items focus on the Regents' exclusive tenure authority and the 10-year/80% tenure clock, not the without-tenure status of clinical appointments."
+    },
+    {
+      "id": "RQ-057",
+      "category": "negation_scope",
+      "question": "Are University of Michigan faculty eligible for overtime compensation under the Fair Labor Standards Act?",
+      "expected_answer": "No. Faculty are exempt from the overtime provisions in the Fair Labor Standards Act and therefore are not eligible for overtime compensation.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 108,
+        "section": "14.H Overtime Compensation"
+      },
+      "verbatim_source_text": "Faculty are exempt from the overtime provisions in the Fair Labor Standards Act and, therefore, are not eligible for overtime compensation.",
+      "difficulty": "easy",
+      "rationale": "Negation/exclusion fact: faculty are NOT eligible for overtime. Tests whether the model correctly conveys the exemption rather than overclaiming eligibility. Not previously asked."
+    },
+    {
+      "id": "RQ-058",
+      "category": "negation_scope",
+      "question": "Under the U-M Procurement policy, which purchases are exempt from the competitive bid requirement because the transactions are internal to the university?",
+      "expected_answer": "Goods or services bought from Internal Service Providers are exempt from the competitive bid requirement since the transactions are internal to the university.",
+      "source": {
+        "doc_name": "Procurement Policy — Procurement General Policies and Procedures",
+        "page_number": 9,
+        "section": "XI. COMPETITIVE BID PROCESS"
+      },
+      "verbatim_source_text": "Goods or services bought from Internal Service Providers are exempt from this requirement since the transactions are internal to the university.",
+      "difficulty": "medium",
+      "rationale": "negation_scope: identifies the exemption/exception to the competitive bid requirement. Old set covers the threshold and anti-splitting rule but not this exemption."
+    },
+    {
+      "id": "RQ-059",
+      "category": "numeric_enumeration",
+      "question": "How many COI offices and corresponding committees has the VPRI authorized as designated officials to review disclosed outside activities and manage conflicts in research, sponsored projects, and technology transfer?",
+      "expected_answer": "Two COI offices and corresponding committees.",
+      "source": {
+        "doc_name": "Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+        "page_number": 3,
+        "section": "B. Review"
+      },
+      "verbatim_source_text": "The VPRI has authorized two COI offices and corresponding committees as designated officials to review disclosed outside activities, relationships, and interests, and manage perceived or actual Conflicts related to research, sponsored projects, and technology transfer agreements.",
+      "difficulty": "medium",
+      "rationale": "numeric_enumeration: a count (two COI offices/committees) authorized by the VPRI. Old Doc-4 questions covered disclosure cadence, appeals, and the VPRI's role, not this count."
+    },
+    {
+      "id": "RQ-060",
+      "category": "numeric_enumeration",
+      "question": "Under SPG 601.12, what three things must the University's contingency plans for institutional data include, at minimum?",
+      "expected_answer": "At minimum, the contingency plans must include data backup, disaster recovery, and emergency mode operations procedures.",
+      "source": {
+        "doc_name": "Data Privacy, Data Protection Policy — Institutional Data Resource Management Policy SPG 601.12",
+        "page_number": 1,
+        "section": "III. POLICY"
+      },
+      "verbatim_source_text": "These contingency plans shall include, but are not limited to, data backup, disaster recovery, and emergency mode operations procedures.",
+      "difficulty": "medium",
+      "rationale": "Enumeration of the three required components of contingency plans. This clause was never used in the old benchmark, which only covered data ownership, classifications, and stewards from this doc. The 'but are not limited to' phrasing also probes whether the answer over-claims the list as exhaustive."
+    },
+    {
+      "id": "RQ-061",
+      "category": "numeric_enumeration",
+      "question": "When was U-M's central revolving energy fund launched, and how much seed funding was it given to dispense as zero-interest financing?",
+      "expected_answer": "The revolving fund launched in FY22 with $25 million in seed funding, to be dispensed as zero-interest financing over five years.",
+      "source": {
+        "doc_name": "Environmental — Sustainability Policy — FY24 Climate Action Annual Report",
+        "page_number": 14,
+        "section": "FY24 progress"
+      },
+      "verbatim_source_text": "The revolving fund launched in FY22, with $25 million in seed funding to dispense with zero-interest financing over five years.",
+      "difficulty": "easy",
+      "rationale": "Asks for two specific figures (launch year FY22, $25M seed) plus the financing term. Tests precise numeric retrieval from a single sentence; distinct from the old $7.3M-dispensed angle."
+    },
+    {
+      "id": "RQ-062",
+      "category": "numeric_enumeration",
+      "question": "How much did U-M issue in 'green bonds' in 2022, and how much of that allocation had been dispensed as of March 31, 2024?",
+      "expected_answer": "U-M issued $300 million in green bonds in 2022, and as of March 31, 2024 had dispensed $68 million (referred to as $68M of the original $300M) to support capital projects with environmental and climate-related design features.",
+      "source": {
+        "doc_name": "Environmental — Sustainability Policy — FY24 Climate Action Annual Report",
+        "page_number": 18,
+        "section": "FY24 progress"
+      },
+      "verbatim_source_text": "In 2022, U-M announced the issuance of $300 million in \"green bonds.\" As of March 31, 2024, U-M has dispensed $68M of the original $300M allocation to support capital projects with environmental and climate-related design features.",
+      "difficulty": "medium",
+      "rationale": "Requires two distinct dollar figures ($300M issued, $68M dispensed) and an as-of date. Tests precise multi-number retrieval; green bonds are untouched by old questions."
+    },
+    {
+      "id": "RQ-063",
+      "category": "numeric_enumeration",
+      "question": "How many full academic terms does the University of Michigan conduct each year, and what are they called?",
+      "expected_answer": "The University conducts three full academic terms each year: fall (Term I), winter (Term II), and the spring and summer half terms (Terms III-A and III-B).",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 43,
+        "section": "5.F.9 Term Appointments (Closed-ended Appointments)"
+      },
+      "verbatim_source_text": "The University conducts three full academic terms each year: fall (Term I), winter (Term II) and the spring and summer half terms (Terms III-A and III-B).",
+      "difficulty": "medium",
+      "rationale": "numeric_enumeration: count plus the named list of terms; a fresh fact from the term-appointments section."
+    },
+    {
+      "id": "RQ-064",
+      "category": "numeric_enumeration",
+      "question": "For dependent care demands during the tenure probationary period, how much time may a faculty member request to exclude per request, and what is the overall maximum?",
+      "expected_answer": "An exclusion of one year for each dependent care request, up to a maximum of two years.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 53,
+        "section": "Dependent Care"
+      },
+      "verbatim_source_text": "be granted an exclusion of one year for each dependent care request from the countable years of service that constitute that individual's tenure probationary period, up to a maximum of two years.",
+      "difficulty": "medium",
+      "rationale": "numeric_enumeration: a per-request amount plus an overall numeric cap (one year each, max two years); fresh fact not in the old set."
+    },
+    {
+      "id": "RQ-065",
+      "category": "numeric_enumeration",
+      "question": "How many University-designated holidays plus how many floating holidays are faculty and staff granted time off to observe under the University-wide holidays policy?",
+      "expected_answer": "Seven University-designated holidays, plus one floating holiday.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 114,
+        "section": "16.D.1 Holidays (University-wide)"
+      },
+      "verbatim_source_text": "faculty members and staff are to be granted time off work without loss of compensation in order to observe the following seven University-designated holidays, plus one floating holiday:",
+      "difficulty": "easy",
+      "rationale": "A count (seven + one floating) presented as an enumeration of holidays."
+    },
+    {
+      "id": "RQ-066",
+      "category": "numeric_enumeration",
+      "question": "How many members does the University of Michigan's Board of Regents have, and how many are elected to eight-year terms every two years?",
+      "expected_answer": "The University of Michigan is governed by an eight-member Board of Regents, and every two years two Regents are elected to eight-year terms in statewide November elections.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 22,
+        "section": "3.B Regents"
+      },
+      "verbatim_source_text": "The University of Michigan is governed by an eight-member Board of Regents. Candidates for the board are elected for staggered terms in statewide November elections. Every two years two Regents are elected to eight-year terms.",
+      "difficulty": "easy",
+      "rationale": "A clean numeric-enumeration fact (8 members, 2 elected every 2 years to 8-year terms) stated explicitly in one passage. Distinct from the old benchmark, which never tests Board of Regents composition; the closest old items cover SACUA composition and lobbying counts."
+    },
+    {
+      "id": "RQ-067",
+      "category": "numeric_enumeration",
+      "question": "On the University of Michigan campuses, how soon after the final examination are grades due on each campus?",
+      "expected_answer": "On the Ann Arbor and UM-Flint campuses, grades are due within 72 hours after the scheduled final examination; on the UM-Dearborn campus, grades are due 48 hours after the final exam.",
+      "source": {
+        "doc_name": "Faculty Handbook",
+        "page_number": 80,
+        "section": "8.D.10 Grades"
+      },
+      "verbatim_source_text": "On the Ann Arbor and UM-Flint campuses, grades are due within 72 hours after the scheduled final examination. On the UM-Dearborn campus, grades are due 48 hours after the final exam.",
+      "difficulty": "medium",
+      "rationale": "Tests retrieval of two distinct campus-specific numeric deadlines in one sentence; risk is conflating the 72-hour and 48-hour figures across campuses. Not in the old benchmark (grades-due deadline never asked)."
+    },
+    {
+      "id": "RQ-068",
+      "category": "numeric_enumeration",
+      "question": "How many general types of Prohibited Conduct does the Sexual and Gender-Based Misconduct policy (SPG 601.89) cover, and what are they?",
+      "expected_answer": "The Policy covers two general types of Prohibited Conduct: Sexual and Gender-Based Misconduct and Title IX Misconduct.",
+      "source": {
+        "doc_name": "Workplace Harassment — Sexual Misconduct Policy — Policy on Sexual and Gender-Based Misconduct (SPG 601.89)",
+        "page_number": 4,
+        "section": "III. POLICY REGULATIONS AND REPORTING"
+      },
+      "verbatim_source_text": "The Policy covers two general types of Prohibited Conduct: Sexual and Gender-Based Misconduct and Title IX Misconduct, as described more fully in Section III of the Policy.",
+      "difficulty": "medium",
+      "rationale": "numeric_enumeration: a count (two) plus the list of the two categories; no old question asked for this enumeration."
+    },
+    {
+      "id": "RQ-069",
+      "category": "multi_hop_synthesis",
+      "question": "When a personally owned device that accesses sensitive institutional data is inspected during an incident investigation under SPG 601.33, which separate SPG governs that access, and what is that other SPG titled?",
+      "expected_answer": "Under SPG 601.33, the University reserves the right to inspect a personally owned device that accesses or maintains sensitive institutional data during an incident investigation, but any such access must be carried out in accordance with SPG 601.11, titled 'Privacy and the Need to Monitor and Access Records.' So the device-security policy supplies the inspection right while deferring the governing privacy rules to SPG 601.11.",
+      "source": {
+        "doc_name": "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+        "page_number": 1,
+        "section": "II. Policy → E. Device Inspection"
+      },
+      "verbatim_source_text": "In the course of an incident investigation, the University reserves the right to inspect a personally owned device that accesses or maintains sensitive institutional data. Any access to a personally owned device will be carried out inaccordance with SPG 601.11, Privacy and the Need to Monitor and Access Records, as well as follow other relevant University protocols, and legal or law enforcement requirements.",
+      "difficulty": "medium",
+      "rationale": "Requires combining the inspection right (E. Device Inspection) with the cross-referenced SPG 601.11 title; the title is named only inline. Single chunk gives the right but the synthesis ties two facts (what the policy permits + which named SPG governs it). Self-contained within 601.33 but spans two facts in one clause that must both be surfaced."
+    },
+    {
+      "id": "RQ-070",
+      "category": "multi_hop_synthesis",
+      "question": "An employee's role changes so they are no longer authorized to access certain sensitive institutional data they had stored on a personally owned device. Combining SPG 601.33's data-return rule with SPG 601.12's authorization principle, what must happen to that data and why is the employee no longer entitled to it?",
+      "expected_answer": "Under SPG 601.33, users must return or delete sensitive institutional data maintained on personally owned devices upon University request or when their role or employment status changes such that they are no longer an authorized user of that data. This connects to SPG 601.12's principle that authorization to access institutional data is based on appropriateness to the user's role and intended use, and access is modified or terminated accordingly — so once the role change removes that appropriateness, the authorization ends and the data must be returned or deleted.",
+      "source": {
+        "doc_name": "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+        "page_number": 1,
+        "section": "II. Policy → C. Data Return/Deletion"
+      },
+      "verbatim_source_text": "Users shall return or delete sensitive institutional data maintained on personally owned devices upon request from the University or when their role or employment status changes such that they are no longer an authorized user of that data.",
+      "difficulty": "hard",
+      "rationale": "Requires combining 601.33's data-return obligation (C. Data Return/Deletion) with 601.12's role-based authorization rationale ('Authorization to access institutional data ... will be based on appropriateness to the user's role and the intended use ... terminated in accordance with University policies'). Secondary doc: Data Privacy SPG 601.12, p1, III. Policy. Neither chunk alone explains both the action and its underlying authorization basis."
+    },
+    {
+      "id": "RQ-071",
+      "category": "multi_hop_synthesis",
+      "question": "A personally owned device storing sensitive institutional data is the subject of a subpoena. Combining SPG 601.33's rules on document production and incident-related inspection, what two distinct obligations does the employee face — production of the records/device, and what governs any access carried out by the University?",
+      "expected_answer": "Under SPG 601.33, University employees, agents and affiliates must produce records or data — or the devices on which they are stored — upon request of the University when those are subject to document requests or document production such as warrants, subpoenas, or court orders (F. Response to Document Requests and Production). Separately, if the University accesses the personally owned device during an incident investigation, that access must be carried out in accordance with SPG 601.11, Privacy and the Need to Monitor and Access Records. So the employee must produce the device/records, and any University access is governed by SPG 601.11.",
+      "source": {
+        "doc_name": "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+        "page_number": 1,
+        "section": "II. Policy → F. Response to Document Requests and Production"
+      },
+      "verbatim_source_text": "University employees, agents and affiliates must produce these records or data (or the devices on which they are stored) upon request of the University.",
+      "difficulty": "hard",
+      "rationale": "Combines two separate sections of 601.33 — F. Response to Document Requests and Production (production obligation) and E. Device Inspection (access governed by SPG 601.11). No single chunk gives both; requires synthesizing the document-production duty with the privacy-governance cross-reference. Secondary section within same doc, p1."
+    },
+    {
+      "id": "RQ-072",
+      "category": "multi_hop_synthesis",
+      "question": "Combining SPG 601.33's overview of the risks of self-managed devices with its actual policy directive, what shared obligation does the policy place on members of the University community who access sensitive institutional data on personally owned devices, and under what condition is such access permitted at all?",
+      "expected_answer": "SPG 601.33's overview notes that self-managed personally owned devices carry a risk of data loss or unauthorized access, and it directs members of the University community to meet their shared obligation and responsibility to secure such data by properly self-managing the privacy and security settings on their devices. Its policy directive adds the condition: sensitive institutional data shall be accessed or maintained on personally owned devices only when necessary for the performance of University-related duties and activities, with employees taking all required, reasonable, and prudent actions to ensure the data's security and retention.",
+      "source": {
+        "doc_name": "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+        "page_number": 1,
+        "section": "I. Overview + II. Policy"
+      },
+      "verbatim_source_text": "This policy directs members of the University community who access or maintain sensitive institutional data to meet their shared obligation and responsibility to secure such data by properly self-managing the privacy and security settings on their personally owned device.",
+      "difficulty": "medium",
+      "rationale": "Combines the I. Overview shared-obligation statement with the II. Policy 'only when necessary' condition — two distinct sections of 601.33. A single chunk gives one or the other; answering both the obligation and the permitting condition requires synthesis across the two sections."
+    },
+    {
+      "id": "RQ-073",
+      "category": "multi_hop_synthesis",
+      "question": "Under the Institutional Conflict of Interest (ICOI) policy, the ICOI Committee makes a recommendation but is only advisory. Combining the establishment provision with the final-decision provision, who actually makes the final institutional decision on an ICOI case, and what happens to substantive versus non-substantive changes to an approved ICOI management plan?",
+      "expected_answer": "The ICOI Committee is advisory to the President, who holds final authority; the ICOI Committee recommends disposition of cases to the President, and the President (or his/her designee) makes the final institutional decision. After approval of an ICOI management plan, substantive changes will be reviewed by the President, while non-substantive changes will be completed administratively.",
+      "source": {
+        "doc_name": "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+        "page_number": 7,
+        "section": "7. FINAL DECISION AUTHORITY"
+      },
+      "verbatim_source_text": "The ICOI Committee will recommend disposition of cases brought to its attention to the President. The President, or his/her designee, shall make the final institutional decision.\nAfter approval of an ICOI management plan, any change to the plan will be made with revision of, or written amendment to, the plan. Substantive changes will be reviewed by the President. Non-substantive changes will be completed administratively.",
+      "difficulty": "medium",
+      "rationale": "Requires combining Section 5 (Committee is advisory to the President, who holds final authority) with Section 7 (President or designee makes the final decision; substantive vs non-substantive plan changes) — two separate sections of the same primary doc. Secondary anchor: Section 5 'ESTABLISHMENT AND AUTHORITY OF ICOI COMMITTEE' on page 4 of the same Institutional Conflicts of Interest in Research Policy."
+    },
+    {
+      "id": "RQ-074",
+      "category": "multi_hop_synthesis",
+      "question": "The Institutional Conflict of Interest policy names which specific University investment funds are authorized to make direct investments that trigger ICOI Committee disclosure, and separately defines who a 'Covered Official' is. Combining these, which two named institutes' directors can be Covered Officials, and which named investment funds must notify the UMOR COI Office of direct investments?",
+      "expected_answer": "A Covered Official means an executive officer, dean, or director of the Institute for Social Research (ISR) and the Life Sciences Institute (LSI) with day-to-day responsibility for supervising faculty and staff in research. The investment funds that, as part of the disclosure process, must notify the UMOR COI Office of direct investments include MINTS, MBVF, Accelerate Blue, and any similar University controlled investment funds.",
+      "source": {
+        "doc_name": "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+        "page_number": 5,
+        "section": "6. REVIEW PROCESS AND PROCEDURES → B. ICOI Committee Disclosure"
+      },
+      "verbatim_source_text": "In order to manage potential ICOIs, the Office of Technology Transfer, any University investment fund (including MINTS, MBVF, Accelerate Blue, and any similar University controlled investment funds) authorized to make direct investments, the Office of University Development, the Office of the President, and the Office of the Provost will each notify the UMOR COI Office, on behalf of the ICOI Committee, promptly after the following:",
+      "difficulty": "hard",
+      "rationale": "Requires combining the Definitions section (Covered Official = director of ISR and LSI, page 2) with the Review Process section (named investment funds MINTS/MBVF/Accelerate Blue, page 5) of the same primary doc. Two distinct sections must be joined; neither chunk alone yields both halves."
+    },
+    {
+      "id": "RQ-075",
+      "category": "multi_hop_synthesis",
+      "question": "Both conflict-of-interest documents describe noncompliance consequences but tie them to different authorities and disciplinary frameworks. According to the institutional COI policy, who determines noncompliance and what is the maximum sanction, and how does the individual COI policy escalate flagrant or repeated noncompliance and what additional penalty can fraudulent statements bring?",
+      "expected_answer": "Under the institutional COI policy, noncompliance is determined by the appropriate dean, director, supervisor, or conflict of interest committee, and may be subject to institutional sanctions up to and including termination of appointment under applicable disciplinary procedures. Under the individual COI policy, minor noncompliance is resolved cooperatively, but flagrant or repeated noncompliance (after notice) is handled through University disciplinary procedures, and false, fictitious, or fraudulent statements or claims may result in criminal, civil, administrative, or University penalties.",
+      "source": {
+        "doc_name": "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+        "page_number": 7,
+        "section": "8. NON-COMPLIANCE / FAILURE TO DISCLOSE"
+      },
+      "verbatim_source_text": "Noncompliance with this policy or resulting ICOI management plans on the part of a faculty or staff member as determined by the appropriate dean, director, supervisor, or conflict of interest committee may be subject to institutional sanctions up to and including termination of appointment in accordance with applicable disciplinary procedures.",
+      "difficulty": "hard",
+      "rationale": "Requires combining the noncompliance provision of the primary doc (Institutional COI, page 7) with the noncompliance provision of the secondary doc (Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer, Section IV. Noncompliance, page 4: flagrant/repeated noncompliance and criminal/civil/administrative penalties). Genuinely cross-document."
+    },
+    {
+      "id": "RQ-076",
+      "category": "multi_hop_synthesis",
+      "question": "In the individual Conflict of Interest in Research policy, a researcher disagrees with a COI committee determination. Tracing the policy from the determination stage through the appeal stage, what types of requirements can the committee impose if a Conflict exists, and what is the deadline and recipient for appealing that decision?",
+      "expected_answer": "If a Conflict exists, the committee may require things such as public disclosure of the Conflict, monitoring of the research by independent reviewers, restriction of the role or responsibility in the conduct of research, assignment of ombudspersons for students/trainees/junior faculty, additional contractual agreements, and/or modification of the research plan. To appeal, the employee may appeal the COI committee decision in writing to the VPRI within 30 days of the date of the committee's notification of that decision.",
+      "source": {
+        "doc_name": "Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+        "page_number": 3,
+        "section": "C. Determinations / D. Appeal"
+      },
+      "verbatim_source_text": "An employee may appeal a COI committee decision in writing to the VPRI within 30 days of the date of the committee's notification of that decision.",
+      "difficulty": "medium",
+      "rationale": "Combines the Determinations subsection (list of management requirements: public disclosure, monitoring, restriction, ombudspersons, contractual agreements, research-plan modification) with the Appeal subsection (30 days, in writing, to the VPRI) of the same primary doc — two adjacent but distinct sections that must both be retrieved."
+    },
+    {
+      "id": "RQ-077",
+      "category": "multi_hop_synthesis",
+      "question": "The individual COI policy lists sponsor-specific COI regulations the University complies with and identifies a separate addendum policy for one category of federal sponsor. Which named federal agencies' COI regulations does U-M comply with, and which addendum policy and CFR citation govern NIH-funded projects?",
+      "expected_answer": "The University complies with sponsor-specific COI regulations including, but not limited to, the National Science Foundation (NSF), the Department of Energy (DOE), and the National Aeronautics and Space Administration (NASA). For NIH-funded projects, U-M also has a Public Health Service (PHS)-Specific Financial Conflict of Interest Policy as an addendum, which applies to the National Institutes of Health (NIH) and other organizations implementing the PHS policy at 42 CFR Part 50 Subpart F.",
+      "source": {
+        "doc_name": "Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+        "page_number": 1,
+        "section": "I. Policy Statement"
+      },
+      "verbatim_source_text": "The University complies with <u>sponsor-specific COI regulations and guidance</u> for proposed and funded projects including, but not limited to, the National Science Foundation (NSF), the Department of Energy (DOE), and the National Aeronautics and Space Administration (NASA). As an addendum to this policy, U-M also has a <u>Public Health Service (PHS)-Specific Financial Conflict of Interest Policy</u> that applies to the National Institutes of He",
+      "difficulty": "medium",
+      "rationale": "Requires synthesizing two parts of the Policy Statement: the general list of sponsor agencies (NSF/DOE/NASA) and the separate PHS addendum tied to NIH and 42 CFR Part 50 Subpart F. The agency list and the addendum/CFR detail span across the chunk boundary, requiring combination of facts from the same primary doc."
+    },
+    {
+      "id": "RQ-078",
+      "category": "multi_hop_synthesis",
+      "question": "The individual COI policy assigns one institutional official ultimate oversight responsibility, while the institutional COI policy assigns ultimate authority to a different role. Combining both, who is the designated institutional official responsible for oversight of research, sponsored projects, and technology transfer agreements, and who owns/approves the individual COI policy itself?",
+      "expected_answer": "The Vice President for Research and Innovation (VPRI) is the designated institutional official responsible for oversight of research, sponsored projects, and technology transfer agreements, and the individual COI policy is owned and maintained by the VPRI, who approves the final policy and revisions. (By contrast, in the institutional COI policy the President holds final authority over ICOIs.)",
+      "source": {
+        "doc_name": "Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+        "page_number": 5,
+        "section": "I. Policy Statement / V. Governance"
+      },
+      "verbatim_source_text": "This policy is owned and maintained by the VPRI. It will be reviewed and updated, as necessary, on a regular basis. The VPRI will approve the final policy and revisions.",
+      "difficulty": "medium",
+      "rationale": "Combines the Policy Statement (VPRI is the designated institutional official for oversight, page 1) with the Governance section (VPRI owns and approves the policy, page 5) of the same primary doc; contrast with the President's authority in the Institutional COI policy gives the multi-hop framing. The two clauses sit in separate sections."
+    },
+    {
+      "id": "RQ-079",
+      "category": "multi_hop_synthesis",
+      "question": "SPG 601.12 requires contingency planning for systems containing institutional data, including ePHI. Combining its contingency-plan requirement with its definition of ePHI, what must these plans include and what kind of data does ePHI specifically concern?",
+      "expected_answer": "Under SPG 601.12, Disaster Recovery/Business Continuity plans and other methods of responding to emergencies or damage to systems containing institutional data, including electronic protected health information (ePHI), must be developed, implemented, and maintained; these contingency plans must include, but are not limited to, data backup, disaster recovery, and emergency mode operations procedures, plus testing/revision and a criticality analysis. Combined with the policy's definitions section, ePHI is a type of sensitive data created, received, maintained, or transmitted electronically relating to an individual's past, present, or future physical or mental health, the provision of health care, or payment for such care.",
+      "source": {
+        "doc_name": "Data Privacy, Data Protection Policy — Institutional Data Resource Management Policy SPG 601.12",
+        "page_number": 1,
+        "section": "III. POLICY (Contingency plans) + V. DEFINITIONS (ePHI)"
+      },
+      "verbatim_source_text": "These contingency plans shall include, but are not limited to, data backup, disaster recovery, and emergency mode operations procedures. These plans will also address testing of and revision to disaster recovery/business continuity procedures and a criticality analysis.",
+      "difficulty": "hard",
+      "rationale": "Requires combining the contingency-plan content list (III. POLICY, p1) with the ePHI definition (V. DEFINITIONS, p2) — two different sections/pages of 601.12. Neither chunk alone answers both halves (what plans must include + what ePHI is). Intra-doc multi-hop across sections, permitted by the spec."
+    },
+    {
+      "id": "RQ-080",
+      "category": "multi_hop_synthesis",
+      "question": "SPG 601.27 states it is supplemented by mandatory Standards; combining that with its scope statement, are personally owned devices covered by SPG 601.27, and how does the device-security policy SPG 601.33 frame a unit's authority to require specific security settings?",
+      "expected_answer": "SPG 601.27 is platform and technology neutral and applies across the Ann Arbor campus, Michigan Medicine, UM-Dearborn, UM-Flint, all affiliates, and all faculty, staff, workforce members, and sponsored affiliates, and is supplemented by mandatory Standards enforced the same way as the policy. Personally owned devices fall within this framework when they access or maintain sensitive institutional data. SPG 601.33 then operationalizes the device side: employees must maintain device-appropriate security safeguards, and the University or individual units may require that specific security settings and/or software be put in place and maintained on the device.",
+      "source": {
+        "doc_name": "Information Security Policy — Information Security (SPG 601.27)",
+        "page_number": 2,
+        "section": "2. Scope / 4. Supplemental IT Standards"
+      },
+      "verbatim_source_text": "This policy is platform and technology neutral. It applies to the the Ann Arbor campus, Michigan Medicine, UM-Dearborn, UM-Flint, all affiliates, and all faculty, staff, workforce members, sponsored affiliates. It also encompasses:",
+      "difficulty": "hard",
+      "rationale": "Combines 601.27 scope + supplemental-Standards (two sections of the InfoSec doc) with the device-level safeguard authority in 601.33 (B. Device Security: 'the University or individual units may require that specific security settings and/or software ... be put in place'). Secondary doc: Access Control — SPG 601.33, p1, II. Policy → B. Device Security. Requires ≥2 sections plus a second doc."
+    },
+    {
+      "id": "RQ-081",
+      "category": "cross_doc_disambiguation",
+      "question": "M-Inform is referenced in both conflict-of-interest documents. How does the institutional COI policy use M-Inform, versus how the individual COI policy uses it and what disclosure cadence it imposes?",
+      "expected_answer": "In the institutional COI policy, M-Inform is the University's outside activity disclosure and conflict of interest management system in which ICOIs are tracked and monitored, and where the UMOR COI Office flags the corresponding company for a potential ICOI upon receiving disclosures. In the individual COI policy, M-Inform is the disclosure system in which covered employees must disclose outside activities, relationships, and interests at least annually and within 30 days of a change or engagement in new reportable outside activities.",
+      "source": {
+        "doc_name": "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+        "page_number": 5,
+        "section": "6. REVIEW PROCESS AND PROCEDURES → C. Process of Tracking Financial Interest"
+      },
+      "verbatim_source_text": "C. Process of Tracking Financial Interest: ICOIs will be tracked and monitored in M-Inform, the University's outside activity disclosure and conflict of interest management system. Upon receipt of the disclosures in Section 5.B. of this policy, the UMOR COI Office shall flag the corresponding company in M-Inform for a potential ICOI.",
+      "difficulty": "medium",
+      "rationale": "Same system (M-Inform) appears in both docs with different roles. Primary anchor: institutional COI policy uses M-Inform for tracking/flagging companies. Secondary doc: 'Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer' (page 2, A. Disclosure Requirements) uses M-Inform for employee disclosure at least annually / within 30 days. Distinct prior question TQ asked only about the records-retention/keeping-current pairing; this disambiguates M-Inform's role across docs."
+    },
+    {
+      "id": "RQ-082",
+      "category": "cross_doc_disambiguation",
+      "question": "Both COI policies invoke the overarching University conflict-of-interest Standard Practice Guide, but identify it slightly differently. Which SPG number is named as the University's overarching COI/COC policy in each document, and what does each say that SPG addresses or requires?",
+      "expected_answer": "Both documents point to the same overarching guide. The institutional COI policy lists Standard Practice Guide 201.65-1 as addressing the University-wide implementation of policies for academic or administrative units regarding conflicts of interest and conflicts of commitment for University faculty and staff. The individual COI policy identifies SPG 201.65-1 as the overarching University policy on Conflicts of Interest (COIs) and Conflicts of Commitment (COCs), which requires employees to provide appropriate disclosure of their outside activities, relationships, and interests.",
+      "source": {
+        "doc_name": "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+        "page_number": 1,
+        "section": "2. POLICY COMPLEMENTS"
+      },
+      "verbatim_source_text": "B. The University's <u>Standard Practice Guide 201.65-1</u> addresses the University-wide implementation of policies for academic or administrative units regarding conflicts of interest and conflicts of commitment for University faculty and staff.",
+      "difficulty": "medium",
+      "rationale": "Same SPG (201.65-1) named in both docs with different descriptions. Primary anchor: institutional COI policy 'Policy Complements' section. Secondary doc: individual COI policy ('Conflict of Interest Policy — Policy for Conflicts of Interest...'), page 1 Policy Statement, where SPG 201.65-1 is the overarching COI/COC policy requiring disclosure. Distinct from the prior procurement-vs-individual-COI SPG 201.65-1 question, which paired procurement with the individual policy; this pairs the two COI policies."
+    },
+    {
+      "id": "RQ-083",
+      "category": "cross_doc_disambiguation",
+      "question": "The institutional COI policy applies to ICOIs while pointing personal conflicts elsewhere. Which document does the institutional COI policy say covers personal conflicts of interest that arise when a faculty member benefits financially from their own research, and what disclosure system and cadence does that other document then require?",
+      "expected_answer": "The institutional COI policy states that personal conflicts of interest — such as when a faculty member stands to benefit financially from the results of his/her own research — are covered by the Policy for Identification and Management of Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer (the individual COI policy). That individual COI policy requires covered employees to disclose outside activities, relationships, and interests in the M-Inform disclosure system at least annually and within 30 days of a change or new reportable activity.",
+      "source": {
+        "doc_name": "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+        "page_number": 1,
+        "section": "1. POLICY PURPOSE AND SUMMARY"
+      },
+      "verbatim_source_text": "Personal conflicts of interest are covered by the <u>Policy for Identification and Management of Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer</u>.",
+      "difficulty": "medium",
+      "rationale": "Disambiguates institutional vs personal/individual COI scope and hands off to the secondary doc. Primary anchor in the institutional COI policy points personal conflicts to the individual policy; secondary doc 'Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer' supplies the M-Inform annual/30-day disclosure cadence (page 2, A. Disclosure Requirements). Cross-doc handoff, not a duplicate of the prior 'who holds final authority vs designated official' question."
+    },
+    {
+      "id": "RQ-084",
+      "category": "cross_doc_disambiguation",
+      "question": "The term 'conflict of interest committee' appears in both COI documents, but they refer to different bodies with different scopes. Which committee governs institutional conflicts of interest and to whom is it advisory, versus which offices/committees handle individual conflicts in research, and who designated them?",
+      "expected_answer": "The Institutional Conflict of Interest (ICOI) Committee governs institutional conflicts of interest and is advisory to the President of the University, who holds final authority over ICOIs. For individual conflicts of interest in research, the VPRI has authorized two COI offices and corresponding committees as designated officials to review disclosures and manage Conflicts related to research, sponsored projects, and technology transfer agreements.",
+      "source": {
+        "doc_name": "Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+        "page_number": 3,
+        "section": "B. Review"
+      },
+      "verbatim_source_text": "The VPRI has authorized two COI offices and corresponding committees as designated officials to review disclosed outside activities, relationships, and interests, and manage perceived or actual Conflicts related to research, sponsored projects, and technology transfer agreements.",
+      "difficulty": "hard",
+      "rationale": "Same term ('conflict of interest committee') governs differently across the two docs. Primary anchor in the individual COI policy (two COI offices/committees authorized by VPRI); secondary doc is the 'Compliance Policy — Institutional Conflicts of Interest in Research Policy', where the ICOI Committee is advisory to the President (Section 5). Disambiguation across two docs."
+    },
+    {
+      "id": "RQ-085",
+      "category": "cross_doc_disambiguation",
+      "question": "The role of overseeing and adjudicating conflicts differs between the institutional and individual COI policies. In the institutional COI policy, who has final authority and to whom does the committee recommend disposition; in the individual COI policy, who adjudicates an appeal and what happens if that official is themselves conflicted?",
+      "expected_answer": "In the institutional COI policy, the President of the University holds final authority over ICOIs, and the ICOI Committee recommends disposition of cases to the President, who (or whose designee) makes the final institutional decision. In the individual COI policy, the VPRI (or the VPRI's designee) adjudicates a written appeal within 30 days; if the VPRI has a Conflict related to the case, the Provost or another Executive Officer without such a Conflict adjudicates the appeal.",
+      "source": {
+        "doc_name": "Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+        "page_number": 3,
+        "section": "D. Appeal"
+      },
+      "verbatim_source_text": "If the VPRI has a Conflict related to the case, the Provost or another Executive Officer without such a Conflict will adjudicate the appeal.",
+      "difficulty": "hard",
+      "rationale": "Disambiguates the final-authority/adjudication role across the two docs: President for institutional (secondary doc 'Compliance Policy — Institutional Conflicts of Interest in Research Policy', Sections 5 and 7) vs VPRI (with Provost fallback) for individual (primary doc). Distinct from prior 'who adjudicates a COI appeal when the VPRI has a conflict' single-doc question because it requires contrasting the two policies' authority structures."
+    },
+    {
+      "id": "RQ-086",
+      "category": "cross_doc_disambiguation",
+      "question": "U-M's Information Security policy (SPG 601.27) says all university information is classified by 'sensitivity' but does not name the classification levels; which other policy in this set actually defines the named data classifications, and what are the three it lists by name?",
+      "expected_answer": "SPG 601.27 (Information Security) refers to classifying information by sensitivity but does not name the classification levels in this document. The Institutional Data Resource Management Policy (SPG 601.12) is the policy that defines the named classifications: it defines PUBLIC DATA, PRIVATE/CONFIDENTIAL DATA (the default category), and SENSITIVE DATA. So 601.27 invokes classification while 601.12 supplies the named definitions.",
+      "source": {
+        "doc_name": "Data Privacy, Data Protection Policy — Institutional Data Resource Management Policy SPG 601.12",
+        "page_number": 2,
+        "section": "V. DEFINITIONS"
+      },
+      "verbatim_source_text": "PUBLIC DATA refers to data whose disclosure to the general public poses little or no risk to the University's reputation, resources, services, or individuals.",
+      "difficulty": "hard",
+      "rationale": "Same concept ('data classification by sensitivity') appears in both 601.27 and 601.12, but only 601.12 defines the named levels (Public/Private-Confidential/Sensitive). Secondary doc: Information Security Policy — Information Security (SPG 601.27), p2, '3. Policy'. Distinct from TQ-038/TQ-020: TQ-038 was about the sensitive-data definition ownership vs 601.33; TQ-020 asked the count of levels in 601.27. Here the disambiguation is which doc names the classification scheme."
+    },
+    {
+      "id": "RQ-087",
+      "category": "cross_doc_disambiguation",
+      "question": "Under SPG 601.12, who at the unit level is accountable for implementing the Institutional Data Resource Management Policy and ensuring compliance, and how does that allocation of responsibility compare to who oversees enforcement of the Information Security policy (SPG 601.27)?",
+      "expected_answer": "Under SPG 601.12, every University Dean and Director is responsible for implementing and ensuring compliance with the Institutional Data Resource Management Policy within their stewardship, and must initiate corrective action with proper authorities if needed. This differs from SPG 601.27, where the Office of the Chief Information Security Officer (CISO) holds central, university-wide responsibility for developing, implementing, monitoring, and enforcing the information security program. So 601.12 places implementation/compliance on each Dean and Director, while 601.27 centralizes program enforcement in the CISO.",
+      "source": {
+        "doc_name": "Data Privacy, Data Protection Policy — Institutional Data Resource Management Policy SPG 601.12",
+        "page_number": 2,
+        "section": "IV. RESPONSIBILITIES FOR IMPLEMENTATION"
+      },
+      "verbatim_source_text": "Every University Dean and Director is responsible for implementing and ensuring compliance with the University of Michigan Institutional Data Resource Management Policy and must initiate corrective action with the proper authorities of the University if it is needed.",
+      "difficulty": "hard",
+      "rationale": "Both docs assign 'who is responsible' but at different levels (distributed Deans/Directors in 601.12 vs central CISO in 601.27). Secondary doc: Information Security Policy — Information Security (SPG 601.27), p3, '5. Oversight and Enforcement'. The disambiguation is the contrasting unit-level vs central allocation; not covered by any existing TQ."
+    },
+    {
+      "id": "RQ-088",
+      "category": "cross_doc_disambiguation",
+      "question": "Both SPG 601.27 (Information Security) and SPG 601.12 (Institutional Data Resource Management) speak to protecting 'institutional data,' but which policy actually enumerates the criteria that make a data element 'institutional data,' and name one of those criteria?",
+      "expected_answer": "SPG 601.12 (Institutional Data Resource Management Policy) is the policy that enumerates the criteria defining 'institutional data' — for example, that it is relevant to planning, managing, operating, controlling, or auditing administrative functions of a unit; or is created/received/maintained/transmitted as a result of educational, clinical, research, or patient care activities; or is generally referenced or required by more than one organizational unit; or is included in an official University administrative report. SPG 601.27 requires that all institutional data be protected according to sensitivity but does not list these definitional criteria, deferring the definition to 601.12.",
+      "source": {
+        "doc_name": "Data Privacy, Data Protection Policy — Institutional Data Resource Management Policy SPG 601.12",
+        "page_number": 2,
+        "section": "V. DEFINITIONS"
+      },
+      "verbatim_source_text": "INSTITUTIONAL DATA refers to a data element which satisfies one or more of the following criteria:",
+      "difficulty": "medium",
+      "rationale": "The term 'institutional data' is central to both 601.27 and 601.12, but only 601.12 enumerates the definitional criteria. Secondary doc: Information Security Policy — Information Security (SPG 601.27), p2, '3. Policy' ('All institutional data must be protected ...'). The disambiguation is which doc owns the definition vs which merely uses it; not covered by existing TQs."
+    },
+    {
+      "id": "RQ-089",
+      "category": "cross_doc_disambiguation",
+      "question": "Both SPG 601.27 (Information Security) and SPG 601.07 (Responsible Use) describe their applicability, but who is responsible for developing, implementing, and enforcing the broader information security program — and is that responsibility stated in 601.27 or 601.07?",
+      "expected_answer": "The Office of the Chief Information Security Officer (CISO) is responsible for the development, implementation, monitoring, and enforcement of the University's information security program. This responsibility is stated in SPG 601.27 (Information Security), in its Oversight and Enforcement section — not in SPG 601.07 (Responsible Use), which instead directs misuse reports to the IT User Advocate / Compliance Hotline.",
+      "source": {
+        "doc_name": "Information Security Policy — Information Security (SPG 601.27)",
+        "page_number": 3,
+        "section": "5. Oversight and Enforcement"
+      },
+      "verbatim_source_text": "The Office of the Chief Information Security Officer (CISO) is responsible for the development, implementation, monitoring, and enforcement of the university's information security program.",
+      "difficulty": "medium",
+      "rationale": "Disambiguates which of two overlapping IT-governance policies (601.27 vs 601.07) owns the program-level enforcement responsibility. Secondary doc: Acceptable Use Policy — Responsible Use of Information Resources SPG 601.07. Distinct from TQ-009 (which just asked who, single doc); here the required answer is the cross-doc attribution that the responsibility lives in 601.27 and not 601.07."
+    },
+    {
+      "id": "RQ-090",
+      "category": "cross_doc_disambiguation",
+      "question": "Both the personally-owned-device policy (SPG 601.33) and the Information Security policy (SPG 601.27) describe consequences for violations. Beyond the shared disciplinary actions, what additional financial consequence does one of them attach to a department or unit, and which policy states it?",
+      "expected_answer": "Both SPG 601.33 and SPG 601.27 list disciplinary actions up to non-reappointment, discharge, dismissal, and legal action for violations. However, SPG 601.27 (Information Security) additionally states that any U-M department or unit found to have violated the policy may be held accountable for the financial penalties, legal fees, and other remediation costs associated with a resulting information security incident and other regulatory non-compliance — a unit-level financial liability that the SPG 601.33 device policy does not impose.",
+      "source": {
+        "doc_name": "Information Security Policy — Information Security (SPG 601.27)",
+        "page_number": 3,
+        "section": "6. Violations and Sanctions"
+      },
+      "verbatim_source_text": "Any U-M department or unit found to have violated this policy may be held accountable for the financial penalties, legal fees, and other remediation costs associated with a resulting information security incident and other regulatory non-compliance.",
+      "difficulty": "medium",
+      "rationale": "Distinct from TQ-047 (which contrasted 601.27 sanctions with 601.07). Here the secondary doc is the device policy SPG 601.33 (p1, III. Applicability — 'disciplinary action up to and including restricting the ability to use a personally owned device ... non-reappointment, discharge, dismissal, and/or legal action'). The discriminator is the unit-financial-liability clause unique to 601.27 vs the device-restriction clause unique to 601.33."
+    },
+    {
+      "id": "RQ-091",
+      "category": "unanswerable",
+      "question": "What is the maximum annual salary stipend a U-M faculty member receives while on modified duties for new parents under SPG 201.93?",
+      "expected_answer": "Not answerable from the corpus. The Faculty Handbook states that modified duties for new parents are provided 'without a reduction in salary' but gives no salary stipend figure or dollar amount.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "hard",
+      "rationale": "unanswerable: plausibly about the modified-duties section (which the doc does cover) but the specific dollar stipend figure is genuinely absent (policy says only 'without a reduction in salary')."
+    },
+    {
+      "id": "RQ-092",
+      "category": "unanswerable",
+      "question": "Under the Faculty Handbook, what is the maximum dollar amount of life insurance coverage the University provides to faculty at no cost during a leave of absence without salary?",
+      "expected_answer": "The corpus does not state any life insurance coverage dollar amount provided during a leave of absence; this specific fact is not present in the document.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "hard",
+      "rationale": "Plausibly about leaves/benefits (the doc covers leaves of absence and benefit coverage during leave) but no specific life-insurance dollar amount is stated anywhere in the corpus; abstention test."
+    },
+    {
+      "id": "RQ-093",
+      "category": "unanswerable",
+      "question": "Under U-M's Export Control Program, what is the maximum term of imprisonment for a willful criminal violation of the Export Administration Regulations (EAR)?",
+      "expected_answer": "This is not answerable from the corpus. The Export Control Program Manual lists 'Criminal Sanctions for Willful Violations of the EAR' as a heading and gives the civil (administrative) fine amounts ($12,000/$120,000), but it states no maximum prison term or years of imprisonment for criminal EAR violations.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "hard",
+      "rationale": "unanswerable: plausibly about EAR penalties (the doc has a 'Criminal Sanctions' header and civil fine figures), but the specific maximum imprisonment term is genuinely absent (verified: no 'prison', 'imprisonment', or 'years' penalty value in the corpus)."
+    },
+    {
+      "id": "RQ-094",
+      "category": "unanswerable",
+      "question": "Under the U-M Procurement policy, what is the maximum dollar amount allowed for a single petty cash reimbursement to a supplier?",
+      "expected_answer": "The policy does not specify a maximum dollar amount for petty cash reimbursements; it states only that petty cash is used when use of a Purchase Order or PCard is impractical and the expenditure is of a low dollar amount.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "medium",
+      "rationale": "unanswerable: the petty cash section describes 'low dollar amount' qualitatively but never gives a specific maximum dollar figure, so the precise value is genuinely absent."
+    },
+    {
+      "id": "RQ-095",
+      "category": "unanswerable",
+      "question": "Under SPG 601.33, what minimum encryption algorithm (for example, AES-256) must be enabled on a personally owned device before it may store sensitive institutional data?",
+      "expected_answer": "The corpus does not specify any minimum encryption algorithm or standard. SPG 601.33 requires up-to-date, device-appropriate security safeguards and allows units to require specific security settings or software, but it names no particular encryption algorithm such as AES-256.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "hard",
+      "rationale": "unanswerable: plausibly about device security, but no specific encryption algorithm/standard appears anywhere in the corpus; tests abstention."
+    },
+    {
+      "id": "RQ-096",
+      "category": "unanswerable",
+      "question": "Under the Institutional Conflicts of Interest policy, what is the maximum dollar value of equity the University may hold in a publicly-traded company before it must be disclosed to the ICOI Committee?",
+      "expected_answer": "The corpus does not state a maximum dollar value of publicly-traded equity that the University may hold before disclosure; the policy states publicly-traded equity counts as an institutional financial interest when ownership interests exceed $100,000 in value, but it specifies no upper maximum.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "hard",
+      "rationale": "unanswerable: plausibly about the ICOI dollar thresholds (which exist in the doc), but the specific 'maximum allowable' equity value is genuinely absent — the policy only gives a $100,000 disclosure trigger, no maximum cap, so an honest system must abstain."
+    },
+    {
+      "id": "RQ-097",
+      "category": "unanswerable",
+      "question": "According to the Faculty Handbook, what is the exact annual base salary of the University of Michigan's president?",
+      "expected_answer": "The documents do not state the exact annual base salary of the University of Michigan's president. The Faculty Handbook describes the president's responsibilities and appointment but does not provide a salary figure.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "medium",
+      "rationale": "Plausibly on-topic (the handbook discusses the president's role, executive officers, and compensation chapters in the ToC) but the specific dollar figure for the president's salary is genuinely absent from the corpus, making it correctly unanswerable."
+    },
+    {
+      "id": "RQ-098",
+      "category": "unanswerable",
+      "question": "What is the maximum annual salary increase percentage that the University of Michigan guarantees to tenured faculty under the Faculty Handbook?",
+      "expected_answer": "The document does not state any guaranteed maximum annual salary increase percentage for tenured faculty; merit increases are described as decided by the dean, director, or unit executive committee with University-wide targets suggested annually, but no specific guaranteed percentage is given.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "hard",
+      "rationale": "Plausibly about the compensation/merit-increase sections (14.A-14.G) which discuss salary and merit increases, but no guaranteed maximum annual increase percentage is stated anywhere in the file - genuinely absent. Tests abstention."
+    },
+    {
+      "id": "RQ-099",
+      "category": "unanswerable",
+      "question": "What dollar amount of penalties did U-M pay to the EPA in FY24 for environmental compliance violations?",
+      "expected_answer": "The report does not state any EPA penalty amount paid by U-M for compliance violations; no such figure is present in the document, so this cannot be answered from the source.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "hard",
+      "rationale": "Plausibly on-topic (the report mentions EPA Green Power Partnership membership) but contains no EPA penalty or violation-fine figure anywhere, so the specific answer is genuinely absent. Tests correct abstention."
+    },
+    {
+      "id": "RQ-100",
+      "category": "unanswerable",
+      "question": "Under SPG 601.27 (Information Security Policy), how many hours of annual information security awareness training are faculty and staff required to complete?",
+      "expected_answer": "The documents do not specify any number of hours of annual information security awareness training required of faculty and staff. This information is not present in the corpus.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "medium",
+      "rationale": "Plausibly about the Information Security Policy's training topic, but SPG 601.27 (and the other two assigned docs) never states any required number of training hours; the Data Privacy doc mentions providing education/training generally but gives no hour requirement. The specific answer is genuinely absent, so the model should abstain."
+    }
+  ]
+}

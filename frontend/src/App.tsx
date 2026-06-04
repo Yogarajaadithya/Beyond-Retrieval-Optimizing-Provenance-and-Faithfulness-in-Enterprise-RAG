@@ -1,10 +1,11 @@
 import { useState } from "react";
 import ChatView from "./components/ChatView";
-import FaithfulnessView from "./components/FaithfulnessView";
 import CompareView from "./components/CompareView";
+import { useTheme } from "./ThemeContext";
+import { chatToMarkdown, downloadText } from "./exportMarkdown";
 import type { ChatMessage, Mode, EvaluationResponse, SourceItem, EvalEntry } from "./types";
 
-type Tab = "chat" | "faithfulness" | "compare";
+type Tab = "chat" | "compare";
 
 const WELCOME: ChatMessage = {
   id: "welcome",
@@ -13,19 +14,22 @@ const WELCOME: ChatMessage = {
 };
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "chat",          label: "Chat" },
-  { id: "faithfulness",  label: "Faithfulness & Provenance" },
-  { id: "compare",       label: "Compare" },
+  { id: "chat",    label: "Chat" },
+  { id: "compare", label: "Compare" },
 ];
 
+const TOP_BAR_HEIGHT = 48; // slimmed from 56px
+
 export default function App() {
+  const { mode: themeMode, colors, toggle: toggleTheme } = useTheme();
   const [tab, setTab] = useState<Tab>("chat");
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME]);
   const [chatMode, setChatMode] = useState<Mode>("normal");
 
-  // Evaluation history — newest entry first
+  // Evaluation history — newest entry first.
   const [evalEntries, setEvalEntries] = useState<EvalEntry[]>([]);
-  const evalReady = evalEntries.some((e) => e.evalResult?.status === "done");
+  // Which entry the Faithfulness side panel is focused on (null = follow latest).
+  const [selectedQueryId, setSelectedQueryId] = useState<string | null>(null);
 
   // Compare tab prefill
   const [compareQuestion, setCompareQuestion]   = useState<string | undefined>();
@@ -33,10 +37,18 @@ export default function App() {
   function handleClearChat() {
     setMessages([WELCOME]);
     setEvalEntries([]);
+    setSelectedQueryId(null);
   }
 
   function handleClearEvals() {
     setEvalEntries([]);
+    setSelectedQueryId(null);
+  }
+
+  function handleExportChat() {
+    const md = chatToMarkdown(messages, evalEntries);
+    const ts = new Date().toISOString().replace(/[:T]/g, "-").slice(0, 19);
+    downloadText(md, `chat-${ts}.md`);
   }
 
   function handleCompareAll(question: string) {
@@ -58,17 +70,19 @@ export default function App() {
   return (
     <div style={{
       height: "100vh", display: "flex", flexDirection: "column",
-      background: "#f3f4f6", fontFamily: "'Inter', 'Segoe UI', sans-serif",
+      background: colors.bg, fontFamily: "'Inter', 'Segoe UI', sans-serif",
+      transition: "background-color 0.2s ease",
     }}>
       {/* Top bar */}
       <div style={{
-        background: "#fff", borderBottom: "1px solid #e5e7eb",
-        padding: "0 24px", display: "flex", alignItems: "center",
-        height: "56px", flexShrink: 0,
+        background: colors.surface, borderBottom: `1px solid ${colors.border}`,
+        padding: "0 20px", display: "flex", alignItems: "center",
+        height: `${TOP_BAR_HEIGHT}px`, flexShrink: 0,
+        transition: "background-color 0.2s ease, border-color 0.2s ease",
       }}>
-        <div style={{ fontWeight: 800, fontSize: "16px", color: "#111827", marginRight: "32px" }}>
-          Faculty Handbook RAG
-          <span style={{ fontWeight: 400, fontSize: "12px", color: "#9ca3af", marginLeft: "8px" }}>
+        <div style={{ fontWeight: 700, fontSize: "14px", color: colors.textPrimary, marginRight: "28px", letterSpacing: "-0.01em" }}>
+          Multi-Mode RAG System
+          <span style={{ fontWeight: 400, fontSize: "11px", color: colors.textFaint, marginLeft: "8px" }}>
             Master's Thesis Demo
           </span>
         </div>
@@ -76,55 +90,50 @@ export default function App() {
         {/* Tabs */}
         {TABS.map((t) => (
           <button key={t.id} onClick={() => setTab(t.id)} style={{
-            padding: "0 20px", height: "56px", border: "none",
+            padding: "0 16px", height: `${TOP_BAR_HEIGHT}px`, border: "none",
             background: "none", cursor: "pointer",
-            fontSize: "14px", fontWeight: 600,
-            color: tab === t.id ? "#2563eb" : "#6b7280",
-            borderBottom: tab === t.id ? "2px solid #2563eb" : "2px solid transparent",
+            fontSize: "13px", fontWeight: 600,
+            color: tab === t.id ? colors.modeNormal : colors.textMuted,
+            borderBottom: tab === t.id ? `2px solid ${colors.modeNormal}` : "2px solid transparent",
             transition: "all 0.15s",
             position: "relative",
           }}>
             {t.label}
-            {/* Dot indicator on Faithfulness tab when eval is ready */}
-            {t.id === "faithfulness" && evalReady && tab !== "faithfulness" && (
-              <span style={{
-                position: "absolute", top: "12px", right: "8px",
-                width: "7px", height: "7px", borderRadius: "50%",
-                background: "#22c55e", display: "inline-block",
-              }} />
-            )}
           </button>
         ))}
 
-        <div style={{ marginLeft: "auto", display: "flex", gap: "12px", alignItems: "center" }}>
+        <div style={{ marginLeft: "auto", display: "flex", gap: "10px", alignItems: "center" }}>
+          {tab === "chat" && messages.length > 1 && (
+            <button
+              onClick={handleExportChat}
+              title="Download chat as Markdown"
+              style={{
+                padding: "5px 11px", borderRadius: "6px",
+                background: "none", border: `1px solid ${colors.border}`,
+                fontSize: "11px", color: colors.textMuted, cursor: "pointer",
+                fontWeight: 500,
+              }}>
+              ⤓ Export
+            </button>
+          )}
           {tab === "chat" && (
             <button onClick={handleClearChat} style={{
-              padding: "5px 12px", borderRadius: "6px",
-              background: "none", border: "1px solid #e5e7eb",
-              fontSize: "12px", color: "#6b7280", cursor: "pointer",
+              padding: "5px 11px", borderRadius: "6px",
+              background: "none", border: `1px solid ${colors.border}`,
+              fontSize: "11px", color: colors.textMuted, cursor: "pointer",
               fontWeight: 500,
             }}>
               Clear chat
             </button>
           )}
-          {tab === "faithfulness" && evalEntries.length > 0 && (
-            <button onClick={handleClearEvals} style={{
-              padding: "5px 12px", borderRadius: "6px",
-              background: "none", border: "1px solid #e5e7eb",
-              fontSize: "12px", color: "#6b7280", cursor: "pointer",
-              fontWeight: 500,
-            }}>
-              Clear all
-            </button>
-          )}
-          <div style={{ display: "flex", gap: "8px" }}>
+          <div style={{ display: "flex", gap: "6px" }}>
             {[
-              { label: "Normal RAG", color: "#2563eb" },
-              { label: "Graph RAG",  color: "#7c3aed" },
-              { label: "PageIndex",  color: "#059669" },
+              { label: "Normal RAG", color: colors.modeNormal },
+              { label: "Graph RAG",  color: colors.modeGraph },
+              { label: "PageIndex",  color: colors.modePageindex },
             ].map(({ label, color }) => (
               <span key={label} style={{
-                fontSize: "11px", fontWeight: 600, padding: "2px 8px",
+                fontSize: "10px", fontWeight: 600, padding: "2px 7px",
                 borderRadius: "999px", background: color + "18",
                 color, border: `1px solid ${color}44`,
               }}>
@@ -132,12 +141,30 @@ export default function App() {
               </span>
             ))}
           </div>
+
+          {/* Theme toggle */}
+          <button
+            onClick={toggleTheme}
+            title={themeMode === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            aria-label="Toggle theme"
+            style={{
+              width: "28px", height: "28px", borderRadius: "7px",
+              background: "none", border: `1px solid ${colors.border}`,
+              color: colors.textSecondary, cursor: "pointer",
+              fontSize: "13px", lineHeight: 1, display: "flex",
+              alignItems: "center", justifyContent: "center",
+              transition: "background-color 0.15s, border-color 0.15s",
+            }}
+          >
+            {themeMode === "dark" ? "☀" : "🌙"}
+          </button>
         </div>
       </div>
 
-      {/* Main content */}
-      <div style={{ flex: 1, padding: "16px 24px", overflow: "hidden", display: "flex", flexDirection: "column" }}>
-        {tab === "chat" && (
+      {/* Main content — both tabs stay mounted (display toggle) so in-flight
+          requests on the inactive tab keep updating their local state. */}
+      <div style={{ flex: 1, padding: "14px 20px", overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <div style={{ flex: 1, minHeight: 0, display: tab === "chat" ? "flex" : "none", flexDirection: "column" }}>
           <ChatView
             messages={messages}
             setMessages={setMessages}
@@ -146,14 +173,16 @@ export default function App() {
             onNewQuery={handleNewQuery}
             onEvalDone={handleEvalDone}
             onCompareAll={handleCompareAll}
+            onNewChat={handleClearChat}
+            evalEntries={evalEntries}
+            selectedQueryId={selectedQueryId}
+            onSelectQuery={setSelectedQueryId}
+            onClearEvals={handleClearEvals}
           />
-        )}
-        {tab === "faithfulness" && (
-          <FaithfulnessView entries={evalEntries} />
-        )}
-        {tab === "compare" && (
+        </div>
+        <div style={{ flex: 1, minHeight: 0, display: tab === "compare" ? "flex" : "none", flexDirection: "column" }}>
           <CompareView prefillQuestion={compareQuestion} />
-        )}
+        </div>
       </div>
     </div>
   );

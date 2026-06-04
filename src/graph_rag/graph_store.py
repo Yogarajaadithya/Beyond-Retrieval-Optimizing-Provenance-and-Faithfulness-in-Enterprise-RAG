@@ -470,6 +470,130 @@ class GraphStore:
                 })
             return results
 
+    # ------------------------------------------------------------------
+    # Phase A (2026-06-02) — chunk-in-PPR (HippoRAG-2-style)
+    # ------------------------------------------------------------------
+
+    CHUNK_PPR_PROJECTION_NAME = "phaseA_entity_chunk_graph"
+
+    def _ensure_chunk_ppr_projection(self) -> None:
+        """
+        Lazily project a HETEROGENEOUS Entity+Chunk subgraph into GDS memory
+        for Phase A's chunk-in-PPR retrieval. Idempotent (checks existence).
+
+        Projection shape (the key difference from the Pillar-4 entity-only
+        projection):
+          - Nodes: every (:Entity) AND every (:Chunk)
+          - Edges: (:RELATES_TO) entity↔entity  +  (:MENTIONED_IN) entity↔chunk,
+                   both UNDIRECTED.
+
+        Why a separate, chunk-inclusive projection (HippoRAG-2 insight):
+            Personalized PageRank seeded on the BM25 entities propagates mass
+            along RELATES_TO to neighbour entities and then along MENTIONED_IN
+            to the *chunks those entities appear in*. A prose chunk that
+            matches NO entity name and NO query keyword can still surface if it
+            sits close (structurally) to the query's seed entities. This is the
+            recall fix for attribute-facts / rules that live in body text and
+            were never extracted as entity triples — the dominant failure mode
+            behind Graph RAG's 48/100 (see
+            mdfiles/05-research/2026-06-01_graphrag-attribute-fact-fixes.md).
+
+        Kept distinct from PPR_PROJECTION_NAME so Pillar 4's verified
+        entity-only behaviour (Q-3.2, Q-7.2) is unchanged.
+        """
+        with self.driver.session(database=self.database) as session:
+            exists = session.run(
+                "CALL gds.graph.exists($name) YIELD exists",
+                name=self.CHUNK_PPR_PROJECTION_NAME,
+            ).single()["exists"]
+            if exists:
+                return
+            session.run(
+                """
+                CALL gds.graph.project(
+                    $name,
+                    ['Entity', 'Chunk'],
+                    {
+                        RELATES_TO:   {orientation: 'UNDIRECTED'},
+                        MENTIONED_IN: {orientation: 'UNDIRECTED'}
+                    }
+                )
+                """,
+                name=self.CHUNK_PPR_PROJECTION_NAME,
+            )
+
+    def drop_chunk_ppr_projection(self) -> None:
+        """Drop the in-memory hetero GDS projection. Call after re-ingest."""
+        with self.driver.session(database=self.database) as session:
+            session.run(
+                "CALL gds.graph.drop($name, false) YIELD graphName RETURN graphName",
+                name=self.CHUNK_PPR_PROJECTION_NAME,
+            )
+
+    def search_chunks_by_ppr(
+        self,
+        seed_entity_names: list[str],
+        top_k: int = 10,
+        damping_factor: float = 0.85,
+        max_iterations: int = 20,
+    ) -> list[dict]:
+        """
+        Personalized PageRank over the hetero Entity+Chunk graph, seeded on the
+        BM25 top-K entity names, returning the highest-PPR :Chunk nodes.
+
+        Phase A Tier 1 (2026-06-02). The structural-recall complement to the
+        always-on chunk-direct BM25 path: BM25-on-chunk recovers chunks whose
+        TEXT lexically matches the query; this recovers chunks that are
+        structurally NEAR the query's entities even with zero keyword overlap.
+
+        Returns:
+            list of dicts:
+              {chunk_id, doc_name, page_number, section, text,
+               has_deadline, has_modal, ppr_score}
+            Ordered by PPR score descending. Same chunk shape as
+            search_chunks_by_keywords so the retriever treats both uniformly.
+        """
+        if not seed_entity_names:
+            return []
+
+        self._ensure_chunk_ppr_projection()
+
+        with self.driver.session(database=self.database) as session:
+            records = session.run(
+                """
+                MATCH (seed:Entity) WHERE seed.name IN $seedNames
+                WITH collect(seed) AS seeds
+                CALL gds.pageRank.stream(
+                    $name,
+                    {
+                        sourceNodes:    seeds,
+                        dampingFactor:  $damping,
+                        maxIterations:  $maxIter
+                    }
+                )
+                YIELD nodeId, score
+                WITH gds.util.asNode(nodeId) AS c, score
+                WHERE score > 0 AND c:Chunk
+                ORDER BY score DESC
+                LIMIT $top_k
+                MATCH (c)-[:PART_OF]->(d:Document)
+                RETURN c.chunk_id     AS chunk_id,
+                       d.doc_name      AS doc_name,
+                       c.page_number   AS page_number,
+                       c.section       AS section,
+                       c.text          AS text,
+                       c.has_deadline  AS has_deadline,
+                       c.has_modal     AS has_modal,
+                       score           AS ppr_score
+                """,
+                seedNames=seed_entity_names,
+                name=self.CHUNK_PPR_PROJECTION_NAME,
+                damping=damping_factor,
+                maxIter=max_iterations,
+                top_k=top_k,
+            )
+            return [dict(r) for r in records]
+
     def search_chunks_by_keywords(
         self,
         keywords: list[str],
@@ -534,27 +658,6 @@ class GraphStore:
                 top_k=top_k,
             )
             return [dict(r) for r in records]
-
-    def get_entity_subgraph(self, entity_name: str, depth: int = 2) -> list[dict]:
-        """
-        Traverse the graph from an entity up to `depth` hops over :RELATES_TO edges.
-        Used for deeper relational expansion beyond the 1-hop already in search_by_keywords.
-        """
-        with self.driver.session(database=self.database) as session:
-            records = session.run(
-                f"""
-                MATCH path = (start:Entity {{name: $name}})-[:RELATES_TO*1..{depth}]-(end:Entity)
-                RETURN path LIMIT 50
-                """,
-                name=entity_name,
-            )
-            paths = []
-            for record in records:
-                path = record["path"]
-                nodes = [dict(n) for n in path.nodes]
-                rels = [dict(r) for r in path.relationships]
-                paths.append({"nodes": nodes, "relationships": rels})
-            return paths
 
     def get_chunks_for_entity(self, entity_name: str, limit: int = 8) -> list[dict]:
         """

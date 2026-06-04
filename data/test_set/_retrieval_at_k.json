@@ -1,0 +1,972 @@
+{
+  "entity_only": {
+    "n": 91,
+    "hit_at_k": 65,
+    "hit_rate": 0.714,
+    "mrr": 0.583,
+    "by_category": {
+      "factual": {
+        "hit": 21,
+        "total": 31,
+        "rate": 0.677
+      },
+      "relational": {
+        "hit": 27,
+        "total": 30,
+        "rate": 0.9
+      },
+      "multi_hop": {
+        "hit": 13,
+        "total": 20,
+        "rate": 0.65
+      },
+      "ambiguous": {
+        "hit": 4,
+        "total": 10,
+        "rate": 0.4
+      }
+    },
+    "detail": [
+      {
+        "id": "TQ-001",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-002",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-003",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-004",
+        "category": "factual",
+        "rank": 2
+      },
+      {
+        "id": "TQ-005",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-006",
+        "category": "factual",
+        "rank": 4
+      },
+      {
+        "id": "TQ-007",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-008",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-009",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-010",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-011",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-012",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-013",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-014",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-015",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-016",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-017",
+        "category": "factual",
+        "rank": 5
+      },
+      {
+        "id": "TQ-018",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-019",
+        "category": "factual",
+        "rank": 4
+      },
+      {
+        "id": "TQ-020",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-021",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-022",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-023",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-024",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-025",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-026",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-027",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-028",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-029",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-030",
+        "category": "factual",
+        "rank": 3
+      },
+      {
+        "id": "TQ-031",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-032",
+        "category": "relational",
+        "rank": 0
+      },
+      {
+        "id": "TQ-033",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-034",
+        "category": "relational",
+        "rank": 4
+      },
+      {
+        "id": "TQ-035",
+        "category": "relational",
+        "rank": 0
+      },
+      {
+        "id": "TQ-036",
+        "category": "relational",
+        "rank": 4
+      },
+      {
+        "id": "TQ-037",
+        "category": "relational",
+        "rank": 3
+      },
+      {
+        "id": "TQ-038",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-039",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-040",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-041",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-042",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-043",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-044",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-045",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-046",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-047",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-048",
+        "category": "relational",
+        "rank": 3
+      },
+      {
+        "id": "TQ-049",
+        "category": "relational",
+        "rank": 5
+      },
+      {
+        "id": "TQ-050",
+        "category": "relational",
+        "rank": 4
+      },
+      {
+        "id": "TQ-051",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-052",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-053",
+        "category": "relational",
+        "rank": 4
+      },
+      {
+        "id": "TQ-054",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-055",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-056",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-057",
+        "category": "relational",
+        "rank": 0
+      },
+      {
+        "id": "TQ-058",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-059",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-060",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-061",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-062",
+        "category": "multi_hop",
+        "rank": 0
+      },
+      {
+        "id": "TQ-063",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-064",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-065",
+        "category": "multi_hop",
+        "rank": 0
+      },
+      {
+        "id": "TQ-066",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-067",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-068",
+        "category": "multi_hop",
+        "rank": 2
+      },
+      {
+        "id": "TQ-069",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-070",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-071",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-072",
+        "category": "multi_hop",
+        "rank": 0
+      },
+      {
+        "id": "TQ-073",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-074",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-075",
+        "category": "multi_hop",
+        "rank": 4
+      },
+      {
+        "id": "TQ-076",
+        "category": "multi_hop",
+        "rank": 0
+      },
+      {
+        "id": "TQ-077",
+        "category": "multi_hop",
+        "rank": 0
+      },
+      {
+        "id": "TQ-078",
+        "category": "multi_hop",
+        "rank": 0
+      },
+      {
+        "id": "TQ-079",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-080",
+        "category": "multi_hop",
+        "rank": 0
+      },
+      {
+        "id": "TQ-081",
+        "category": "ambiguous",
+        "rank": 0
+      },
+      {
+        "id": "TQ-082",
+        "category": "ambiguous",
+        "rank": 0
+      },
+      {
+        "id": "TQ-083",
+        "category": "ambiguous",
+        "rank": 0
+      },
+      {
+        "id": "TQ-084",
+        "category": "ambiguous",
+        "rank": 1
+      },
+      {
+        "id": "TQ-085",
+        "category": "ambiguous",
+        "rank": 4
+      },
+      {
+        "id": "TQ-086",
+        "category": "ambiguous",
+        "rank": 3
+      },
+      {
+        "id": "TQ-087",
+        "category": "ambiguous",
+        "rank": 3
+      },
+      {
+        "id": "TQ-088",
+        "category": "ambiguous",
+        "rank": 0
+      },
+      {
+        "id": "TQ-089",
+        "category": "ambiguous",
+        "rank": 0
+      },
+      {
+        "id": "TQ-090",
+        "category": "ambiguous",
+        "rank": 0
+      },
+      {
+        "id": "TQ-092",
+        "category": "factual",
+        "rank": 1
+      }
+    ]
+  },
+  "phaseA_full": {
+    "n": 91,
+    "hit_at_k": 84,
+    "hit_rate": 0.923,
+    "mrr": 0.761,
+    "by_category": {
+      "factual": {
+        "hit": 26,
+        "total": 31,
+        "rate": 0.839
+      },
+      "relational": {
+        "hit": 29,
+        "total": 30,
+        "rate": 0.967
+      },
+      "multi_hop": {
+        "hit": 20,
+        "total": 20,
+        "rate": 1.0
+      },
+      "ambiguous": {
+        "hit": 9,
+        "total": 10,
+        "rate": 0.9
+      }
+    },
+    "detail": [
+      {
+        "id": "TQ-001",
+        "category": "factual",
+        "rank": 3
+      },
+      {
+        "id": "TQ-002",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-003",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-004",
+        "category": "factual",
+        "rank": 2
+      },
+      {
+        "id": "TQ-005",
+        "category": "factual",
+        "rank": 2
+      },
+      {
+        "id": "TQ-006",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-007",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-008",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-009",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-010",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-011",
+        "category": "factual",
+        "rank": 2
+      },
+      {
+        "id": "TQ-012",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-013",
+        "category": "factual",
+        "rank": 3
+      },
+      {
+        "id": "TQ-014",
+        "category": "factual",
+        "rank": 3
+      },
+      {
+        "id": "TQ-015",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-016",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-017",
+        "category": "factual",
+        "rank": 2
+      },
+      {
+        "id": "TQ-018",
+        "category": "factual",
+        "rank": 3
+      },
+      {
+        "id": "TQ-019",
+        "category": "factual",
+        "rank": 4
+      },
+      {
+        "id": "TQ-020",
+        "category": "factual",
+        "rank": 3
+      },
+      {
+        "id": "TQ-021",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-022",
+        "category": "factual",
+        "rank": 2
+      },
+      {
+        "id": "TQ-023",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-024",
+        "category": "factual",
+        "rank": 0
+      },
+      {
+        "id": "TQ-025",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-026",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-027",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-028",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-029",
+        "category": "factual",
+        "rank": 1
+      },
+      {
+        "id": "TQ-030",
+        "category": "factual",
+        "rank": 2
+      },
+      {
+        "id": "TQ-031",
+        "category": "relational",
+        "rank": 2
+      },
+      {
+        "id": "TQ-032",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-033",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-034",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-035",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-036",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-037",
+        "category": "relational",
+        "rank": 2
+      },
+      {
+        "id": "TQ-038",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-039",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-040",
+        "category": "relational",
+        "rank": 2
+      },
+      {
+        "id": "TQ-041",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-042",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-043",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-044",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-045",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-046",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-047",
+        "category": "relational",
+        "rank": 2
+      },
+      {
+        "id": "TQ-048",
+        "category": "relational",
+        "rank": 2
+      },
+      {
+        "id": "TQ-049",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-050",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-051",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-052",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-053",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-054",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-055",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-056",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-057",
+        "category": "relational",
+        "rank": 0
+      },
+      {
+        "id": "TQ-058",
+        "category": "relational",
+        "rank": 2
+      },
+      {
+        "id": "TQ-059",
+        "category": "relational",
+        "rank": 1
+      },
+      {
+        "id": "TQ-060",
+        "category": "relational",
+        "rank": 2
+      },
+      {
+        "id": "TQ-061",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-062",
+        "category": "multi_hop",
+        "rank": 2
+      },
+      {
+        "id": "TQ-063",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-064",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-065",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-066",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-067",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-068",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-069",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-070",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-071",
+        "category": "multi_hop",
+        "rank": 2
+      },
+      {
+        "id": "TQ-072",
+        "category": "multi_hop",
+        "rank": 3
+      },
+      {
+        "id": "TQ-073",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-074",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-075",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-076",
+        "category": "multi_hop",
+        "rank": 3
+      },
+      {
+        "id": "TQ-077",
+        "category": "multi_hop",
+        "rank": 2
+      },
+      {
+        "id": "TQ-078",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-079",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-080",
+        "category": "multi_hop",
+        "rank": 1
+      },
+      {
+        "id": "TQ-081",
+        "category": "ambiguous",
+        "rank": 1
+      },
+      {
+        "id": "TQ-082",
+        "category": "ambiguous",
+        "rank": 0
+      },
+      {
+        "id": "TQ-083",
+        "category": "ambiguous",
+        "rank": 1
+      },
+      {
+        "id": "TQ-084",
+        "category": "ambiguous",
+        "rank": 1
+      },
+      {
+        "id": "TQ-085",
+        "category": "ambiguous",
+        "rank": 1
+      },
+      {
+        "id": "TQ-086",
+        "category": "ambiguous",
+        "rank": 1
+      },
+      {
+        "id": "TQ-087",
+        "category": "ambiguous",
+        "rank": 3
+      },
+      {
+        "id": "TQ-088",
+        "category": "ambiguous",
+        "rank": 1
+      },
+      {
+        "id": "TQ-089",
+        "category": "ambiguous",
+        "rank": 1
+      },
+      {
+        "id": "TQ-090",
+        "category": "ambiguous",
+        "rank": 1
+      },
+      {
+        "id": "TQ-092",
+        "category": "factual",
+        "rank": 3
+      }
+    ]
+  }
+}

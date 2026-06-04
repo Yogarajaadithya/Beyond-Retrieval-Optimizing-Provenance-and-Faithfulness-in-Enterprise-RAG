@@ -1,0 +1,86 @@
+[
+  {
+    "idx": 1,
+    "doc": "Acceptable Use Policy — Responsible Use of Information Resources SPG 601.07",
+    "file": "data\\test_set\\_corpus_build\\01_Acceptable_Use_Policy_Responsible_Use_of.txt",
+    "chunks": 12,
+    "chars": 9389
+  },
+  {
+    "idx": 2,
+    "doc": "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+    "file": "data\\test_set\\_corpus_build\\02_Access_Control_Device_Security_Policy_Se.txt",
+    "chunks": 12,
+    "chars": 6081
+  },
+  {
+    "idx": 3,
+    "doc": "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+    "file": "data\\test_set\\_corpus_build\\03_Compliance_Policy_Institutional_Conflict.txt",
+    "chunks": 16,
+    "chars": 12914
+  },
+  {
+    "idx": 4,
+    "doc": "Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+    "file": "data\\test_set\\_corpus_build\\04_Conflict_of_Interest_Policy_Policy_for_C.txt",
+    "chunks": 14,
+    "chars": 10248
+  },
+  {
+    "idx": 5,
+    "doc": "Corporate Governance — Policy Hierarchy — Hierarchy of Legal and Policy Requirements",
+    "file": "data\\test_set\\_corpus_build\\05_Corporate_Governance_Policy_Hierarchy_Hi.txt",
+    "chunks": 9,
+    "chars": 2434
+  },
+  {
+    "idx": 6,
+    "doc": "Data Privacy, Data Protection Policy — Institutional Data Resource Management Policy SPG 601.12",
+    "file": "data\\test_set\\_corpus_build\\06_Data_Privacy_Data_Protection_Policy_Inst.txt",
+    "chunks": 13,
+    "chars": 10368
+  },
+  {
+    "idx": 7,
+    "doc": "Environmental — Sustainability Policy — FY24 Climate Action Annual Report",
+    "file": "data\\test_set\\_corpus_build\\07_Environmental_Sustainability_Policy_FY24.txt",
+    "chunks": 66,
+    "chars": 44867
+  },
+  {
+    "idx": 8,
+    "doc": "Export Control Policy — U-M Export Control Program Manual",
+    "file": "data\\test_set\\_corpus_build\\08_Export_Control_Policy_U_M_Export_Control.txt",
+    "chunks": 70,
+    "chars": 52252
+  },
+  {
+    "idx": 9,
+    "doc": "Faculty Handbook",
+    "file": "data\\test_set\\_corpus_build\\09_Faculty_Handbook.txt",
+    "chunks": 585,
+    "chars": 455047
+  },
+  {
+    "idx": 10,
+    "doc": "Information Security Policy — Information Security (SPG 601.27)",
+    "file": "data\\test_set\\_corpus_build\\10_Information_Security_Policy_Information.txt",
+    "chunks": 9,
+    "chars": 3613
+  },
+  {
+    "idx": 11,
+    "doc": "Procurement Policy — Procurement General Policies and Procedures",
+    "file": "data\\test_set\\_corpus_build\\11_Procurement_Policy_Procurement_General_P.txt",
+    "chunks": 47,
+    "chars": 36563
+  },
+  {
+    "idx": 12,
+    "doc": "Workplace Harassment — Sexual Misconduct Policy — Policy on Sexual and Gender-Based Misconduct (SPG 601.89)",
+    "file": "data\\test_set\\_corpus_build\\12_Workplace_Harassment_Sexual_Misconduct_P.txt",
+    "chunks": 24,
+    "chars": 21760
+  }
+]

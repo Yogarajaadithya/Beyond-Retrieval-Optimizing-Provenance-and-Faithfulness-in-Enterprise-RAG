@@ -1,9 +1,12 @@
 """
-query.py — POST /query and GET /evaluate/{query_id}
+query.py — POST /query, POST /query/stream, and GET /evaluate/{query_id}
 
 POST /query  — fast path: retrieval + answer generation only (~30s)
                fires background task for RAGAS + citation validation
                returns query_id for polling
+
+POST /query/stream — SSE streaming variant: emits a sources event, then answer
+               token events, then done/error
 
 GET /evaluate/{query_id} — poll for evaluation results
                returns { status: "pending" | "done" | "error", ... }
@@ -13,10 +16,14 @@ import time
 import uuid
 import os
 import sys
+import json
+import threading
+from typing import Iterator
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
 from fastapi import APIRouter, HTTPException, BackgroundTasks
+from fastapi.responses import StreamingResponse
 from openai import AzureOpenAI
 from dotenv import load_dotenv
 
@@ -314,6 +321,171 @@ def query(request: QueryRequest, background_tasks: BackgroundTasks):
         sources=sources,
         latency_ms=round(latency_ms, 1),
         metrics=metrics,
+    )
+
+
+# ── Streaming endpoint (SSE) ──────────────────────────────────────────────────
+
+def _retrieve_normal_only(question: str, top_k: int) -> list[SourceItem]:
+    """Retrieval-only for Normal RAG (no LLM generation). Used by /query/stream."""
+    pipeline = _get_normal_pipeline()
+    result = pipeline.retrieve(question, top_k=top_k)
+    return [
+        SourceItem(
+            source_num=i,
+            doc_name=src.doc_name,
+            page_number=src.page_number,
+            section=src.section,
+            text=src.text,
+        )
+        for i, src in enumerate(result.sources, 1)
+    ]
+
+
+def _retrieve_pageindex_only(question: str, top_k: int, tracker: "_Tracker") -> list[SourceItem]:
+    """Retrieval for PageIndex (which calls LLM internally during tree-walk). No final-answer LLM call yet."""
+    pipeline = _get_pageindex_pipeline()
+    result = pipeline.retrieve(question, top_k=top_k)
+    tracker.llm_calls         += getattr(result, "llm_calls", 1)
+    tracker.prompt_tokens     += getattr(result, "prompt_tokens", 0)
+    tracker.completion_tokens += getattr(result, "completion_tokens", 0)
+    return [
+        SourceItem(
+            source_num=i,
+            doc_name=src.doc_name,
+            page_number=src.start_page,
+            section=src.section,
+            text=src.text,
+        )
+        for i, src in enumerate(result.sources, 1)
+    ]
+
+
+def _stream_llm(messages: list, tracker: "_Tracker") -> Iterator[str]:
+    """Stream tokens from the LLM. Records usage on the final chunk (include_usage)."""
+    stream = llm.chat.completions.create(
+        model=DEPLOYMENT,
+        messages=messages,
+        temperature=0.0,
+        stream=True,
+        stream_options={"include_usage": True},
+    )
+    for chunk in stream:
+        # The final usage-only chunk has empty choices and a usage block.
+        usage = getattr(chunk, "usage", None)
+        if usage is not None:
+            tracker.record(usage)
+        if not chunk.choices:
+            continue
+        delta = chunk.choices[0].delta
+        content = getattr(delta, "content", None)
+        if content:
+            yield content
+
+
+def _start_eval_thread(query_id: str, question: str, answer: str, sources: list[SourceItem]) -> None:
+    """Fire the eval task in a daemon thread (we can't use BackgroundTasks mid-stream)."""
+    _eval_store[query_id] = {"status": "pending"}
+    t = threading.Thread(
+        target=_run_evaluation,
+        args=(query_id, question, answer, sources),
+        daemon=True,
+    )
+    t.start()
+
+
+def _sse(event: str, data: dict) -> str:
+    """Format one SSE event."""
+    return f"event: {event}\ndata: {json.dumps(data)}\n\n"
+
+
+@router.post("/query/stream")
+def query_stream(request: QueryRequest):
+    """
+    Streaming variant of /query.
+
+    Emits Server-Sent Events:
+      • event: sources  — sources retrieved (sent before tokens so UI can prep)
+      • event: token    — incremental answer text
+      • event: done     — full QueryResponse JSON (sources, latency, metrics, query_id)
+      • event: error    — fatal error string
+
+    Notes:
+      - Normal/PageIndex truly stream from Azure OpenAI.
+      - Graph RAG's pipeline does retrieval+generation internally so the answer
+        is emitted as a single token event, then done. (Still uses SSE for a
+        uniform frontend protocol.)
+      - Eval (RAGAS + citation grades) fires in a background thread on completion;
+        clients poll GET /evaluate/{query_id} as before.
+    """
+    start = time.time()
+    query_id = str(uuid.uuid4())
+    tracker = _Tracker()
+    question = request.question
+    mode = request.mode
+
+    def gen() -> Iterator[str]:
+        try:
+            # ── Graph mode: pipeline runs end-to-end; emit answer as one chunk ──
+            if mode == "graph":
+                answer, sources = _run_graph(question, request.top_k, tracker)
+                yield _sse("sources", {"sources": [s.model_dump() for s in sources]})
+                if answer:
+                    yield _sse("token", {"token": answer})
+                latency_ms = (time.time() - start) * 1000
+                response_obj = QueryResponse(
+                    query_id=query_id, question=question, mode=mode,
+                    answer=answer, sources=sources,
+                    latency_ms=round(latency_ms, 1),
+                    metrics=tracker.to_metrics(latency_ms),
+                )
+                _start_eval_thread(query_id, question, answer, sources)
+                yield _sse("done", response_obj.model_dump())
+                return
+
+            # ── Normal / PageIndex: retrieve, emit sources, stream LLM tokens ──
+            if mode == "normal":
+                sources = _retrieve_normal_only(question, request.top_k)
+            elif mode == "pageindex":
+                sources = _retrieve_pageindex_only(question, request.top_k, tracker)
+            else:
+                yield _sse("error", {"error": f"Unknown mode: {mode}"})
+                return
+
+            yield _sse("sources", {"sources": [s.model_dump() for s in sources]})
+
+            context = _build_context(sources)
+            messages = [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user",   "content": f"Question: {question}\n\nSources:\n{context}"},
+            ]
+            parts: list[str] = []
+            for tok in _stream_llm(messages, tracker):
+                parts.append(tok)
+                yield _sse("token", {"token": tok})
+
+            answer = "".join(parts)
+            latency_ms = (time.time() - start) * 1000
+            response_obj = QueryResponse(
+                query_id=query_id, question=question, mode=mode,
+                answer=answer, sources=sources,
+                latency_ms=round(latency_ms, 1),
+                metrics=tracker.to_metrics(latency_ms),
+            )
+            _start_eval_thread(query_id, question, answer, sources)
+            yield _sse("done", response_obj.model_dump())
+
+        except Exception as e:
+            yield _sse("error", {"error": str(e)})
+
+    return StreamingResponse(
+        gen(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",  # disable buffering behind nginx if ever deployed
+            "Connection": "keep-alive",
+        },
     )
 
 

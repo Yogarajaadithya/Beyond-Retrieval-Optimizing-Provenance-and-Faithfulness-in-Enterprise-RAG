@@ -1,0 +1,40 @@
+experiment:
+  id: normal_dense_only
+  name: "Normal RAG — dense only (lower-bound baseline)"
+  description: |
+    Pure dense retrieval baseline. Embeds query with ada-002, retrieves
+    top-K chunks from Qdrant by cosine similarity, sends straight to LLM.
+    No sparse BM25, no rank fusion, no reranker. Lower bound for Normal RAG.
+
+mode: normal
+
+normal_rag:
+  use_bm25: false
+  use_fusion: false
+  use_reranker: false
+  chunk_strategy: hierarchical
+  candidate_k: 10
+  final_top_k: 5
+
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - citation_precision
+    - citation_recall
+    - green_rate
+    - yellow_rate
+    - red_rate
+    - continuous_faithfulness_mean
+    - latency_ms
+    - tokens_prompt
+    - tokens_completion
+    - abstention_rate
+
+notes: |
+  Maps to CLAUDE.md ablation experiment #1.
+  Predicted outcome: lowest accuracy among Normal RAG variants — no
+  keyword fallback for rare proper nouns (SPG numbers, acronyms),
+  no reranker focus, no per-doc diversification influence. Useful for
+  measuring the *delta* each downstream component (BM25, fusion, reranker)
+  adds on top.

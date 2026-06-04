@@ -1,0 +1,49 @@
+experiment:
+  id: pageindex
+  name: "PageIndex — reasoning-based hierarchical tree retrieval"
+  description: |
+    PageIndex paradigm: LLM builds a hierarchical TOC tree per document
+    (VectifyAI), then reasons over that tree to navigate to relevant
+    sections. Multi-tree routing (first-node-summary router) for multi-doc
+    queries. No embeddings, no chunking — page-level retrieval via
+    structural reasoning.
+
+mode: pageindex
+
+pageindex:
+  multi_tree: true              # discover all cached trees in data/pageindex/
+  top_k: 5
+  reasoning_model: "gpt-5.4"    # tree-walk LLM (same as generator currently)
+
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - citation_precision
+    - citation_recall
+    - green_rate
+    - yellow_rate
+    - red_rate
+    - continuous_faithfulness_mean
+    - latency_ms                # PageIndex pays a 10-50x latency tax vs Vector RAG — measure honestly
+    - latency_select_ms         # multi-tree routing step
+    - latency_tree_ms           # tree-walk reasoning step
+    - tokens_prompt             # PageIndex makes multiple LLM calls per query — total prompt tokens are high
+    - tokens_completion
+    - abstention_rate
+    - selected_docs_count       # how many docs the router picks per query (per-archetype)
+
+notes: |
+  Maps to CLAUDE.md ablation experiment #8.
+  Predicted winning archetypes (per Query-Archetype-Taxonomy):
+    - multi_hop_synthesis   — tree-walk lets LLM jump across sections
+    - cross_doc_disambiguation — multi-tree routing surfaces the right doc
+
+  Predicted losers:
+    - local_fact at depth — Faculty Handbook tree has 185 top-level nodes;
+      Allen Chan 2025 "51-tool cliff" likely applies. Router accuracy may
+      collapse on the deepest tree.
+
+  Latency expectation: ~6 s per query (router LLM call + tree-walk LLM call
+  + generator LLM call), vs ~4 s for Normal/Graph RAG. The 10-50x tax over
+  Vector RAG was characterized in upgrade.md 2026-05-18 entries.

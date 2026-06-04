@@ -1,3 +1,9 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #f3f4f6; }
+
+:root,
+:root[data-theme="light"] { --color-bg: #f3f4f6; }
+:root[data-theme="dark"]  { --color-bg: #0f172a; }
+
+body { background: var(--color-bg); transition: background-color 0.2s ease; }
+
 @keyframes spin { to { transform: rotate(360deg); } }

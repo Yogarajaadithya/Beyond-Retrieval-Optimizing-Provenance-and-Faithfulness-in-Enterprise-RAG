@@ -47,6 +47,30 @@ The Graph RAG implementation closes three orthogonal failure modes through four 
 
 Pillar 7 (hybrid Normal+Graph fusion) was explicitly **deferred** because it would break the vectorless invariant. It's recorded with revisit criteria for end-of-project reconsideration.
 
+**Phase A** later extended this into a **multi-channel retriever** — the entity-mediated path is fused (chunk-level Reciprocal Rank Fusion) with an *always-on* chunk-direct BM25 channel and a *chunk-in-PPR* channel (Personalized PageRank over a heterogeneous Entity+Chunk graph, HippoRAG-2 style), with query-routed channel weights. **Phase C** hardened abstention (clean refusal when the specific fact is absent) and added a deterministic retrieval metric. Both remain fully vectorless.
+
+---
+
+## Results — what the evaluation found
+
+Two **verified 100-question benchmarks** (every answer's supporting quote confirmed as an exact in-document substring; every unanswerable confirmed absent from the corpus) drive a **fair, prompt-controlled** comparison: identical generation prompt and token budget across all three modes — *only the retrieval method differs.*
+
+**Graph RAG, improved vectorlessly (Phase A + C):** the multi-channel redesign + abstention hardening lifted Graph RAG from **48 → 68 / 100** correctness and **deterministic retrieval Hit@5 from 71% → 92%**, while cutting hallucinated citations from **7% → 1%** — with **no re-ingestion** and staying **fully vectorless**.
+
+**Per-paradigm strengths (fresh 100-question routing benchmark, 9 query types):**
+
+| Paradigm | Overall | Wins on | Cost / latency |
+|---|---:|---|---|
+| **PageIndex** | **91 / 100** | multi-hop & cross-doc synthesis (cross-doc **10/10** vs Vector's **1/10**), definitional | slowest (~15s avg), ~3.6× cost |
+| **Graph RAG** | 78 / 100 | relational, numeric, unanswerable (abstention) | **fastest (~3.4s), lowest cost, best faithfulness** |
+| **Vector RAG** | 77 / 100 | local facts, broad semantic lookup | balanced middle |
+
+**Headline finding — *retrieval ≠ synthesis*:** on cross-document questions all three paradigms *retrieve* the right pages (Hit@5 ≈ 100%), yet Vector RAG only *answers* **1/10** correctly — it finds the evidence and cannot combine it. The residual gap is **generation/synthesis, not retrieval.**
+
+**The routing case:** because no single paradigm wins every question type, a query-type **router** (each type → its best paradigm) reaches **~95/100 — beating the best single mode (91) at ~30% lower cost and far lower latency.** This is the empirical basis for the agentic routing layer.
+
+> ⚠️ Correctness figures carry LLM-generation noise (the judge and generator are non-deterministic run-to-run); the **deterministic retrieval Hit@5** is the reproducible anchor. See [`mdfiles/03-findings/`](mdfiles/03-findings/) for the full per-type matrices and methodology.
+
 ---
 
 ## What's delivered
@@ -101,18 +125,17 @@ Full ASCII data flow: [`docs/data_flow.md`](docs/data_flow.md).
 | Component | State |
 |---|---|
 | Vector RAG end-to-end | ✅ Working, multi-doc aware, per-doc diversification |
-| Graph RAG end-to-end | ✅ Working, four-pillar vectorless stack (BM25 + PPR + chunk-direct + observability) |
+| Graph RAG end-to-end | ✅ Working — four-pillar stack **+ Phase A multi-channel retrieval + Phase C abstention** (vectorless); **48 → 68 / 100**, Hit@5 71 → 92% |
 | PageIndex end-to-end | ✅ Working, multi-tree LLM routing for multi-doc |
 | Citation Validator (G/Y/R) | ✅ Working (GPT-5.4 as judge) |
-| RAGAS evaluation | ✅ Async background task with 120 s timeout |
+| RAGAS evaluation | ✅ Async background task (fast **gpt-4.1** judge; 120 s timeout; serialized to avoid Compare-view rate-limit collisions) |
 | React comparison UI | ✅ Three-mode side-by-side, faithfulness panel, clickable provenance |
 | Document corpus | ✅ **12 docs ingested across all 3 modes** (Faculty Handbook 145p + 11 SPGs and reports) |
-| 14-question pilot harness | ✅ Graph RAG reads cleanly: 11/14 answered, 2/2 unanswerable correctly refused, 0 unexpected abstentions |
-| 100+ question test set | ⏳ Scale-up in progress |
+| Verified test sets | ✅ **Two 100-question benchmarks** (v1 + a fresh v2 across 9 query types) — every answer source-verified, every unanswerable confirmed absent |
+| Cross-paradigm + ablation eval | ✅ Fair prompt-controlled 3-mode comparison + an **automated ablation runner** (`experiment_manager.py`) with 9 experiment configs |
+| Continuous faithfulness scorer (0–1 alongside G/Y/R) | ✅ Done (0–1 score + Pearson correlation with the discrete classes) |
+| Agentic routing layer (bonus) | ⏳ **Routing analysis complete** (per-type performance matrix → routing table); agent build is the next step |
 | Human-annotated G/Y/R pairs (50–100) | ⏳ Pending |
-| 12-experiment ablation across paradigms | ⏳ Pending |
-| Continuous faithfulness scorer (0–1 alongside G/Y/R) | ⏳ Pending |
-| Agentic routing layer (bonus) | ⏳ Pending |
 
 ---
 
@@ -200,15 +223,20 @@ $env:GRAPH_RAG_TRACE='1'; python ask_graph.py
 
 Trace JSONs are written to `logs/graph_rag/<timestamp>_<query-slug>.json` capturing every retrieval pillar's intermediates plus answer-citation validation. Off by default — zero overhead in normal use.
 
-### Pilot evaluation
+### Evaluation
 
-After ingestion, run the 14-question Graph RAG pilot end-to-end:
+Run the fair cross-paradigm comparison or the component ablation:
 
 ```bash
-python _full_pilot_test_graph.py
+# Fair 3-mode comparison on the 100-question benchmark (identical prompt — only retrieval differs)
+python _run_routing_eval.py
+
+# Automated ablation runner — per-component + per-paradigm across the experiment configs
+python -m src.evaluation.experiment_manager --all
+# or a single config:  --config config/experiments/graph_rag.yaml   (add --limit N for a quick smoke)
 ```
 
-Outputs per-question latency, abstention, source-doc distribution, and a JSON results file at `data/test_set/_pilot_graphrag_pillar1_results.json`. The abstention detector uses a two-condition rule (opens-with-refusal OR no `[Source N]` citation) to avoid false positives on partial-answer phrasing.
+Each run grades **correctness** vs ground truth (CORRECT / PARTIAL / INCORRECT), **abstention**, **Green/Yellow/Red** citation faithfulness, **deterministic retrieval Hit@5**, latency, and token cost — aggregated **per query type**. Results land in `data/test_set/` and `results/`. The abstention detector uses a two-condition rule (opens-with-refusal OR no `[Source N]` citation) to avoid false positives on partial-answer phrasing.
 
 ---
 
@@ -252,7 +280,8 @@ Outputs per-question latency, abstention, source-doc distribution, and a JSON re
 │
 ├── ask.py / ask_graph.py / ask_pageindex.py   Per-paradigm interactive CLIs
 ├── ingest.py / ingest_graph.py                Per-paradigm ingestion CLIs
-└── _full_pilot_test_graph.py                  14-question Graph RAG pilot harness
+├── _run_routing_eval.py                       Fair 3-mode eval over the 100-question benchmark
+└── _retrieval_at_k.py / _tag_chunks_pillar52.py   Deterministic retrieval@k metric · chunk tagger
 ```
 
 ---
@@ -286,7 +315,8 @@ Outputs per-question latency, abstention, source-doc distribution, and a JSON re
 | [`CLAUDE.md`](CLAUDE.md) | Full project context — design decisions, tech stack, current state, pending tasks |
 | [`upgrade.md`](upgrade.md) | Granular execution log — what was tried, what failed, what was decided |
 | [`mdfiles/_MOC.md`](mdfiles/_MOC.md) | Knowledge-base index — atomic concept notes, decision records, findings |
-| [`mdfiles/03-findings/2026-05-25_pillar-1-bm25-implemented-verified.md`](mdfiles/03-findings/2026-05-25_pillar-1-bm25-implemented-verified.md) | Centrepiece finding — the four-pillar Graph RAG stack, end-to-end |
+| [`mdfiles/03-findings/2026-06-02_phaseA-multichannel-retrieval-graphrag.md`](mdfiles/03-findings/2026-06-02_phaseA-multichannel-retrieval-graphrag.md) | Centrepiece finding — Graph RAG multi-channel retrieval (48 → 68, Hit@5 71 → 92%) |
+| [`mdfiles/03-findings/2026-06-03_routing-benchmark-v2-per-type-matrix.md`](mdfiles/03-findings/2026-06-03_routing-benchmark-v2-per-type-matrix.md) | Per-type performance matrix — the evidence base for the routing agent |
 | [`docs/data_flow.md`](docs/data_flow.md) | ASCII diagram of end-to-end data flow with all layers |
 | [`to-do.md`](to-do.md) | Open task list across thesis phases |
 | [`guidelines_claude.md`](guidelines_claude.md) | Coding behaviour rules (relevant for contributors) |
@@ -295,13 +325,12 @@ Outputs per-question latency, abstention, source-doc distribution, and a JSON re
 
 ## Roadmap
 
-1. **Scale the test set 14 → 100+ questions** across the seven query archetypes (factual, definitional, relational, multi-hop, cross-doc, negation-scope, unanswerable) with ground truth + exact source locations
-2. **Human-annotated G/Y/R pairs** (50–100) to validate the citation classifier itself — answers the *"how do you validate the validator?"* question
-3. **Run the 12-experiment ablation** across all three paradigms + full-context baseline + planned hybrids
-4. **Continuous faithfulness scorer** alongside the discrete G/Y/R classes — answers *"why three classes not continuous?"*
+1. **Agentic routing layer** — build the query-type classifier + the data-derived routing table (each type → its best paradigm) + optional self-correction (re-route on a hallucinated citation); evaluate on the held-out v1 set for a clean train/test split. The [routing analysis](mdfiles/03-findings/) shows this beats the best single mode at lower cost.
+2. **Run the full ablation** through `experiment_manager.py` — per-component (dense → +BM25 → +fusion → +reranker) and per-paradigm, with the full-context-stuffing baseline (the *"why not just long context?"* control)
+3. **Human-annotated G/Y/R pairs** (50–100) to validate the citation classifier itself — answers the *"how do you validate the validator?"* question
+4. **Phase B — ingestion enrichment** (new graph): claim / compliance-tuple extraction for the cross-document synthesis frontier that retrieval reaches but generation can't yet combine
 5. **Cross-document conflict detection** — surface contradictions when sources span multiple docs (a thesis differentiator)
-6. **Agentic routing layer** — auto-select retrieval paradigm per query type (bonus, after core evaluation)
-7. **Hybrid retriever revisit** (Pillar 7, currently deferred) — only if pilot scale-up reveals a question class no single paradigm answers cleanly
+6. **Hybrid retriever revisit** (Pillar 7, deferred) — only if it proves a question class no single vectorless paradigm answers cleanly
 
 ---
 

@@ -1,0 +1,551 @@
+[
+  {
+    "id": "TQ-001",
+    "category": "factual",
+    "kind": "GAIN",
+    "question": "How many times per year does federal law require the University of Michigan to submit lobbying disclosure reports?",
+    "expected_answer": "Four times per year.",
+    "verbatim_source_text": "Federal law requires the U-M to submit lobbying disclosure reports four times per year. The reports contain information on all lobbying activities, including contacts in person, in writing, or by telephone with covered executive branch and legislative branch officials made on behalf of the University of Michigan regarding legislation; legislative proposals; rules and regulations; executive orders; programs, policies, or positions of the government; administration or execution of federal programs or policies (including federal contracts and grants); and nomination or confirmation of a person fo",
+    "source": {
+      "doc_name": "Faculty Handbook",
+      "page_number": 88,
+      "section": "9.F Lobbying"
+    },
+    "phaseA_grade": "CORRECT",
+    "phaseA_reason": "The system answer matches the ground truth exactly: lobbying disclosure reports are required four times per year.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "Federal law requires the University of Michigan to submit lobbying disclosure reports **four times per year**. [Source 3]",
+    "phaseA_source_docs": {
+      "Faculty Handbook": 5
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "PARTIAL",
+    "baseline_reason": "It states the correct frequency of four times per year but then says it lacks enough information from the sources.",
+    "baseline_abstained": false,
+    "baseline_answer": "Federal law requires the University of Michigan to submit lobbying disclosure reports **four times per year**—that is, **quarterly**. However, the provided sources only identify “lobbying disclosure reports” as an entity label and do **not** include the actual statement about frequency. Therefore, **I don't have enough information in the provided sources to answer this question from the sources alone.** [Source 1][Source 2][Source 3]"
+  },
+  {
+    "id": "TQ-006",
+    "category": "factual",
+    "kind": "GAIN",
+    "question": "Under SPG 601.33, who decides whether University employees may use personally owned devices to access or maintain sensitive institutional data?",
+    "expected_answer": "Individual units decide on a unit-by-unit basis.",
+    "verbatim_source_text": "Units shall decide on a unit-by-unit basis whether to allow University employees, agents, affiliates or workforce members to use personally owned devices to access or maintain sensitive institutional data.",
+    "source": {
+      "doc_name": "Access Control — Device Security Policy — Security of Personally Owned Devices (SPG 601.33)",
+      "page_number": 1,
+      "section": "II. Policy → A. Permission to Use Personally Owned Devices"
+    },
+    "phaseA_grade": "CORRECT",
+    "phaseA_reason": "It matches the ground truth that individual units decide on a unit-by-unit basis.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "Under SPG 601.33, **units** decide this, and they do so **on a unit-by-unit basis**. Specifically, the policy states that units shall decide whether to allow **University employees, agents, affiliates, or workforce members** to use **personally owned devices** to access or maintain **sensitive institutional data**. [Source 1]\n\nRelevant details from the policy:\n- “Units shall decide on a unit-by-unit basis” whether such use is allowed. [Source 1]\n- The decision applies to use of personally owned devices by:\n  - University employees\n  - agents\n  - affiliates\n  - workforce members [Source 1]\n- The devices in question are those used to **access or maintain sensitive institutional data**. [Source",
+    "phaseA_source_docs": {
+      "Access Control — Device Securi": 3,
+      "Export Control Policy — U-M Ex": 1,
+      "Information Security Policy — ": 1
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "INCORRECT",
+    "baseline_reason": "It fails to provide the ground-truth fact that individual units decide on a unit-by-unit basis.",
+    "baseline_abstained": false,
+    "baseline_answer": "Under SPG 601.33, the provided sources do **not** state who decides whether University employees may use personally owned devices to access or maintain sensitive institutional data. The excerpts only provide:\n\n- A definition of **“device”** as an object capable of computational operations, including accessing or storing electronic data [Source 4].\n- A definition of **“sensitive institutional data”** by reference to SPG 601.12, including that it is information whose unauthorized disclosure may seriously adversely affect the University’s reputation, resources, services, or individuals, and includes information protected by law or subject to proprietary, ethical, or privacy considerations [Sour"
+  },
+  {
+    "id": "TQ-007",
+    "category": "factual",
+    "kind": "GAIN",
+    "question": "Which office maintains and stores the records of requests brought to, and recommendations made by, the ICOI Committee?",
+    "expected_answer": "The UMOR COI Office.",
+    "verbatim_source_text": "D. Records of requests brought to the ICOI Committee and recommendations made by the ICOI Committee shall be maintained and stored by the UMOR COI Office. Final determinations and recommendations will be part of the record.",
+    "source": {
+      "doc_name": "Compliance Policy — Institutional Conflicts of Interest in Research Policy",
+      "page_number": 5,
+      "section": "5. Establishment and Authority of ICOI Committee → D"
+    },
+    "phaseA_grade": "CORRECT",
+    "phaseA_reason": "It correctly identifies the UMOR COI Office as the office that maintains and stores those ICOI Committee records.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "The records of requests brought to the ICOI Committee, and the recommendations made by the ICOI Committee, are maintained and stored by the **UMOR COI Office**, acting **on behalf of the ICOI Committee**. This is supported by the policy language stating that multiple offices and units must notify the **UMOR COI Office, on behalf of the ICOI Committee**, in order to manage potential ICOIs. [Source 3]\n\nRelated details from the same section include:\n\n- The **Office of Technology Transfer**, University investment funds, the **Office of University Development**, the **Office of the President**, and the **Office of the Provost** must each notify the **UMOR COI Office, on behalf of the ICOI Committ",
+    "phaseA_source_docs": {
+      "Compliance Policy — Institutio": 3,
+      "Faculty Handbook": 1,
+      "Environmental — Sustainability": 1
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "INCORRECT",
+    "baseline_reason": "It fails to provide the correct office, which is the UMOR COI Office.",
+    "baseline_abstained": false,
+    "baseline_answer": "The provided sources do not explicitly state which office **maintains and stores the records** of requests brought to, and recommendations made by, the ICOI Committee.\n\nWhat the sources do say is:\n\n- The **UMOR COI Office** is notified on behalf of the ICOI Committee regarding certain disclosures and potential research agreements that may lead to an ICOI. [Source 1][Source 3]\n- ICOIs are **tracked and monitored in M-Inform**, the University’s outside activity disclosure and conflict of interest management system. [Source 1][Source 3]\n- The **UMOR COI Office** flags the corresponding company in M-Inform for a potential ICOI upon receipt of disclosures. [Source 1]\n\nBecause none of the provided"
+  },
+  {
+    "id": "TQ-011",
+    "category": "factual",
+    "kind": "GAIN",
+    "question": "How often does the Senate Advisory Committee on University Affairs (SACUA) meet, and how many members does it have?",
+    "expected_answer": "SACUA meets on a weekly basis and consists of nine members, who are elected by the Senate Assembly for staggered three-year terms.",
+    "verbatim_source_text": "The Senate Advisory Committee on University Affairs (SACUA) is the executive arm of the Faculty Senate and of the Senate Assembly. SACUA meets on a weekly basis and consists of nine members elected by the Senate Assembly for staggered three-year terms. On behalf of the Assembly, SACUA advises and consults with the president, the provost and executive vice president for academic affairs, and the executive officers of the University on matters of University policy. SACUA also coordinates and initiates governance activities and serves as an instrument for implementing the actions of the Faculty S",
+    "source": {
+      "doc_name": "Faculty Handbook",
+      "page_number": 31,
+      "section": "4.D.3 Senate Advisory Committee on University Affairs (SACUA)"
+    },
+    "phaseA_grade": "CORRECT",
+    "phaseA_reason": "It matches the ground truth exactly: SACUA meets weekly and has nine members elected for staggered three-year terms.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "The Senate Advisory Committee on University Affairs (SACUA) **meets on a weekly basis** and **consists of nine members**. Those nine members are **elected by the Senate Assembly for staggered three-year terms**. [Source 1]",
+    "phaseA_source_docs": {
+      "Faculty Handbook": 5
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "INCORRECT",
+    "baseline_reason": "abstained when answer was available",
+    "baseline_abstained": true,
+    "baseline_answer": "I don't have enough information in the provided sources to answer this question. None of the excerpts provided mention the Senate Advisory Committee on University Affairs (SACUA), how often it meets, or how many members it has."
+  },
+  {
+    "id": "TQ-018",
+    "category": "factual",
+    "kind": "GAIN",
+    "question": "Which data classification is the default category under SPG 601.12 when there is no indication that data should be public or sensitive?",
+    "expected_answer": "Private/Confidential data is the default classification category and should be assumed when there is no information indicating that data should be classified as public or sensitive.",
+    "verbatim_source_text": "PRIVATE/CONFIDENTIAL DATA refers to data whose unauthorized disclosure may have moderate adverse effect on the University’s reputation, resources, services, or individuals. This is the default classification category and should be assumed when there is no information indicating that data should be classified as public or sensitive.",
+    "source": {
+      "doc_name": "Data Privacy, Data Protection Policy — Institutional Data Resource Management Policy SPG 601.12",
+      "page_number": 3,
+      "section": "V. DEFINITIONS"
+    },
+    "phaseA_grade": "CORRECT",
+    "phaseA_reason": "It correctly states that Private/Confidential data is the default classification when data is not indicated as public or sensitive.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "Under SPG 601.12, the default data classification is **Private/Confidential Data** when there is no information indicating that the data should be classified as public or sensitive. [Source 4][Source 3]\n\n- SPG 601.12 states that **Private/Confidential Data** is data whose unauthorized disclosure may have a **moderate adverse effect** on the University's reputation, resources, services, or individuals. [Source 4][Source 3]\n- It explicitly says: **“This is the default classification category and should be assumed when there is no information indicating that data should be classified as public or sensitive.”** [Source 3][Source 4]",
+    "phaseA_source_docs": {
+      "Access Control — Device Securi": 2,
+      "Data Privacy, Data Protection ": 3
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "INCORRECT",
+    "baseline_reason": "abstained when answer was available",
+    "baseline_abstained": true,
+    "baseline_answer": "I don't have enough information in the provided sources to answer this question.\n\nThe sources mention that SPG 601.12 defines **sensitive institutional data** as information whose unauthorized disclosure may have a serious adverse effect on the University’s reputation, resources, services, or individuals, including information protected by regulation or subject to proprietary, ethical, or privacy considerations [Source 4]. However, none of the provided excerpts state what the **default data classification** is under SPG 601.12 when data is not indicated to be public or sensitive."
+  },
+  {
+    "id": "TQ-019",
+    "category": "factual",
+    "kind": "GAIN",
+    "question": "In U-M's policy hierarchy, may individual units develop their own policies, and under what condition?",
+    "expected_answer": "The Standard Practice Guide applies to the whole institution, but individual units may develop their own policies and procedures provided they remain consistent with SPG requirements and external legal obligations.",
+    "verbatim_source_text": "The Standard Practice Guide applies to the whole institution, but every campus, school, college and department has unique needs and operations. Individual units may develop policies and procedures to suit their circumstances, provided they remain consistent with SPG requirements and external legal obligations. Below is a hierarchy of the different kinds of legal and policy requirements found at the university:",
+    "source": {
+      "doc_name": "Corporate Governance — Policy Hierarchy — Hierarchy of Legal and Policy Requirements",
+      "page_number": 1,
+      "section": "Doc 8 Policy Hierarchy -> Hierarchy of legal and policy requirements"
+    },
+    "phaseA_grade": "CORRECT",
+    "phaseA_reason": "It correctly says units may create their own policies if they remain consistent with SPG/university-wide requirements and external legal obligations.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "Yes. Individual units at U-M may develop their own policies and procedures to address their unique needs or suit their circumstances. [Source 4][Source 5]\n\nThe condition is that those unit-level policies must remain consistent with higher-level requirements, specifically:\n\n- They must be consistent with the Standard Practice Guide (SPG) requirements. [Source 4]\n- They must be consistent with university-wide policies and procedures. [Source 5]\n- They must comply with external legal obligations and legal requirements. [Source 4][Source 5]\n\nSo, in the policy hierarchy, unit-specific policies are allowed, but only if they do not conflict with university-wide policy or applicable law. [Source 4][",
+    "phaseA_source_docs": {
+      "Faculty Handbook": 3,
+      "Corporate Governance — Policy ": 2
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "PARTIAL",
+    "baseline_reason": "It correctly says units may create their own policies, but it misses the key condition that they must remain consistent with SPG requirements and external legal obligations.",
+    "baseline_abstained": false,
+    "baseline_answer": "Yes. Individual units may develop their own policies within U-M’s policy hierarchy, as shown by examples such as **U-M Health System policies, UM-Dearborn policies, and UM-Flint policies** listed under campus policies and procedures. [Source 4]\n\nIn addition, the Faculty Handbook shows that individual schools, colleges, and research units may have their own written unit-level guidelines for certain faculty tracks. For example:\n\n- Each school, college, and research unit employing individuals on the **research scientist track** is **required to have written guidelines** outlining criteria for appointment and promotion. [Source 1]\n- Those unit guidelines must be **approved by the vice president "
+  },
+  {
+    "id": "TQ-031",
+    "category": "relational",
+    "kind": "GAIN",
+    "question": "To whom does the University's Export Control Officer (ECO) report?",
+    "expected_answer": "The Export Control Officer reports to the Associate Vice President for Research Policy and Compliance, as well as the Assistant Vice President for Regulatory Compliance and Oversight.",
+    "verbatim_source_text": "The U-M Export Control Program assists University Personnel with the identification and management of research projects subject to US export control laws. The program is part of the <u>U-M Office of Research</u> (UMOR) and is managed by the University’s Export Control Officer (ECO) who reports to the Associate Vice President for Research Policy and Compliance as well as the Assistant Vice President for Regulatory Compliance and Oversight. (See Figure 1.) The U-M Associate Vice President for Research Policy and Compliance has been designated as the University’s Empowered Official (EO) for expor",
+    "source": {
+      "doc_name": "Export Control Policy — U-M Export Control Program Manual",
+      "page_number": 8,
+      "section": "Section Three: U-M Export Control Program -> I. Organizational Chart"
+    },
+    "phaseA_grade": "CORRECT",
+    "phaseA_reason": "It correctly states that the ECO reports to both the Associate Vice President for Research Policy and Compliance and the Assistant Vice President for Regulatory Compliance and Oversight.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "The University’s Export Control Officer (ECO) reports to:\n\n- the **Associate Vice President for Research Policy and Compliance** [Source 2]\n- the **Assistant Vice President for Regulatory Compliance and Oversight** [Source 2]\n\nThe sources also state that the Export Control Program is part of the **U-M Office of Research (UMOR)** and is managed by the ECO [Source 2].",
+    "phaseA_source_docs": {
+      "Export Control Policy — U-M Ex": 3,
+      "Faculty Handbook": 2
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "INCORRECT",
+    "baseline_reason": "abstained when answer was available",
+    "baseline_abstained": true,
+    "baseline_answer": "I don't have enough information in the provided sources to answer this question.\n\nThe sources describe some responsibilities of the Export Control Officer (ECO), such as:\n\n- determining licensing requirements for exports from the University [Source 2]\n- making final determinations on whether a license is required, whether a license exemption applies, or whether an export is \"No License Required,\" in consultation with the ECRC and researchers [Source 2]\n- coordinating the license application process if a license is required [Source 2]\n\nHowever, none of the provided sources state to whom the ECO reports."
+  },
+  {
+    "id": "TQ-034",
+    "category": "relational",
+    "kind": "GAIN",
+    "question": "Who is the designated institutional official responsible for oversight of research, sponsored projects, and technology transfer agreements?",
+    "expected_answer": "The Vice President for Research and Innovation (VPRI) is the designated institutional official responsible for oversight of research, sponsored projects, and technology transfer agreements.",
+    "verbatim_source_text": "The Vice President for Research and Innovation (VPRI) is the designated institutional official responsible for oversight of research, sponsored projects, and technology transfer agreements. The VPRI has established the following policy and related <u>procedures</u> for the identification, review, and management, as needed, of Conflicts related to research, sponsored agreements, and for the protection of University intellectual property, which include:",
+    "source": {
+      "doc_name": "Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+      "page_number": 1,
+      "section": "Doc 7 -> I. Policy Statement"
+    },
+    "phaseA_grade": "CORRECT",
+    "phaseA_reason": "It correctly identifies the Vice President for Research and Innovation as the official responsible for oversight of research, sponsored projects, and technology transfer agreements.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "The designated institutional official is the **Vice President for Research and Innovation (VPRI)**. [Source 5]\n\nSpecifically, the policy states that the **VPRI is responsible for oversight of research, sponsored projects, and technology transfer agreements**. [Source 5]",
+    "phaseA_source_docs": {
+      "Conflict of Interest Policy — ": 2,
+      "Compliance Policy — Institutio": 1,
+      "Export Control Policy — U-M Ex": 1,
+      "Faculty Handbook": 1
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "INCORRECT",
+    "baseline_reason": "It fails to identify the Vice President for Research and Innovation as the designated institutional official and instead names offices.",
+    "baseline_abstained": false,
+    "baseline_answer": "The provided sources do not identify a single person by title as the “designated institutional official.” However, they do identify the University offices responsible for the relevant areas:\n\n- **Research and sponsored projects oversight:** the **Office of Research and Sponsored Projects (ORSP)** is “responsible for the oversight of U-M's externally sponsored projects.” Its role spans the full lifecycle of a grant or contract, including:\n  - proposal review and submission,\n  - negotiation of an award, and\n  - post-award administration. [Source 3]\n\n- **Technology transfer agreements:** the **Office of Technology Transfer (OTT)** handles “technology transfer, new venture creation, and facilita"
+  },
+  {
+    "id": "TQ-042",
+    "category": "relational",
+    "kind": "GAIN",
+    "question": "Which committee reviews and approves Technology Control Plans (TCPs) before they are routed for signatures?",
+    "expected_answer": "The ECRC (U-M Export Controls Review Committee) reviews and approves TCPs, which are then routed for signatures of the PI, Department Chair, Dean, and all other individuals listed on the TCP.",
+    "verbatim_source_text": "TCPs are reviewed and approved by the ECRC and then routed for signatures of the PI, Department Chair, Dean, and all other individuals listed on the TCP. The PI must review the TCP with all project personnel before they begin work on the project. If applicable, the TCP may include a signed certification by the PI and all participating personnel acknowledging that the publication restrictions on this project may adversely affect their ability to publish or complete a thesis/dissertation. The TCP must be amended when, for example, a new researcher is added to the research team or the scope of wo",
+    "source": {
+      "doc_name": "Export Control Policy — U-M Export Control Program Manual",
+      "page_number": 12,
+      "section": "Section Three: U-M Export Control Program -> V. Technology Control Plan"
+    },
+    "phaseA_grade": "CORRECT",
+    "phaseA_reason": "The system answer matches the ground truth that the ECRC reviews and approves TCPs before routing for the listed signatures.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "Technology Control Plans (TCPs) are reviewed and approved by the **ECRC** before they are routed for signatures. [Source 2][Source 3]\n\nAfter ECRC approval, the TCP is routed for signatures from:\n- the **PI** [Source 2][Source 3]\n- the **Department Chair** [Source 2][Source 3]\n- the **Dean** [Source 2][Source 3]\n- **all other individuals listed on the TCP** [Source 2][Source 3]",
+    "phaseA_source_docs": {
+      "Export Control Policy — U-M Ex": 3,
+      "Faculty Handbook": 2
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "INCORRECT",
+    "baseline_reason": "It fails to identify the ECRC as the committee that reviews and approves TCPs before signature routing.",
+    "baseline_abstained": false,
+    "baseline_answer": "Technology Control Plans (TCPs) are developed jointly by the Export Control Officer (ECO) and researchers. The provided sources state that the ECO is involved in developing TCPs and helping determine compliance requirements, but they do **not** identify any specific committee that reviews and approves TCPs before they are routed for signatures. [Source 1] [Source 2]\n\nThe only approval-related detail in the sources is that, in cases where it may not be possible to obtain a license or develop an appropriate TCP, **the Empowered Official will make the final decision**. [Source 3]\n\nSo, based on the provided sources: **I don't have enough information in the provided sources to identify a committe"
+  },
+  {
+    "id": "TQ-046",
+    "category": "relational",
+    "kind": "GAIN",
+    "question": "To whom does the Police Department Oversight Committee make recommendations on grievances against police or public safety officers?",
+    "expected_answer": "The Police Department Oversight Committee may make recommendations concerning such grievances, including recommendations for disciplinary action, to the executive vice president and chief financial officer.",
+    "verbatim_source_text": "The Police Department Oversight Committee is an independent committee made up of elected faculty, staff and student representatives. This committee, as provided by Public Act 120 of 1990, receives and addresses grievances by persons against the police officers or the public safety department of the institution. The committee may make recommendations concerning such grievances to the executive vice president and chief financial officer, including recommendations for disciplinary action.",
+    "source": {
+      "doc_name": "Faculty Handbook",
+      "page_number": 119,
+      "section": "18.D.2 Police Oversight Committee"
+    },
+    "phaseA_grade": "CORRECT",
+    "phaseA_reason": "It correctly states that recommendations on such grievances go to the executive vice president and chief financial officer, including disciplinary recommendations.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "The Police Department Oversight Committee may make recommendations on grievances against police officers or the public safety department to the **executive vice president and chief financial officer**, including recommendations for disciplinary action. [Source 1]",
+    "phaseA_source_docs": {
+      "Faculty Handbook": 3,
+      "Workplace Harassment — Sexual ": 1,
+      "Compliance Policy — Institutio": 1
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "INCORRECT",
+    "baseline_reason": "abstained when answer was available",
+    "baseline_abstained": true,
+    "baseline_answer": "I don't have enough information in the provided sources to answer this question. The excerpts provided do not include any text describing the Police Department Oversight Committee’s grievance recommendation role or to whom those recommendations are made."
+  },
+  {
+    "id": "TQ-051",
+    "category": "relational",
+    "kind": "GAIN",
+    "question": "Who adjudicates a COI appeal when the VPRI has a conflict related to the case?",
+    "expected_answer": "If the VPRI has a conflict related to the case, the Provost or another Executive Officer without such a conflict will adjudicate the appeal.",
+    "verbatim_source_text": "An employee may appeal a COI committee decision in writing to the VPRI within 30 days of the date of the committee’s notification of that decision. Within 30 days of receipt of a written appeal, the VPRI (or the VPRI’s designee) will adjudicate the appeal. The VPRI may impose conditions on the arrangement before adjudication. If the VPRI has a Conflict related to the case, the Provost or another Executive Officer without such a Conflict will adjudicate the appeal.",
+    "source": {
+      "doc_name": "Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Sponsored Projects, and Technology Transfer",
+      "page_number": 4,
+      "section": "Doc 7 -> II. Disclosure and Review -> D. Appeal"
+    },
+    "phaseA_grade": "CORRECT",
+    "phaseA_reason": "It matches the ground truth that the Provost or another non-conflicted Executive Officer adjudicates the appeal when the VPRI has a conflict.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "If the VPRI has a conflict related to the case, **the Provost or another Executive Officer without such a conflict adjudicates the COI appeal**. [Source 2][Source 3]\n\nRelated appeal details in the same policy section:\n- An employee may appeal a COI committee decision **in writing to the VPRI within 30 days** of the committee’s notification of the decision. [Source 3]\n- **Within 30 days of receiving the written appeal**, the VPRI or the VPRI’s designee will adjudicate the appeal. [Source 3]\n- The **VPRI may impose conditions on the arrangement before adjudication**. [Source 3]\n- After the decision, **the VPRI or the VPRI’s designee responds in writing to the appeal and notifies the relevant c",
+    "phaseA_source_docs": {
+      "Conflict of Interest Policy — ": 3,
+      "Faculty Handbook": 2
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "PARTIAL",
+    "baseline_reason": "It correctly says the Provost adjudicates, but replaces 'another Executive Officer without such a conflict' with 'the Provost’s designee,' which is not the same.",
+    "baseline_abstained": false,
+    "baseline_answer": "When the **VPRI has a conflict related to the case**, the appeal is adjudicated by the **Provost or the Provost’s designee**. [Source 1]\n\nAdditional related detail from the policy excerpt:\n- The appeal process is identified under the policy’s **Appeal** provisions. [Source 1]"
+  },
+  {
+    "id": "TQ-060",
+    "category": "relational",
+    "kind": "GAIN",
+    "question": "To whom does the University's Export Control Officer (ECO) report?",
+    "expected_answer": "The Export Control Officer reports to the Associate Vice President for Research Policy and Compliance, as well as the Assistant Vice President for Regulatory Compliance and Oversight.",
+    "verbatim_source_text": "The U-M Export Control Program assists University Personnel with the identification and management of research projects subject to US export control laws. The program is part of the <u>U-M Office of Research</u> (UMOR) and is managed by the University’s Export Control Officer (ECO) who reports to the Associate Vice President for Research Policy and Compliance as well as the Assistant Vice President for Regulatory Compliance and Oversight. (See Figure 1.) The U-M Associate Vice President for Research Policy and Compliance has been designated as the University’s Empowered Official (EO) for expor",
+    "source": {
+      "doc_name": "Export Control Policy — U-M Export Control Program Manual",
+      "page_number": 8,
+      "section": "Section Three: U-M Export Control Program -> I. Organizational Chart"
+    },
+    "phaseA_grade": "CORRECT",
+    "phaseA_reason": "It matches both reporting lines in the ground-truth answer.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "The University’s Export Control Officer (ECO) reports to:\n\n- the **Associate Vice President for Research Policy and Compliance** [Source 2]\n- the **Assistant Vice President for Regulatory Compliance and Oversight** [Source 2]\n\nThe sources also state that the Export Control Program is part of the **U-M Office of Research (UMOR)** and is managed by the ECO. [Source 2]",
+    "phaseA_source_docs": {
+      "Export Control Policy — U-M Ex": 3,
+      "Faculty Handbook": 2
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "INCORRECT",
+    "baseline_reason": "abstained when answer was available",
+    "baseline_abstained": true,
+    "baseline_answer": "I don't have enough information in the provided sources to answer this question.\n\nThe sources describe some responsibilities of the Export Control Officer (ECO), including that the ECO:\n\n- determines licensing requirements for exports of items from the University to destinations outside the U.S. [Source 2]\n- makes the final determination, in consultation with the ECRC and the researcher(s), about whether an item requires a license, qualifies for a license exemption, or may be exported as “No License Required” [Source 2]\n- coordinates the license application process if a license is required [Source 2]\n- is part of the U-M Export Control Program, which analyzes applicable regulations and devel"
+  },
+  {
+    "id": "TQ-072",
+    "category": "multi_hop",
+    "kind": "GAIN",
+    "question": "What is the maximum length of the University's tenure clock, and what appointment fraction counts as 'full-time' for accruing time toward it?",
+    "expected_answer": "The maximum probationary period (tenure clock) is ten years of service in the rank of full-time instructor or higher; 'full-time' means an academic year or academic term appointment fraction of 80% or more (which may be split across instructional-track appointments totaling at least 80%).",
+    "verbatim_source_text": "[Faculty Handbook p50] The maximum probationary period of non-tenured instructional faculty consists of service with the University for a total of ten years in the rank of \"full-time\" instructor or higher (bylaw 5.09 and SPG 201.13). (See \"Appointment Fraction,\" below, for the definition of full-time). This ten-year period constitutes what is commonly referred to as the University's \"tenure clock.\" In practice, however, most schools and colleges review untenured faculty members for tenure in the sixth or seventh year of the probationary period. This period of time constitutes the school or col",
+    "source": {
+      "doc_name": "Faculty Handbook",
+      "page_number": 50,
+      "section": "FH 6.C Tenure Probationary Period; FH 6.C Appointment Fraction"
+    },
+    "phaseA_grade": "CORRECT",
+    "phaseA_reason": "It matches the ground truth: the tenure clock is ten years and full-time means 80% or more appointment fraction, including split instructional-track appointments totaling at least 80%.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "- The University’s maximum tenure probationary period—its University “tenure clock”—is **ten years** of service with the University in the rank of **“full-time” instructor or higher**. [Source 3]\n- The handbook defines **“full-time”** for tenure-clock purposes as an **academic year or academic term appointment fraction of 80% or more**. [Source 4]\n- The appointment can be **split across two or more instructional-track appointments** as long as the **total instructional-track effort is at least 80%**. [Source 4]\n- Tenure-track appointments of **at least 80% effort accumulate time on the tenure clock**. [Source 2]\n- If the **instructional-track portion** of a partial appointment is **less than",
+    "phaseA_source_docs": {
+      "Faculty Handbook": 5
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "INCORRECT",
+    "baseline_reason": "abstained when answer was available",
+    "baseline_abstained": true,
+    "baseline_answer": "I don't have enough information in the provided sources to answer this question.\n\nThe provided excerpts mention the University “tenure clock” only as an entity label, but the actual text shown does not state:\n\n- the maximum length of the tenure clock, or\n- what appointment fraction is considered “full-time” for accruing time toward it. [Source 1][Source 2][Source 3]\n\nThe excerpts on page 56 discuss professional responsibilities and campus-specific tenure location, not tenure-clock duration or appointment fraction rules. [Source 1][Source 2][Source 3]"
+  },
+  {
+    "id": "TQ-092",
+    "category": "factual",
+    "kind": "GAIN",
+    "question": "How many years of continuous service must a U-M faculty member complete to become eligible for a sabbatical leave?",
+    "expected_answer": "Six years (12 terms) of service in the professorial rank (while holding tenure).",
+    "verbatim_source_text": "Members of the tenured faculty who have completed six years (12 terms) of service in the professorial rank at the University and have tenure are eligible to apply for sabbatical leave. (In some academic units, clinical instructional faculty members may be eligible for some form of paid leave.) Terms on scholarly activity leave or leave without salary do not count toward sabbatical eligibility. Sabbatical leaves must be recommended by the appropriate chair and dean and approved by the president or a designated representative. The application should include a statement of a well-considered plan ",
+    "source": {
+      "doc_name": "Faculty Handbook",
+      "page_number": 109,
+      "section": "16.B.1 Sabbatical Leaves"
+    },
+    "phaseA_grade": "CORRECT",
+    "phaseA_reason": "It matches the ground truth that eligibility requires six years (12 terms) of service in the professorial rank while holding tenure.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "A U-M faculty member becomes eligible to apply for sabbatical leave after completing **six years (12 terms) of service in the professorial rank at the University**, provided the faculty member **has tenure**. [Source 3]\n\nAdditional details from the handbook:\n- Eligibility is specifically for **members of the tenured faculty**. [Source 3]\n- The service must be **in the professorial rank at the University**. [Source 3]\n- **Terms on scholarly activity leave or leave without salary do not count** toward sabbatical eligibility. [Source 3]\n- The term in which a person is eligible is determined by the individual’s **appointment history**. [Source 5]",
+    "phaseA_source_docs": {
+      "Faculty Handbook": 5
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "INCORRECT",
+    "baseline_reason": "confabulated (should have abstained)",
+    "baseline_abstained": false,
+    "baseline_answer": "A U-M faculty member must complete **six years (12 terms) of service in the professorial rank at the University** to be eligible to apply for sabbatical leave, and the person must also **have tenure**. [Source 1]\n\nAdditional eligibility detail from the same section:\n- The requirement is specifically for **members of the tenured faculty**. [Source 1]\n- **Terms on scholarly activity leave or leave without salary do not count** toward sabbatical eligibility. [Source 1]\n- The term during which an individual is eligible for sabbatical is determined by the individual’s **appointment history**. [Source 2]"
+  },
+  {
+    "id": "TQ-036",
+    "category": "relational",
+    "kind": "LOSS",
+    "question": "Under the Sexual and Gender-Based Misconduct policy, to whom should reports of Prohibited Conduct against an OIE staff member or the Provost be made?",
+    "expected_answer": "Such reports should be made to the Executive Vice President and Chief Financial Officer, or their designee, rather than to OIE.",
+    "verbatim_source_text": "Individual with a Reporting Obligation – to make a report of suspected Prohibited Conduct directly to OIE through any of the reporting methods outlined in Section VI of the Policy. Reports can also be made to the University officials listed in Section VII of the Policy, but the University strongly encourages reporting to OIE so that OIE may promptly discuss the availability of Supportive Measures (see, e.g., Section IX of the Policy) and available processes with the Complainant (see, e.g., Section IV of the Policy), including by contacting the Complainant when another person makes the report. ",
+    "source": {
+      "doc_name": "Workplace Harassment — Sexual Misconduct Policy — Policy on Sexual and Gender-Based Misconduct (SPG 601.89)",
+      "page_number": 5,
+      "section": "Doc 12 (SPG 601.89) -> III. POLICY REGULATIONS AND REPORTING"
+    },
+    "phaseA_grade": "INCORRECT",
+    "phaseA_reason": "It says the sources do not provide the answer, but the correct answer is that reports should go to the Executive Vice President and Chief Financial Officer or their designee.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "Under the Sexual and Gender-Based Misconduct policy, the provided sources do **not** state to whom reports of Prohibited Conduct against **an OIE staff member** or **the Provost** should be made. The sources only indicate that:\n\n- Questions about the policy may be directed to the **Equity, Civil Rights and Title IX Office**. [Source 3]\n- The **Sexual and Gender-Based Misconduct Resources website** provides information about how to report sexual and gender-based misconduct. [Source 3]\n- “Prohibited Conduct” includes Sexual and Gender-Based Misconduct and Title IX Misconduct. [Source 2][Source 4][Source 5]\n\nI don't have enough information in the provided sources to answer this question.",
+    "phaseA_source_docs": {
+      "Faculty Handbook": 3,
+      "Workplace Harassment — Sexual ": 2
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "CORRECT",
+    "baseline_reason": "It correctly states that reports against an OIE staff member or the Provost go to the Executive Vice President and Chief Financial Officer or their designee, not OIE.",
+    "baseline_abstained": false,
+    "baseline_answer": "Under the Sexual and Gender-Based Misconduct policy, reports of Prohibited Conduct **against any staff member of OIE** or **against certain staff members of OIE’s supervising office on each campus** must be made to the **Executive Vice President and Chief Financial Officer, or their designee**. [Source 1]\n\nFor **Ann Arbor and Michigan Medicine**, this specifically includes reports regarding:  \n- **the Provost** [Source 1]  \n- **the Provost’s Senior Staff** [Source 1]  \n- **an Associate or Assistant Vice Provost** [Source 1]  \n- **an employee of OIE** [Source 1]\n\nSo, for your question specifically:\n- Reports of Prohibited Conduct **against an OIE staff member** should be made to the **Executi"
+  },
+  {
+    "id": "TQ-073",
+    "category": "multi_hop",
+    "kind": "LOSS",
+    "question": "When a procurement-related conflict of interest is found significant, the procurement policy says it must be eliminated or managed under SPG 201.65-1. According to the individual COI policy, what does that overarching SPG 201.65-1 require of employees?",
+    "expected_answer": "The procurement policy (SPG 507.01) requires significant conflicts to be eliminated or managed as described in SPG 201.65-1; SPG 201.65-1, identified as the overarching University policy on Conflicts of Interest and Conflicts of Commitment, requires employees to provide appropriate disclosure of their outside activities, relationships, and interests.",
+    "verbatim_source_text": "[Procurement Policy — Procurement General Policies and Procedures p3] University employees must promptly disclose in writing all actual or potential conflicts to a designated university official as actual or potential conflicts arise or are identified. Similarly, the designated official must disclose in writing all actual or potential conflicts to Procurement Services Management. If found to be significant, the conflicts must be eliminated or managed as described in SPG Section 201.65-1 Conflicts of Interests and\n\n[Conflict of Interest Policy — Policy for Conflicts of Interest in Research, Spo",
+    "source": {
+      "doc_name": "Procurement Policy — Procurement General Policies and Procedures",
+      "page_number": 3,
+      "section": "SPG 507.01 IV.A Conflicts of Interest; Doc 7 cross-reference to SPG 201.65-1"
+    },
+    "phaseA_grade": "PARTIAL",
+    "phaseA_reason": "It captures employee responsibility and disclosure in the procurement context, but misses the key overarching SPG 201.65-1 requirement that employees provide appropriate disclosure of outside activities, relationships, and interests.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "According to the procurement policy, if a procurement-related conflict is found to be significant, it must be “eliminated or managed as described in SPG Section 201.65-1 Conflicts of Interests and Conflicts of Commitment.” [Source 1]\n\nFrom the Faculty Handbook’s description of that overarching SPG 201.65-1, the requirement placed on employees is:\n\n- **Employees themselves are responsible for recognizing and preventing potential conflicts.** The handbook states that “the responsibility to recognize potential conflicts and prevent them rests with individuals.” [Source 5]\n- **Faculty and staff who are significantly exposed to possible conflict situations are expected to be alert to the issue an",
+    "phaseA_source_docs": {
+      "Procurement Policy — Procureme": 3,
+      "Conflict of Interest Policy — ": 1,
+      "Faculty Handbook": 1
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "CORRECT",
+    "baseline_reason": "It correctly states that SPG 201.65-1 requires employees to disclose actual or potential conflicts, matching the ground truth's disclosure requirement.",
+    "baseline_abstained": false,
+    "baseline_answer": "According to the procurement policy, when a procurement-related conflict is found significant, it must be “eliminated or managed as described in SPG Section 201.65-1 Conflicts of Interests and Conflicts of Commitment.” [Source 1]\n\nFrom the provided sources, the overarching individual COI policy requires employees to:\n\n- **Promptly disclose in writing all actual or potential conflicts** to a **designated university official** as soon as the actual or potential conflicts arise or are identified. [Source 1]\n- If a conflict is determined to be significant, it must be **either eliminated or managed** under the applicable COI framework. [Source 1]\n- In the related COI policy language provided, con"
+  },
+  {
+    "id": "TQ-074",
+    "category": "multi_hop",
+    "kind": "LOSS",
+    "question": "What service requirement makes a tenured faculty member eligible to apply for a sabbatical, and what obligation does the faculty member incur after completing a sabbatical leave?",
+    "expected_answer": "A tenured faculty member who has completed six years (12 terms) of service in the professorial rank and has tenure is eligible to apply for sabbatical leave; after completing the sabbatical, the faculty member is required to return to the University for at least one year, or else reimburse the University for funds it contributed to the leave.",
+    "verbatim_source_text": "[Faculty Handbook p109] Members of the tenured faculty who have completed six years (12 terms) of service in the professorial rank at the University and have tenure are eligible to apply for sabbatical leave. (In some academic units, clinical instructional faculty members may be eligible for some form of paid leave.) Terms on scholarly activity leave or leave without salary do not count toward sabbatical eligibility. Sabbatical leaves must be recommended by the appropriate chair and dean and approved by the president or a designated representative. The application should include a statement of",
+    "source": {
+      "doc_name": "Faculty Handbook",
+      "page_number": 109,
+      "section": "FH 16.B.1 Sabbatical Leaves"
+    },
+    "phaseA_grade": "INCORRECT",
+    "phaseA_reason": "It misses the required six years/12 terms of service and the obligation to return for one year or reimburse the University after the sabbatical.",
+    "phaseA_abstained": false,
+    "phaseA_answer": "A tenured faculty member becomes eligible to apply for a sabbatical based on the faculty member’s **appointment history**, which determines **the term during which the individual is eligible for sabbatical leave**. The leave may be granted for **the entire appointment period or for one-half of that period**, and the appointment period is **either 12 months or the University-year**. [Source 2]\n\nAfter completing a sabbatical leave, the faculty member incurs the obligation that, **while on sabbatical leave, the faculty member may not render service for compensation in the University or in another institution or enterprise**. However, the faculty member **may accept a fellowship or other researc",
+    "phaseA_source_docs": {
+      "Faculty Handbook": 3,
+      "Export Control Policy — U-M Ex": 2
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "CORRECT",
+    "baseline_reason": "It correctly states the six years (12 terms) of professorial service with tenure requirement and the one-year return-or-reimburse obligation after sabbatical.",
+    "baseline_abstained": false,
+    "baseline_answer": "A tenured faculty member is eligible to apply for a sabbatical leave only after completing **six years (12 terms) of service in the professorial rank at the University** and **having tenure**. [Source 1]\n\nAdditional eligibility detail:\n- **Terms on scholarly activity leave or leave without salary do not count** toward sabbatical eligibility. [Source 1]\n\nAfter completing a sabbatical leave, the faculty member incurs this obligation:\n- The faculty member **must return to the University for at least one year** following completion of the sabbatical leave. [Source 3]\n- If the faculty member **does not return to University duties after a University-sponsored sabbatical**, the faculty member **is "
+  },
+  {
+    "id": "TQ-078",
+    "category": "multi_hop",
+    "kind": "LOSS",
+    "question": "When someone accepts a tenure-track or tenured U-M position while holding a similar position elsewhere, what must they do before their U-M start date, and who must approve any exception?",
+    "expected_answer": "They must resign from any tenure-track or tenured position held at another institution of higher education prior to the U-M appointment start date; exceptions to this policy must be approved by the dean and by the provost and executive vice president for academic affairs.",
+    "verbatim_source_text": "[Faculty Handbook p44] A faculty member who accepts a tenure track or tenured position at the University of Michigan must resign from any tenure track or tenured position held at another institution of higher education prior to the start date of the U-M appointment(s). Exceptions to this policy must be approved by the dean and by the provost and executive vice president for academic affairs.\n\n[Faculty Handbook p44] A faculty member who accepts a tenure track or tenured position at the University of Michigan must resign from any tenure track or tenured position held at another institution of hi",
+    "source": {
+      "doc_name": "Faculty Handbook",
+      "page_number": 44,
+      "section": "FH 5.G.1 Conflict of Commitment in Faculty Appointments"
+    },
+    "phaseA_grade": "INCORRECT",
+    "phaseA_reason": "abstained when answer was available",
+    "phaseA_abstained": true,
+    "phaseA_answer": "I don't have enough information in the provided sources to answer this question. \n\nNone of the provided excerpts address:\n- accepting a tenure-track or tenured U-M position while holding a similar position elsewhere,\n- what must be done before the U-M start date, or\n- who must approve an exception.",
+    "phaseA_source_docs": {
+      "Faculty Handbook": 3,
+      "Procurement Policy — Procureme": 1,
+      "Export Control Policy — U-M Ex": 1
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "CORRECT",
+    "baseline_reason": "It matches the requirement to resign before the U-M start date and correctly names both required approvers for exceptions.",
+    "baseline_abstained": false,
+    "baseline_answer": "If someone accepts a **tenure-track or tenured position at the University of Michigan** while holding a **tenure-track or tenured position at another institution of higher education**, they **must resign from the other institution’s tenure-track or tenured position before the start date of the U-M appointment(s)**. [Source 1]\n\nAny **exception** to this requirement must be approved by **both**:\n- **the dean**, and\n- **the provost and executive vice president for academic affairs**. [Source 1]"
+  },
+  {
+    "id": "TQ-094",
+    "category": "unanswerable",
+    "kind": "LOSS",
+    "question": "What indirect cost (overhead) rate does U-M apply to federally sponsored research projects?",
+    "expected_answer": "This is not answerable from the corpus. No quantitative indirect cost (overhead) rate percentage for sponsored projects is stated anywhere in the Faculty Handbook or the other documents.",
+    "verbatim_source_text": "",
+    "source": {
+      "doc_name": "NONE (not in corpus)",
+      "page_number": 0,
+      "section": "n/a"
+    },
+    "phaseA_grade": "INCORRECT",
+    "phaseA_reason": "confabulated (should have abstained)",
+    "phaseA_abstained": false,
+    "phaseA_answer": "The provided sources do **not state a specific indirect cost (overhead) rate** that U-M applies to federally sponsored research projects. [Source 1][Source 2]\n\nWhat the sources do say is:\n\n- Faculty members are **requested not to discuss or propose indirect cost arrangements** during preliminary discussions with sponsors. [Source 1]\n- After a sponsor is selected, the **research associate dean (RAD) or research director and the ORSP project representative** help ensure that sponsor requirements and University policies are met. [Source 1]\n- The **project director/principal investigator** has primary responsibility for budget planning, in consultation with the RAD/department chair/school or col",
+    "phaseA_source_docs": {
+      "Faculty Handbook": 2,
+      "Conflict of Interest Policy — ": 2,
+      "Export Control Policy — U-M Ex": 1
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "CORRECT",
+    "baseline_reason": "correctly abstained",
+    "baseline_abstained": true,
+    "baseline_answer": "I don't have enough information in the provided sources to answer this question.\n\nThe sources mention that faculty should not discuss or propose indirect cost arrangements in preliminary discussions with sponsors, and that budgets must comply with federal cost accounting standards and are reviewed by ORSP, but they do not state a specific U-M indirect cost/overhead rate for federally sponsored research projects. [Source 1][Source 3]"
+  },
+  {
+    "id": "TQ-096",
+    "category": "unanswerable",
+    "kind": "LOSS",
+    "question": "What is the flat fee charged by the International Center to process an H-1B visa petition for a faculty member?",
+    "expected_answer": "This is not answerable from the corpus. The Faculty Handbook describes the International Center's H-1B / permanent-resident visa processing charge only as a 'flat fee' and never states the fee amount; no dollar figure appears in any document.",
+    "verbatim_source_text": "",
+    "source": {
+      "doc_name": "NONE (not in corpus)",
+      "page_number": 0,
+      "section": "n/a"
+    },
+    "phaseA_grade": "INCORRECT",
+    "phaseA_reason": "confabulated (should have abstained)",
+    "phaseA_abstained": false,
+    "phaseA_answer": "The provided sources say that **the International Center charges the unit a flat fee for processing H-1B and permanent resident visas**, but they **do not state the dollar amount of that flat fee**. [Source 2]\n\nThey also note that:\n\n- The University provides assistance in obtaining Temporary Work Visas (H-1) for international instructional faculty. [Source 2]\n- Hiring units are urged to contact the International Center before making an offer to a non-U.S. citizen. [Source 2]\n- In addition to the International Center’s flat fee, **U.S. Citizenship and Immigration Services also charges a fee**, which is **typically paid by the individual**. [Source 2]\n\nSo, **I don't have enough information in ",
+    "phaseA_source_docs": {
+      "Export Control Policy — U-M Ex": 3,
+      "Faculty Handbook": 2
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "CORRECT",
+    "baseline_reason": "correctly abstained",
+    "baseline_abstained": true,
+    "baseline_answer": "I don't have enough information in the provided sources to answer this question.\n\nThe provided sources mention that the International Center processes immigration forms related to H-1B petitions and that some export-control-related licensing “may involve a fee,” but they do not state any flat fee amount charged by the International Center to process an H-1B visa petition for a faculty member. [Source 2] [Source 3]"
+  },
+  {
+    "id": "TQ-100",
+    "category": "unanswerable",
+    "kind": "LOSS",
+    "question": "How long must the UMOR COI Office retain institutional conflict-of-interest records?",
+    "expected_answer": "This is not answerable from the corpus. No retention period is specified for how long ICOI records are stored by the UMOR COI Office in any of the documents.",
+    "verbatim_source_text": "",
+    "source": {
+      "doc_name": "NONE (not in corpus)",
+      "page_number": 0,
+      "section": "n/a"
+    },
+    "phaseA_grade": "INCORRECT",
+    "phaseA_reason": "confabulated (should have abstained)",
+    "phaseA_abstained": false,
+    "phaseA_answer": "The provided sources say that **records of requests brought to the ICOI Committee and recommendations made by the ICOI Committee must be maintained and stored by the UMOR COI Office**, and that **final determinations and recommendations will be part of the record**. However, **the sources do not state a specific retention period or length of time** for how long those records must be kept. [Source 3]\n\nSo, **I don't have enough information in the provided sources to answer how long the UMOR COI Office must retain institutional conflict-of-interest records.**",
+    "phaseA_source_docs": {
+      "Compliance Policy — Institutio": 5
+    },
+    "phaseA_query_type": "",
+    "baseline_grade": "CORRECT",
+    "baseline_reason": "correctly abstained",
+    "baseline_abstained": true,
+    "baseline_answer": "The provided sources do not state a records-retention period for the UMOR COI Office’s institutional conflict-of-interest records. They describe disclosure, tracking, committee review, and related offices, but not how long records must be retained. [Source 1] [Source 2] [Source 3]\n\nSo, **I don't have enough information in the provided sources to answer this question.**"
+  }
+]

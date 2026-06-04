@@ -1,0 +1,363 @@
+### DOCUMENT: Export Control Policy — U-M Export Control Program Manual
+### 70 chunks
+
+[page 2 | TABLE OF CONTENTS]
+Introduction 3
+Section One: Export Controls in Research Policy Statement 3
+Section Two: Overview of United States Export Control Laws and Regulations 5
+I. Export Administration Regulations (EAR): 5
+II. International Traffic in Arms Regulations (ITAR) 7
+III. Office of Foreign Assets Control (OFAC) Regulations 7
+IV. Miscellaneous Regulations 8
+Section Three: U-M Export Control Program 8
+I. Organizational Chart 8
+II. Research Involving the Export of Items Outside of the U.S. 9
+III. Research Involving "Deemed Exports" to Foreign Persons Inside the U.S. 10
+IV. Research Involving Export-Controlled Technology 11
+V. Technology Control Plan 11
+VI. Export Classifications 12
+VII. Travel Outside the U.S. 12
+VIII. Restricted Party Screening 13
+IX. International Financial Transactions 14
+X. Foreign Nationals Visiting or Working in U-M Facilities 14
+XI. Recordkeeping and Retention Requirements 14
+Section Four: Intersection with other University Units 15
+I. Environmental, Health and Safety (EHS) 15
+II
+
+[page 2 | TABLE OF CONTENTS]
+onals Visiting or Working in U-M Facilities 14
+XI. Recordkeeping and Retention Requirements 14
+Section Four: Intersection with other University Units 15
+I. Environmental, Health and Safety (EHS) 15
+II. Institutional Review Boards 15
+III. Office of Research and Sponsored Projects (ORSP) 15
+IV. Office of Technology Transfer (OTT) 16
+V. Procurement Services 16
+VI. International Center 16
+VII. Information and Technology Services (ITS) 17
+VIII. Office of General Counsel (OGC) 17
+IX. Office of University Audits 17
+X. University Terminology and List of Responsibilities 18
+Terms and Definitions 19
+Associated U-M policies 23
+Websites 24
+Contact 25
+History 25
+
+[page 3 | Section One: Export Controls in Research Policy Statement]
+U-M complies with U.S. export control laws and regulations. U-M requires all University Personnel to comply with all U.S. export control laws and regulations while engaged in activities at or on behalf of the University. The U-M Vice President for Research has affirmed this policy statement and has also issued a <u>memorandum</u> on guidelines for export controls compliance in research.
+U-M is also committed to its longstanding tradition of open academic exchange and its policy of openness in education and research, including the participation of international faculty, students, and staff in research and educational activities. To balance the concerns of openness in research and education with its compliance obligations under the U.S. export control laws, U-M utilizes the exclusions and exceptions in the export control regulations to the fullest extent legally available. One such exclusion is the Fundamental
+Research Exclusion (FRE), which states that federally sponsored University res
+
+[page 3 | Introduction]
+Export Controls are laws and regulations imposed by the United States federal government on the dissemination of "controlled" technology to destinations and persons outside of the U.S. (known as an "export") as well as the disclosure of "controlled" technology to Foreign Nationals, within the U.S. (known as a "deemed export"). "Controlled" technology may include export controlled physical items, electronic information, technical data, training, consulting, technical services and even in some cases the prohibited transfer of funds. The export control regulations are intended to protect U.S. foreign policy interests, protect national security, prevent terrorism and the proliferation of weapons of mass destruction, and preserve U.S. economic competitiveness.
+This University of Michigan Export Control Program Manual ("Manual") describes the University of Michigan's ("University" or "U-M") Export Control Program. The Manual is intended to be a resource for faculty, staff and students whose
+
+[page 3 | Introduction]
+Control Program Manual ("Manual") describes the University of Michigan's ("University" or "U-M") Export Control Program. The Manual is intended to be a resource for faculty, staff and students whose work on campus involves responsibility for export controlled technology. The U-M Export Control Program covers all U-M campuses, including regional campuses such as U-M Dearborn and U-M Flint, and the Manual is intended to be used by all U-M campuses to assist in identifying and managing export control issues and to ensure compliance with export control laws.
+The Manual is intended to provide information and guidance to U-M employees on how to lawfully promote the transfer of technology and sharing of information inside and outside the United States with faculty, students, staff, researchers, visitors, and Foreign Nationals all while complying with export control laws and regulations. The Manual contains the U-M policy statement on export controls in research, information about the laws an
+
+[page 3 | Section One: Export Controls in Research Policy Statement]
+ceptions in the export control regulations to the fullest extent legally available. One such exclusion is the Fundamental
+Research Exclusion (FRE), which states that federally sponsored University research should be unimpeded by export controls unless there are legitimate national security concerns at stake. U-M positions itself so that much of its research is "fundamental" as defined by National Security Decision Directive (NSDD) 189. U-M reviews any project potentially involving export controls to determine whether the project can proceed without any export control restrictions.
+To qualify as "fundamental research," research must be conducted free of any publication restrictions or access or dissemination controls. To safeguard the FRE, the U-M will ensure throughout a fundamental research project that all research results are widely and openly published and made available to the academic community. Any sponsored research project that could potentially involve export controls should
+
+[page 3 | Section One: Export Controls in Research Policy Statement]
+ch project that all research results are widely and openly published and made available to the academic community. Any sponsored research project that could potentially involve export controls should be marked in eResearch on the Proposal Approval Form (PAF), and then the project will be reviewed by the Export Control Officer. In order to manage export controlled projects, a Technology Control Plan (TCP) may need to be put in place or an export license may need to be applied for by the Export Control Officer.
+Even when the FRE applies to a research project, if a University activity involves an export or deemed export, the University must document that an export control review and analysis was performed before the export or release of information takes place. It is also important to note that although the results of "fundamental research" are exempt from export controls, the actual item, technology, or software under study is not automatically exempt and may still require an export lice
+
+[page 3 | Introduction]
+visitors, and Foreign Nationals all while complying with export control laws and regulations. The Manual contains the U-M policy statement on export controls in research, information about the laws and regulations concerning export controls, explanations of how and when export control issues can arise, guidance on how export control issues should be identified and addressed, and when the Fundamental Research Exclusion (FRE) applies. At the end of the Manual is a list of definitions, commonly used terms, and a roles and responsibilities matrix.
+The Manual is not intended as, and should not be considered, formal legal advice. Specific questions about export control compliance should be directed to the U-M Export Control Officer (ECO). Additional information about the U-M Export Control Program, including a copy of this Manual and contact information for U-M's Export Control Officer, can be found on the <u>Export Controls</u> section of the <u>Research Ethics and Compliance</u> website.
+
+[page 3 | Section One: Export Controls in Research Policy Statement]
+at although the results of "fundamental research" are exempt from export controls, the actual item, technology, or software under study is not automatically exempt and may still require an export license and/or a Technology Control Plan.
+All University personnel should be aware of export controls compliance but especially those whose work involves, but is not limited to, the following activities:
+Violations of export control laws and regulations must be reported completely and expeditiously. Violations may result in severe criminal and civil penalties for both University Personnel who willingly or knowingly violate the export control regulations and the University itself. U-M requires all University Personnel who suspect any violation of a Technology Control Plan, a license, a license exception, or the export control laws and regulation in general to contact the U-M Export Control Officer immediately.
+<page_number>4</page_number>
+
+[page 5 | I. Export Administration Regulations (EAR):]
+The U.S. Department of Commerce, Bureau of Industry and Security (BIS) issues the Export Administration Regulations (EAR), 15 CFR Parts 730 through 774, to implement the Export Administration Act (EAA) and other statutory requirements. Amendments to the EAR are published in the Federal Register. Items subject to the EAR include purely civilian items, "dual-use" items with both civil and military, terrorism or potential
+WMD-related applications, and items that are exclusively used for military applications but that do not warrant control under the International Traffic in Arms Regulations (ITAR) (22 CFR parts 120 et seq.).
+BIS is charged with the development, implementation, and interpretation of U.S. export control policy for items subject to the EAR and maintains the Commerce Control List (CCL), a list of items under the export control jurisdiction of the U.S. Department of Commerce and their Export Control Classification Numbers (ECCNs). The CCL does not include items exclusively con
+
+[page 5 | Section Two: Overview of United States Export Control Laws and Regulations]
+U.S. Export Control laws and regulations control the conditions under which certain items can be transmitted or shipped internationally to anyone (including U.S. citizens) or disclosed, released, or transferred to a Foreign National on U.S. soil ("deemed export"). Under U.S. export control laws and regulations, exports are broadly defined as:
+Failure to comply with export control requirements may result in severe penalties to the University, as well as criminal sanctions to individuals. Individuals working in the following areas, which are most likely to be subject to export controls, should become familiar with those laws and regulations and the procedures described below: engineering; physical and computer sciences (especially when involved in defense-related research); the biological sciences and medicine (including work with select agents and infectious materials); or anyone conducting research or academic collaborations with colleagues in countries that have been designated by the
+
+[page 5 | I. Export Administration Regulations (EAR):]
+(CCL), a list of items under the export control jurisdiction of the U.S. Department of Commerce and their Export Control Classification Numbers (ECCNs). The CCL does not include items exclusively controlled for export by another department or agency of the U.S. Government, though in instances where other agencies administer controls over related items, entries in the CCL may contain a reference to such controls.
+The BIS is also responsible for the development, implementation, and interpretation of the antiboycott provisions of the EAR, 15 CFR Part 760. The antiboycott provisions discourage, and in some cases, prohibit U.S. persons from participating in foreign boycotts that the United States does not sanction, including complying with certain requests for information designed to verify compliance with the boycott. U.S. persons are also required to report receipt of boycott-related requests. The antiboycott provisions have the effect of preventing U.S. firms from being used to implemen
+
+[page 5 | Section Two: Overview of United States Export Control Laws and Regulations]
+iences and medicine (including work with select agents and infectious materials); or anyone conducting research or academic collaborations with colleagues in countries that have been designated by the U.S. government as sanctioned or as supporting terrorism.
+The three primary sources of export control regulation are:
+
+[page 5 | I. Export Administration Regulations (EAR):]
+mpliance with the boycott. U.S. persons are also required to report receipt of boycott-related requests. The antiboycott provisions have the effect of preventing U.S. firms from being used to implement foreign policies of other nations that run counter to U.S. policy.
+
+[page 6 | <u>EAR Penalties</u>]
+Criminal Sanctions for "Willful Violations" of the EAR
+Criminal Sanctions for "Knowing Violations" of the EAR
+Civil (Administrative) Sanctions for violations of the EAR: The imposition of a fine of up to $12,000 for each violation, except that the fine for violations involving items controlled for national security reasons is up to $120,000 for each violation. Additionally, for each violation of the EAR any or all of the following may be imposed:
+
+[page 7 | <u>ITAR Penalties</u>]
+Criminal Sanctions:
+Civil Sanctions:
+Additionally, for any violation of the ITAR either or both of the following may be imposed:
+
+[page 7 | II. International Traffic in Arms Regulations (ITAR)]
+The U.S. Department of State, Directorate of Defense Trade Controls (DDTC), issues the International Traffic in Arms Regulations (ITAR), 22 CFR Parts 120-130, to implement the Arms Export Control Act (AECA). Amendments to the ITAR are published in the Federal Register. The AECA confers on the U.S. President the authority to control the export of defense articles and defense services. The President's authority has been delegated to the Secretary of State by executive order, and the DDTC is charged with implementing this authority.
+The State Department maintains the United States Munitions List (USML), and the DDTC is charged with controlling exports and (temporary) imports of defense articles and defense services on the USML. The State Department also provides guidance on policy, designation of articles and services on the USML, and issuance of export licenses. Any manufacturer or exporter of articles or services found on the USML is required to register with the DDTC, which helps to va
+
+[page 7 | III. Office of Foreign Assets Control (OFAC) Regulations]
+The US Department of Treasury, Office of Foreign Assets Control (OFAC) administers and enforces economic and trade sanctions based on US foreign policy and national security goals against targeted foreign countries and regimes, terrorists, international narcotics traffickers, those engaged in activities related to the proliferation of weapons of mass destruction, and other threats to the national security, foreign policy or economy of the United States, as set forth in 31 C.F.R. §§ 500-599. OFAC enforces trade, anti-terrorism, narcotics, human rights, and other national security- and foreign policy-based sanctions prohibiting the provision of anything of value, either tangible or intangible, to sanctioned countries, organizations, or individuals. The pertinent regulations provide OFAC with broad authority to block or interdict vaguely defined "prohibited transactions" involving restricted destinations or parties. A complete list of Sanctions Programs and Country Information can be foun
+
+[page 7 | II. International Traffic in Arms Regulations (ITAR)]
+n of articles and services on the USML, and issuance of export licenses. Any manufacturer or exporter of articles or services found on the USML is required to register with the DDTC, which helps to validate entities engaged in the defense trade. The U-M is registered with the DDTC to as an exporter to hold ITAR licenses.
+
+[page 7 | III. Office of Foreign Assets Control (OFAC) Regulations]
+broad authority to block or interdict vaguely defined "prohibited transactions" involving restricted destinations or parties. A complete list of Sanctions Programs and Country Information can be found in the US Department of Treasury online Resource Center.
+
+[page 8 | IV. Miscellaneous Regulations]
+There are many other Export Control Regulations applicable to the University. The Nuclear Regulatory Commission has regulations for nuclear materials and reactors. The Department of Energy has regulations for assistance to foreign nuclear activities. The Department of Defense has regulations to safeguard classified information. When an export control issue arises, as described below, the U-M's Export Control Program will analyze all of the regulations to come up with an individual management plan for a given situation.
+
+[page 8 | <u>OFAC Penalties</u>]
+Criminal Sanctions:
+Civil Sanctions:
+Additionally, for any violation of the OFAC regulations, seizure and forfeiture of goods may result.
+
+[page 8 | I. Organizational Chart]
+The U-M Export Control Program assists University Personnel with the identification and management of research projects subject to US export control laws. The program is part of the <u>U-M Office of Research</u> (UMOR) and is managed by the University's Export Control Officer (ECO) who reports to the Associate Vice President for Research Policy and Compliance as well as the Assistant Vice President for Regulatory Compliance and Oversight. (See Figure 1.) The U-M Associate Vice President for Research Policy and Compliance has been designated as the University's Empowered Official (EO) for export control purposes.
+graph TD
+ VPR[Vice President for Research] --> AVPR_RI[Assistant VP Research Initiatives]
+ VPR --> AVPR_NSE[Associate VP Natural Sciences & Engineering]
+ VPR --> AVPR_SSH[Associate VP Social Sciences & Humanities]
+ VPR --> AVPR_ARC[Associate VP Advanced Research Computing]
+ VPR --> AVPR_HS[Associate VP Health Sciences]
+ VPR --> AVPR_RCO[Assistant VP Regulatory & Compliance Over
+
+[page 8 | I. Organizational Chart]
+VP Social Sciences & Humanities]
+ VPR --> AVPR_ARC[Associate VP Advanced Research Computing]
+ VPR --> AVPR_HS[Associate VP Health Sciences]
+ VPR --> AVPR_RCO[Assistant VP Regulatory & Compliance Oversight]
+ VPR --> AVPR_RPC[Associate VP Research Policy & Compliance]
+ VPR --> AVPR_TT[Associate VP Tech Transfer]
+ VPR --> AVPR_BO[Associate VP Business Operations]
+ AVPR_NSE --> ACUP[Animal Care and Use Program -ACUP-]
+ AVPR_NSE --> CSR[Controlled Substances for Research]
+ AVPR_RCO --> OHRCR[Office of Human Research Compliance Review -OHRCR-]
+ AVPR_RCO --> IRB_HSBS[Health Science & Behavioral Sciences -IRB-HSBS-]
+ AVPR_RCO --> Biosafety[Biosafety]
+ AVPR_RCO --> HRPP[Human Research Protections Program -HRPP-]
+ AVPR_RPC --> RCR[Responsible Conduct of Research]
+ AVPR_RPC --> EC[Export Control]
+ AVPR_RPC --> COI[Conflict of Interest]
+Figure 1. Generalized organization chart of U-M Office of the Vice President for Research.
+(Note: See the U-M Standard Practice Guide (SPG) and <u>Office of Resea
+
+[page 8 | I. Organizational Chart]
+VPR_RPC --> COI[Conflict of Interest]
+Figure 1. Generalized organization chart of U-M Office of the Vice President for Research.
+(Note: See the U-M Standard Practice Guide (SPG) and <u>Office of Research website</u> for detailed organization charts regarding the University Office of the <u>President</u> and the <u>Vice President for Research</u>.)
+The Export Control Officer (ECO) assists members of the University community to assess their export control obligations and facilitates the procurement of required export licenses. The ECO works with the U-M Export Controls Review Committee (ECRC) to provide oversight for research that involves export controls. The ECRC, whose members include U-M leadership from key departments as well as administrators from units engaged in export-controlled research, has the following responsibilities:
+Because violation of US export control regulations can result in fines and sanctions against both individual researchers and U-M, U-M policy requires all Uni
+
+[page 8 | I. Organizational Chart]
+earch, has the following responsibilities:
+Because violation of US export control regulations can result in fines and sanctions against both individual researchers and U-M, U-M policy requires all University Personnel to be aware of and comply with export control regulations and applicable University policies and procedures. With regard to specific research projects, U-M policy places primary compliance responsibility on researchers. All researchers are expected to notify appropriate administrative staff when they suspect that export control laws apply to their research and to ask the ECO for assistance in making a determination, when necessary.
+
+[page 9 | II. Research Involving the Export of Items Outside of the U.S.]
+The ECO will, upon notice or request, determine the licensing requirements for the export of any item (e.g., software, technology, or information) from the University to destinations outside the U.S. to make this determination, the researcher must provide the following information to the ECO:
+Determining the licensing requirements of an item can be a complicated process, requiring the proper classification of the item and verification and clearance of the target destination, end use, and end users. The final determination of whether an item requires a License, qualifies for a License Exemption, or can be exported as "No License Required" will be made by the ECO in consultation with the ECRC and the researcher(s). If a License is required, the ECO will coordinate the License application process. Obtaining a License can take two to six months (or longer), and there is no guarantee that a License will be issued. No export (or deemed export as discussed further below) may take place until
+
+[page 9 | II. Research Involving the Export of Items Outside of the U.S.]
+cess. Obtaining a License can take two to six months (or longer), and there is no guarantee that a License will be issued. No export (or deemed export as discussed further below) may take place until any required License or License Exemption is obtained, or until the ECO has reached a "No License Required" determination.
+
+[page 10 | III. Research Involving "Deemed Exports" to Foreign Persons Inside the U.S.]
+The release or transmission of information or technology subject to Export Control regulations to any Foreign National within the U.S. is a "Deemed Export" and is considered to be an export to that person's home country. Examples of "releases" to Foreign Nationals can include providing access to controlled software, technology, or equipment by visual inspection or use, providing access via tours of facilities, providing access to technical specifications, and oral or written exchanges of information. In some instances, a License may be required before the information can be released. It is the responsibility of the ECO in consultation with the ECRC and researcher to determine the licensing requirements involving deemed exports. To make this determination the researcher needs to provide the following information to the ECO:
+The final determination whether a "deemed export" requires a License and whether U-M will pursue a License will be made by the ECO in consultation with the ECRC and
+
+[page 10 | III. Research Involving "Deemed Exports" to Foreign Persons Inside the U.S.]
+following information to the ECO:
+The final determination whether a "deemed export" requires a License and whether U-M will pursue a License will be made by the ECO in consultation with the ECRC and the researcher(s). If a License is required, the ECO will coordinate the License application process. Obtaining a License from the various Departments of the U.S. Government can take two to six months (or more), and there is no guarantee that a License will be issued. A "deemed export" of information or items to foreign nationals within the U.S. may not occur until the required License is obtained, and researchers should consider this U.S. Governmental timeframe in determining when to initiate their consultations with the ECO.
+
+[page 11 | V. Technology Control Plan]
+If export control regulations apply to a research project, it may be possible to put a Technology Control Plan (TCP) in place instead of applying for an export License. A TCP may also be required if a contract or other agreement contains language restricting the use of Foreign Nationals or delaying the publication of research results beyond 180 days and/or for reasons other than the review of patent or proprietary sponsor information. More information can be found on the <u>Technology Control Plans and Licenses</u> page on the U-M Export Controls website.
+A TCP is a formal document that outlines the procedures that the researcher will implement to prevent export controlled technology (e.g., physical items, electronic information, software, or hardware) from being accessed by unlicensed non-U.S. persons. TCPs are developed through the joint efforts of the ECO and researchers, and describe the controlled items, the project the items will be used in and the export controls that apply, as
+
+[page 11 | IV. Research Involving Export-Controlled Technology]
+Export controlled items used in U-M research may be received from external parties or may be generated at U-M by U-M Personnel. Before accepting any export controlled item from an external party, such as the federal government or industry, University Personnel should contact the ECO for help in determining potential compliance requirements. Depending on the export classification of an item, Foreign Nationals may or may not be able to have access to an item used in a research project. If a research project involves the receipt or use of externally obtained export controlled items, such as information, technology, or software, the researcher must work with the ECO to obtain the classification of the item from the external party. The researcher, with help from University Human Resources, must also determine the current citizenship status of those University Personnel who would have access to the export controlled item. Unless a license is obtained for a Foreign National to have access to
+
+[page 11 | IV. Research Involving Export-Controlled Technology]
+also determine the current citizenship status of those University Personnel who would have access to the export controlled item. Unless a license is obtained for a Foreign National to have access to an export controlled item, the researcher must ensure that appropriate safeguards to prevent access by foreign nationals are implemented. The ECO and the researcher may also work together to put a Technology Control Plan in place on the project to manage export controlled technology.
+
+[page 11 | V. Technology Control Plan]
+-U.S. persons. TCPs are developed through the joint efforts of the ECO and researchers, and describe the controlled items, the project the items will be used in and the export controls that apply, as well as the physical and information security measures that will be used to manage those items to ensure compliance with the export control regulations.
+The TCP must also list the names and citizenship of all University personnel who will have access to the controlled technology. Each individual listed on the TCP will be screened against restricted party lists in Descartes Visual Compliance by the ECO. Each individual listed on the TCP must complete the export control training module through the Program for the Education and Evaluation in Responsible Conduct of Research (<u>PEERRS</u>).
+TCPs are reviewed and approved by the ECRC and then routed for signatures of the PI, Department Chair, Dean, and all other individuals listed on the TCP. The PI must review the TCP with all project personne
+
+[page 11 | V. Technology Control Plan]
+re reviewed and approved by the ECRC and then routed for signatures of the PI, Department Chair, Dean, and all other individuals listed on the TCP. The PI must review the TCP with all project personnel before they begin work on the project. If applicable, the TCP may include a signed certification by the PI and all participating personnel acknowledging that the publication restrictions on this project may adversely affect their ability to publish or complete a thesis/dissertation. The TCP must be amended when, for example, a new researcher is added to the research team or the scope of work changes. The University will conduct periodic audits of compliance with the TCP.
+If it is not possible to manage an export controlled technology through a TCP, then a License or Technical Assistance Agreement (TAA) may be required. A TAA is an agreement (e.g., contract) amongst companies and organizations governing how and what technical information will be discussed, presented and/or conveyed to for
+
+[page 11 | V. Technology Control Plan]
+ement (TAA) may be required. A TAA is an agreement (e.g., contract) amongst companies and organizations governing how and what technical information will be discussed, presented and/or conveyed to foreign nationals in the course of a project controlled under the International Traffic in Arms Regulations (ITAR), such as technical interchange meetings (i.e., PDR, CDR, etc.), joint design work, training, or provision of other assistance.
+It is important to note that it is not always possible to obtain a License or to develop an appropriate TCP, so there may be some proposed activities that cannot be conducted at U-M. The Empowered Official will make the final decision in such cases.
+
+[page 12 | VII. Travel Outside the U.S.]
+All international travel for University business must be registered with the U-M International Center. Traveling outsid e th e Un ite d Sta te s with certain items (e.g., personal laptop computers running encryption software, MTokens, wireless network hardware/software, some GPS systems) may require a License or License Exception depending on the travel destination. In general, problematic destinations are those countries currently under U.S. embargo, sanction, or other trade restriction. Specific examples include the Crimea region of Ukraine, Iran, Cuba, Syria, and North Korea. U.S. sanction programs may change over time. The U.S. Department of Treasury maintains the current list of <u>Sanctioned Countries</u> and the U-M <u>Export Controls website</u> may also be checked for the most current information.
+The application of personal knowledge or technical experience to situations in other countries (e.g., during teaching or consulting activities) may also invoke export licensing requi
+
+[page 12 | VI. Export Classifications]
+Determining whether equipment, materials, products, software or information are export controlled and fall within the scope of the export control regulations is called export classification. Export classifications may need to be done for many different reasons, including to determine whether an export controlled item may be shipped internationally to a specific country or to determine whether a researcher is working with export controlled technology that needs to be protected. If an item has been purchased from a vendor or manufacturer, then the best source of the export classification for the item is to check with the vendor or manufacturer of the item. If the classification cannot be gotten from the vendor or manufacturer, then it will be necessary to consult the Export Control Officer. Determining the correct classification can be challenging, requiring technical knowledge about the item as well as understanding of the export control regulations. Determining whether an item is subje
+
+[page 12 | VII. Travel Outside the U.S.]
+rent information.
+The application of personal knowledge or technical experience to situations in other countries (e.g., during teaching or consulting activities) may also invoke export licensing requirements. University Personnel should obtain assistance from the ECO in determining whether a License is required before engaging in such activities.
+All faculty, staff, and students traveling abroad for University-related purposes must register their international travel in the <u>University Travel Registry</u> before the expected departure date and update the University Travel Registry as additional information becomes available or changes occur throughout the duration of the trip, including the addition of other countries to their travel itineraries. The International Travel Policy can be found in The U-M Standard Practice Guide (<u>SPG 601.31</u>).
+While most foreign travel does not require an export license, travel to certain foreign locations may be governed by export control laws. Fo
+
+[page 12 | VI. Export Classifications]
+Determining the correct classification can be challenging, requiring technical knowledge about the item as well as understanding of the export control regulations. Determining whether an item is subject to ITAR or EAR is critical, and determining the correct ECCN for EAR items is very important. Mistakes here can have serious consequences to U-M. The Export Control Officer will work with U-M personnel to conduct export classifications and document them appropriately.
+
+[page 12 | VII. Travel Outside the U.S.]
+und in The U-M Standard Practice Guide (<u>SPG 601.31</u>).
+While most foreign travel does not require an export license, travel to certain foreign locations may be governed by export control laws. For example, the <u>U.S. Department of the Treasury</u> regulations restrict certain financial transactions with specific embargoed countries. Also traveling abroad with certain controlled tangible items, software, technology or information may also require an export license. Individuals traveling to restricted, sanctioned, or embargoed countries are responsible for notifying the Export Control Officer, who will work with the individual to determine whether approval or licenses are necessary.
+Once outside the US or upon return to the US, individuals' laptops may be subject to search or may be seized without probable cause, suspicion or warrant. It is important that U-M travelers safeguard personal, sensitive, export controlled, and proprietary data appropriately. Please review the <u>Interna
+
+[page 12 | VII. Travel Outside the U.S.]
+ized without probable cause, suspicion or warrant. It is important that U-M travelers safeguard personal, sensitive, export controlled, and proprietary data appropriately. Please review the <u>International travel tips</u> located on the export control website. When preparing for International travel, additional guidance can be found at <u>
+</u>.
+
+[page 13 | VIII. Restricted Party Screening]
+The Federal government prohibits US individuals, companies or organizations from conducting business with "restricted parties" (i.e., persons, entities, or countries subject to US trade sanctions, embargoes, or other restrictions). Lists of restricted parties are issued by many U.S. Government agencies, including the Department of Commerce, Department of State, Department of Treasury, the Federal Bureau of Investigation, and the Department of Homeland Security. The Office of Foreign Asset Controls (OFAC) is the central repository for many of these lists. Each list includes both U.S. and foreign individuals and organizations.
+Restricted Party Screening (RPS) involves searching these lists for names of individuals, entities, and countries. Because the Federal government can impose both civil and criminal penalties for transferring export-controlled items to or transacting with a restricted party, the U-M's Export Controls Program conducts restricted party screening of the names of resear
+
+[page 13 | VIII. Restricted Party Screening]
+and criminal penalties for transferring export-controlled items to or transacting with a restricted party, the U-M's Export Controls Program conducts restricted party screening of the names of research sponsors, subcontractors, vendors, and other parties from foreign countries before entering into contractual agreements with them. U-M holds a license to Visual Compliance, a software program that checks all of the federal lists simultaneously. Because restricted party screening may be complicated, U-M requires that you contact the Export Controls Officer to request screening, as opposed to reviewing the multiple lists yourself.
+The University requires all University Personnel to contact the U-M ECO before transacting with restricted parties or shipping export controlled items. The Export Controls Officer will ensure that all persons known to be involved in a potential transaction have been properly screened.
+
+[page 14 | XI. Recordkeeping and Retention Requirements]
+The University is required to maintain a complete record of all export control documentation, including but not limited to Technology Control Plans, Technical Assistance Agreements, the University's export classifications and analysis of license requirements, any issued licenses, shipping documents, and any correspondence related to each export-controlled transaction. Records must be retained for five years from the date of export, re-export, or transfer.
+The ECO is responsible for maintaining a central repository of export control records. Researchers and other University personnel are responsible for forwarding all relevant export control documentation to the ECO for archiving.
+The ECO maintains export control records as follows:
+<page_number>14</page_number>
+
+[page 14 | <u>Non-Immigrant Visa Applicants</u>]
+In accordance with part 6 of the I-129 Petition for a Nonimmigrant Worker, the University must certify whether or not an H-1B/H-1B1/L-1/O-1A applicant requires an export license. The ECO reviews these petitions in coordination with the International Center.
+
+[page 14 | X. Foreign Nationals Visiting or Working in U-M Facilities]
+The University has established procedures to monitor visits by or assignments of Foreign Nationals to its facilities to ensure that the disclosure of, and access to, export-controlled articles and related information are limited to those that are approved by an export authorization.
+
+[page 14 | <u>Facility or Lab Tours</u>]
+Researchers who invite Foreign Nationals to the U-M to tour their facilities and/or labs must contact the ECO in advance of the visit to ensure proper screening and export control compliance.
+
+[page 14 | IX. International Financial Transactions]
+Certain financial transactions with restricted individuals or entities from sanctioned or embargoed countries may be prohibited (e.g., fellowship payments made to a researcher in an embargoed country). Before agreeing to provide funding to any Foreign National, University personnel should ask the ECO for assistance in identifying potential restrictions on the transaction.
+
+[page 14 | <u>Visiting Scholars</u>]
+Departments, programs and other academic units of the U-M may invite faculty researchers from other universities as visiting scholars. <u>Visiting Scholar status</u> is reserved for scholars who are invited to pursue a program of research during a limited term of residence. Visiting Scholars may have access to certain limited U-M services and resources. The ECO must review all foreign nationals who are not degree-seeking students enrolled at the University before those individuals can be granted Visiting Scholar status.
+
+[page 15 | II. Institutional Review Boards]
+The University of Michigan operates its <u>Human Research Protection Program</u> (HRPP) under a Federal Wide Assurance (FWA) with the Department of Health and Human Services. The U-M Institutional Review Boards (IRBs) that review human research projects alert the Export Control Program when they identify potential issues with proposed international research, including issues related to export controls. Sponsored research agreements that involve export controls are flagged on the Proposal Approval Form (PAF) and triaged to the ECO for review.
+
+[page 15 | III. Office of Research and Sponsored Projects (ORSP)]
+The <u>Office of Research and Sponsored Projects</u> (ORSP) is responsible for the oversight of U-M's externally sponsored projects. ORSP plays a role throughout the lifecycle of a grant or contract, which includes proposal review and submission, the negotiation of an award, and post-award administration. ORSP project representatives (PRs), work closely with the ECO when they identify a grant or contract with potential export control considerations such as restrictions on participation of foreign nationals, publication restrictions, or assignment of research results to a Sponsor - as any of these may nullify the Fundamental
+Research Exemption. When a project is identified for Export Control review, the ORSP PR works with ECO to determine the appropriate management of the project.
+
+[page 15 | I. Environmental, Health and Safety (EHS)]
+Export control regulations include provisions for the control of specified biological materials (i.e., pathogens and toxins) chemicals, chemical agent precursors, propellants, explosives, and energetic materials. The controls for these materials differ depending on which regulations control the item. <u>Environmental, Health and Safety</u> (EHS) provides services to the University community that encompass environmental stewardship (hazardous waste management) and occupational health and safety, which include areas such as laboratory/chemical safety, radiation safety, and biological safety. EHS also provides training in these areas to researchers and their staff, students, and other personnel as appropriate. The Director of EHS has access to the Visual Compliance database and search engine and designates other EHS personnel to utilize this resource to help determine the export control classification of materials and technology that fall under their purview.
+The Export Control Program wi
+
+[page 15 | I. Environmental, Health and Safety (EHS)]
+and designates other EHS personnel to utilize this resource to help determine the export control classification of materials and technology that fall under their purview.
+The Export Control Program will work with EHS (and any relevant research safety committees) when potential export control issues are identified through EHS's review of proposed research that utilizes these agents or materials.
+
+[page 16 | VI. International Center]
+The <u>International Center</u> supports and enhances the educational, cultural, and social experiences of U-M international students and scholars. It serves as a primary link to the University, the community, the federal government, and public and private agencies and organizations. In addition, it provides international and cross-cultural educational programs to U-M and its community. The International Center also processes various immigration forms, including the new version of the U.S. Citizenship and Immigration Services' (USCIS) Form I-129, which is mandated for H-1B, H-1B1, L-1, or O-1A workers. USCIS has added two specific questions to the I-129 Petition for a Non-Immigrant Worker relating to compliance with federal export control regulations involving "deemed exports." If such an issue is present, the ECO conducts a review and it may be necessary to request a license from the Departments of State or Commerce before the foreign national can participate in an Export-Controlled p
+
+[page 16 | IV. Office of Technology Transfer (OTT)]
+The <u>Office of Technology Transfer</u> (OTT) handles technology transfer, new venture creation, and facilitating interactions between industry and U-M faculty. OTT is responsible for the protection, marketing, and licensing of Intellectual Property (IP) developed by U-M personnel. OTT reviews all outgoing Non-Disclosure Agreements (NDA), and Material Transfer Agreements (MTA), License and Option Agreements and other miscellaneous intellectual property agreements. If any export control issues arise from OTT's review of such agreements, the ECO is consulted and appropriate management plans are put in place as needed.
+
+[page 16 | V. Procurement Services]
+Procurement agent(s) review purchase and service agreements for evidence that the equipment to be purchased is subject to export control restrictions or whether contractors are in boycotted countries or on any restriced entity/persons lists. <u>Procurement Services</u> will notify the ECO when equipment is determined to be export controlled or when other export-related issues are present. The ECO works with the investigator(s) and relevant Chair(s), Dean(s) or other unit Director(s), as applicable, to ensure that no violation of the U.S. Export rules will occur if the item(s) is purchased and used at U-M, or if the desired contractor provides services to the University. Procurement has access to the Descartes Visual Compliance database system to screen vendors in an effort to perform export control due diligence. The ECO provides Procurement with the necessary training on using Descartes Visual Compliance.
+
+[page 16 | VI. International Center]
+issue is present, the ECO conducts a review and it may be necessary to request a license from the Departments of State or Commerce before the foreign national can participate in an Export-Controlled project. The licensing process takes time and may involve a fee, and the request can be denied. Only the Export Control Officer can request a license. All faculty, staff, and students traveling abroad for University-related purposes must register their international travel in the <u>University Travel Registry</u> before the expected departure date and update the University Travel Registry as additional information becomes available or changes occur throughout the duration of the trip, including the addition of other countries to their travel itineraries (<u>SPG 601.31</u>). While most foreign travel does not require an export license, travel to certain foreign locations may be governed by export control laws. For example, the <u>U.S. Department of the Treasury</u> regulations restrict certa
+
+[page 16 | VI. International Center]
+ravel does not require an export license, travel to certain foreign locations may be governed by export control laws. For example, the <u>U.S. Department of the Treasury</u> regulations restrict certain financial transactions with specific embargoed countries. Also traveling abroad with certain controlled tangible items, software, technology or information may also require an export license. Individuals traveling
+to restricted, sanctioned, or embargoed countries are responsible for notifying the Export Control Officer, who will work with the individual to determine whether approval or licenses are necessary.
+Once outside the US or upon return to the US, individuals' laptops may be subject to search or may be seized without probable cause, suspicion or warrant. It is important that U-M travelers safeguard personal, sensitive, export controlled, and proprietary data appropriately. Please review the <u>International travel tips</u> located on the export control website. When preparing for
+
+[page 16 | VI. International Center]
+elers safeguard personal, sensitive, export controlled, and proprietary data appropriately. Please review the <u>International travel tips</u> located on the export control website. When preparing for International travel, additional guidance can be found at <u>
+</u>.
+
+[page 17 | VII. Information and Technology Services (ITS)]
+<u>Information and Technology Services</u> works with the campus community to provide a safe computing environment that supports core missions of U-M. ITS is primarily responsible for protecting U-M systems and networks to ensure the confidentiality, integrity, and availability of institutional, academic, and research data. Faculty, staff, and U-M workforce members share with ITS the responsibility to protect sensitive university data to which they have authorized access. This shared responsibility is especially significant with respect to export controlled research that includes information that is regulated for reasons of national security, foreign policy, anti-terrorism, or non-proliferation. As custodians of such data, faculty and principal investigators are also responsible to comply with all U-M information security and institutional data management policies and procedures as well as applicable laws, statutes, and regulations. These policies apply to University-owned and -managed
+
+[page 17 | VIII. Office of General Counsel (OGC)]
+The <u>Office of the Vice President and General Counsel</u> (OGC) represents and advises the entire U-M community, including the Board of Regents, the President, the Executive Officers, the University of Michigan Health System and the schools and colleges on all three campuses. The OCG helps the U-M Export Control Program complete its work in accord with the myriad of legal and policy requirements applicable to public research universities. OCG attorneys are members of the Export Control Review Committee and they provide legal advice as needed, when consulted by the Export Control Officer or other committee members.
+
+[page 17 | IX. Office of University Audits]
+The Office of University Audits supports the University with objective assurance and advisory services that assess risk and promote a strong internal control environment. University Audits works as a resource to all U-M campuses to identify and manage risks and improve processes. University Audits also participates in various advisory and committee roles, continuously monitoring select areas, and facilitating the investigation of fraud. University Audits may also perform internal audits of various compliance areas,
+including the Export Control Program, and work with the audited programs to follow-up on and resolve outstanding issues. University Audits reports directly to the Board of Regents and the University President.
+
+[page 17 | VII. Information and Technology Services (ITS)]
+with all U-M information security and institutional data management policies and procedures as well as applicable laws, statutes, and regulations. These policies apply to University-owned and -managed computers, as well as to sponsor-provided or funded devices used to access export controlled data, software, and equipment.
+ITS provides detailed <u>IT security guidance</u> to PIs that need to comply with export control regulations on minimum requirements for securing computers and other devices; <u>international travel</u> with electronic devices to embargoed or sanctioned countries; approved campus data storage locations; proper disposal or sanitization of storage media; and obligations for reporting a breach or compromise of sensitive University data.
+
+[page 24 | Websites]
+The University of Michigan Export Control website
+National Security Decision Directive (NSDD) 189
+
+[page 24 | State Department]
+U.S. State Department - International Traffic in Arms Regulations (ITAR)
+The United States Munitions List
+Debarred Parties List
+Excluded Parties List System
+<u>
+</u>
+
+[page 24 | Commerce Department]
+U.S. Bureau of Industry and Security (BIS)
+Export Administration Regulations Database
+Commerce Control List
+Denied Persons List
+Denied Entity List
+Unverified List
+
+[page 25 | History]
+Issued: 2/05/2015
+Revised: 5/02/2016
+4/03/2017
+11/27/2019
+
+[page 25 | Treasury Department]
+Office of Foreign Assets Control
+<u>
+</u>
+Specially Designated Nationals and Blocked Persons List
+<u>
+</u>
+OFAC Countries Sanctions Programs
+<u>
+</u>
+
+[page 25 | Contact]
+<u>University of Michigan Compliance Hotline</u>: 1-866-990-0111
+For reporting financial, regulatory, NCAA, and patient safety issues
+Krista L. Campeau, J.D., ECoP®
+University of Michigan Export Controls Officer
+Director, Export Control Program
+1600 Huron Parkway, Bldg. 520, Rm. 1142
+Ann Arbor, MI 48109-2800
+Phone Number: (734) 615-0672
+Email: <u>
+</u>
+Website: <u>
+</u>

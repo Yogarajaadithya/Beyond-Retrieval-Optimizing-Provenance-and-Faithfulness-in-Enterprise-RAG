@@ -1,0 +1,432 @@
+[
+  {
+    "angle": "Solution Family 1 — Improving knowledge graph CONSTRUCTION (extraction/indexing) so the graph itself holds the attribute facts, conditional rules, events, and propositions that plain (subject, relation, object) triples drop, which is the root cause of the 48/100 score (prose facts not anchored to any extracted entity).",
+    "summary": "The core problem is an ingestion problem, not a retrieval one: our graph stores entity-relationship triples, so attribute facts (\"committee has 9 members\"), conditional rules (\"report within 24 hours\"), and procedural obligations (\"faculty must take an oath\") that live in prose are never materialized as graph-addressable units. This solution family fixes that at construction time by adding richer extraction targets — claims/covariates (Microsoft GraphRAG), n-ary/hyper-relational qualifier facts (Text2NKG, CubeRE), atomic propositions as nodes (Dense X Retrieval, PropRAG, HippoRAG, KGGen), and events as first-class citizens (AutoSchemaKG, EventKG) — plus compliance-specific decompositions that explicitly encode obligation logic as ⟨Subject, Condition, Constraint, Context⟩ tuples (GraphCompliance). Crucially for the thesis, most of these are about WHAT you extract and HOW you store it (extra node types, node properties, qualifier fields), which is orthogonal to whether retrieval uses embeddings — so the vectorless invariant can be preserved if you pair richer construction with our existing BM25+PPR+chunk-direct retrieval. The single most actionable lever for our Neo4j + GPT-5.4 stack is LlamaIndex's Property Graph Index, which natively stores arbitrary key-value node properties (attribute facts) and ships fully vectorless retrievers (LLMSynonymRetriever, CypherTemplateRetriever, TextToCypherRetriever). The cleanest research framing: add a \"claim/proposition/attribute layer\" to ingestion so prose facts become first-class graph citizens, then index them with the keyword/PPR machinery we already have.",
+    "techniques": [
+      {
+        "name": "Microsoft GraphRAG Claim/Covariate Extraction (extract_claims)",
+        "how_it_works": "A second, independent LLM extraction pass (parallel to entity/relationship extraction) pulls 'covariates' — positive factual statements about entities with an evaluated status and time-bounds. Each claim captures subject, object, claim type, status, a natural-language description, the source text span, and start/end dates, attached to the entity as subject. It is a dedicated workflow producing a separate covariates artifact, not part of triple extraction.",
+        "what_it_fixes": "Directly targets prose attribute/rule facts our triples miss: a claim like 'X must report within 24 hours (status: implied, dates: ...)' becomes a graph-addressable unit anchored to an entity, with its own source span for provenance — exactly the 'report within 24 hours' / 'oath required' class of facts. The source-text-span field also feeds our exact-provenance contribution.",
+        "preserves_vectorless": "YES",
+        "maturity": "production-proven (shipped in Microsoft GraphRAG; note: claim extraction is OFF by default and needs prompt tuning per the docs)",
+        "implementation_cost": "Medium. Port the extract_claims prompt into our GPT-5.4 entity-extraction pass; store each claim as a :Claim node (or properties on a :Claim) linked to its entity and chunk in Neo4j; index claim text/description in our existing chunk_text_ft / a new claim_text_ft Lucene fulltext index so BM25 + chunk-direct paths reach them. No retrieval change needed.",
+        "source": "Microsoft GraphRAG Dataflow docs (claims/covariates) + 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization' (Edge et al., 2024), arXiv:2404.16130 — https://microsoft.github.io/graphrag/index/default_dataflow/ , https://arxiv.org/html/2404.16130v2"
+      },
+      {
+        "name": "GraphCompliance — ⟨Subject, Condition, Constraint, Context⟩ compliance-unit tuples",
+        "how_it_works": "Regulatory/policy text is segmented and each unit classified as a premise (definitional) or a compliance unit (actionable). Each compliance unit is LLM-formalized into a 4-tuple r = ⟨S (actor), Θ (triggering conditions), Π (the obligation/prohibition, e.g. 'shall report within 72 hours'), κ (context qualifiers)⟩, with cross-references linked into graph edges (regex for explicit citations, LLM for implicit ones). The policy graph itself is purely symbolic.",
+        "what_it_fixes": "Purpose-built for our exact corpus type (enterprise policy). It explicitly materializes conditional obligations and deadlines — the Θ field encodes 'if X' and the Π field encodes 'must do Y within N hours' — so rules buried in prose become structured, queryable nodes instead of being lost between entities.",
+        "preserves_vectorless": "YES (policy-graph construction is purely symbolic; in the paper embeddings appear only in a downstream 'compliance gate' alignment step we would not adopt)",
+        "maturity": "research-prototype (Oct 2025 paper)",
+        "implementation_cost": "Medium-High. New LLM formalization prompt + a :ComplianceUnit node schema (S/Θ/Π/κ as properties) in Neo4j; reuse Lucene BM25 over Π/Θ text and chunk-direct routing for question classes like 'within how many hours…' / 'who is responsible…' (we already classify these in Pillar 5).",
+        "source": "GraphCompliance: Aligning Policy and Context Graphs for LLM-Based Regulatory Compliance (2025), arXiv:2510.26309 — https://arxiv.org/html/2510.26309v1 ; related: 'Approaching the AI Act with AI' (deontic obligation extraction → KG), ScienceDirect S2212473X25001026"
+      },
+      {
+        "name": "AutoSchemaKG — events as first-class citizens + dynamic schema induction",
+        "how_it_works": "A single LLM pass extracts not just entity-entity triples but also entity-event (e,r,v) and event-event (v1,r,v2) triples, and simultaneously induces a schema by generating ≥3 concept phrases per node/relation (conceptualization edges to abstract types). Events model temporal relationships, causality, and procedural knowledge.",
+        "what_it_fixes": "Procedural/temporal rules ('faculty must take an oath', 'report within 24 hours') are events/processes, not entity pairs — modeling them as event nodes captures content entity-only graphs drop. Reported information-preservation: events retain >90% of passage content vs ~70% for entity-only, and event+entity QA accuracy 95–98% vs 65–81% entity-only. The induced concept layer also gives extra keyword targets for BM25.",
+        "preserves_vectorless": "PARTIAL (the EXTRACTION/graph-construction half is vectorless and reusable as-is; the paper's downstream retrieval baselines like ToG/HippoRAG use FAISS embeddings — but we would keep our own BM25+PPR retrieval, so adopting only the event-extraction layer preserves vectorless)",
+        "maturity": "research-prototype (May 2025; open-source HKUST-KnowComp/AutoSchemaKG, built ATLAS KG of 900M+ nodes / 5.9B edges)",
+        "implementation_cost": "Medium. Add event-triple targets to our GPT-5.4 extraction prompt and an :Event node label + RELATES_TO-style edges; our PPR projection already runs over :Entity-:RELATES_TO, so include :Event nodes in the projection to let structural walks reach procedural facts.",
+        "source": "AutoSchemaKG: Autonomous Knowledge Graph Construction through Dynamic Schema Induction from Web-Scale Corpora (Bai et al., 2025), arXiv:2505.23628 — https://arxiv.org/html/2505.23628v1 ; code https://github.com/HKUST-KnowComp/AutoSchemaKG"
+      },
+      {
+        "name": "Atomic Fact / Proposition Indexing (Dense X Retrieval) as graph nodes",
+        "how_it_works": "Text is decomposed by an LLM into 'propositions' — atomic, self-contained natural-language statements each encapsulating one factoid (e.g. 'The Information Security committee meets weekly' / 'The committee has 9 members'). Originally proposed as a retrieval granularity finer than passages; here it becomes the node type for KG construction so each prose fact is its own addressable unit.",
+        "what_it_fixes": "This is the most direct conceptual fix for 'prose facts not anchored to an entity': instead of forcing facts into (s,r,o) triples (which drops numbers, conditions, scope), each fact is preserved verbatim as a proposition node linked to its source chunk/entity. Higher density of question-relevant information per retrieved unit.",
+        "preserves_vectorless": "PARTIAL (proposition GENERATION is vectorless; the original Dense X paper indexes propositions with a dense retriever, but propositions can equally be indexed with our Lucene BM25 — the decomposition idea itself is embedding-agnostic)",
+        "maturity": "production-proven idea / research origin (Dec 2023, widely adopted; e.g. LlamaIndex/LangChain 'proposition chunking')",
+        "implementation_cost": "Low-Medium. Add an LLM proposition-decomposition step at ingest, store propositions as :Proposition nodes (or richly-tagged chunks like our Pillar 5 has_deadline/has_modal tagging), index their text in a Lucene fulltext index; reuses our entire BM25 + chunk-direct retrieval unchanged.",
+        "source": "Dense X Retrieval: What Retrieval Granularity Should We Use? (Chen et al., 2023), arXiv:2312.06648 — https://arxiv.org/abs/2312.06648 ; project https://chentong0.github.io/factoid-wiki/"
+      },
+      {
+        "name": "PropRAG — proposition nodes + beam search over proposition paths",
+        "how_it_works": "Builds the graph from contextually rich propositions (multi-entity atomic facts) rather than bare triples, then retrieves with a beam search over proposition paths to assemble multi-step reasoning chains. The online retrieval phase runs WITHOUT any generative-LLM calls, using graph traversal over the proposition graph.",
+        "what_it_fixes": "Captures facts that span more than two entities or carry context (the exact failure of binary triples) and connects them into reasoning chains — useful for multi-hop policy questions. Strong zero-shot recall (HotpotQA 97.0%, 2Wiki 93.7%, MuSiQue 77.3%).",
+        "preserves_vectorless": "PARTIAL (proposition graph construction is vectorless and reusable; PropRAG's own beam search uses PRE-COMPUTED embeddings for node matching — we'd substitute our BM25/PPR seeding to keep it vectorless)",
+        "maturity": "research-prototype (Apr 2025)",
+        "implementation_cost": "Medium. The proposition-as-node construction is the reusable part; the beam-search-over-paths retrieval is conceptually close to our PPR walk and could inform a vectorless variant seeded by BM25 instead of embeddings.",
+        "source": "PropRAG: Guiding Retrieval with Beam Search over Proposition Paths (2025), arXiv:2504.18070 — https://arxiv.org/pdf/2504.18070"
+      },
+      {
+        "name": "HippoRAG / HippoRAG 2 — OpenIE atomic-fact triples + dual-node graph + PPR",
+        "how_it_works": "LLM OpenIE extracts atomic-fact triples into a KG of phrase nodes; HippoRAG 2 adds a dual-node design with both phrase nodes AND passage/chunk nodes, plus LLM-based triple filtering, and retrieves via Personalized PageRank seeded from query-linked nodes. Synonym edges link equivalent phrases across passages.",
+        "what_it_fixes": "Architecturally the closest match to our system (OpenIE triples + PPR). The dual-node (phrase + passage) design is essentially a principled version of our Pillar 5 chunk-direct path: it lets PPR flow into chunk/passage nodes that carry prose facts not captured as clean triples, so retrieval reaches prose without needing every fact to be a triple.",
+        "preserves_vectorless": "PARTIAL (PPR retrieval over the graph is vectorless and mirrors our Pillar 4; BUT HippoRAG uses embeddings to build SYNONYM edges and to do query→node linking — for full vectorless we'd replace synonym edges with BM25/lexical matching, which our acronym-aware keyword extractor already approximates)",
+        "maturity": "production-proven research (NeurIPS'24; widely used open source OSU-NLP-Group/HippoRAG; HippoRAG 2 in 'From RAG to Memory', 2025)",
+        "implementation_cost": "Low-Medium. We already have OpenIE-style entity extraction + PPR; the actionable borrow is HippoRAG 2's dual-node (add chunk/passage nodes into the PPR projection so structural walks land on prose-bearing chunks) — incremental on our existing Pillar 4/5.",
+        "source": "HippoRAG: Neurobiologically Inspired Long-Term Memory for LLMs (Gutiérrez et al., NeurIPS 2024), arXiv:2405.14831 ; HippoRAG 2 / 'From RAG to Memory', arXiv:2502.14802 — https://arxiv.org/html/2405.14831v1 , https://arxiv.org/html/2502.14802v2"
+      },
+      {
+        "name": "Text2NKG / CubeRE — n-ary & hyper-relational extraction (qualifier facts)",
+        "how_it_works": "Instead of binary (s,r,o) triples, extracts n-ary facts with qualifier attributes (time, quantity, location, condition). Text2NKG is a fine-grained n-ary RE framework supporting hyper-relational, event-based, role-based, and hypergraph schemas via span-tuple classification; CubeRE is a cube-filling model that jointly predicts a triple plus its qualifier key-value pairs.",
+        "what_it_fixes": "Directly captures the quantity/scope/condition that binary triples drop — e.g. (Committee, meets, schedule) with qualifiers {frequency: weekly, members: 9}, or (Subject, report, incident) with {deadline: 24 hours}. This is the precise structural answer to 'committee meets weekly with 9 members' and 'report within 24 hours'.",
+        "preserves_vectorless": "YES (extraction + the resulting hyper-relational store are symbolic; no embeddings inherent to the technique)",
+        "maturity": "research-prototype (Text2NKG NeurIPS 2024; CubeRE/HyperRED 2022)",
+        "implementation_cost": "Medium-High. Requires a qualifier-aware extraction prompt and a Neo4j modeling choice (reified relationship nodes carrying qualifier properties, since native Neo4j is binary). Pays off most for the quantitative-attribute question class. Index qualifier values for BM25/exact lookups.",
+        "source": "Text2NKG: Fine-Grained N-ary Relation Extraction for N-ary Relational KG Construction (NeurIPS 2024), arXiv:2310.05185 ; CubeRE: 'A Dataset for Hyper-Relational Extraction and a Cube-Filling Approach' (2022), arXiv:2211.10018 — https://arxiv.org/html/2310.05185v3 , https://arxiv.org/pdf/2211.10018"
+      },
+      {
+        "name": "LlamaIndex Property Graph Index — node properties + schema-guided extraction + vectorless retrievers",
+        "how_it_works": "A property-graph abstraction where nodes carry arbitrary key-value properties (EntityNode(name, label, properties={...})), built via SchemaLLMPathExtractor (constrained types), ImplicitPathExtractor, or SimpleLLMPathExtractor. Ships retrievers that need NO embeddings: LLMSynonymRetriever (query→keywords/synonyms→matching nodes), CypherTemplateRetriever (templated Cypher), and TextToCypherRetriever (LLM-generated Cypher).",
+        "what_it_fixes": "Lets attribute facts live as node PROPERTIES rather than being forced into relationships — 'committee has 9 members' becomes committee.member_count=9; 'N classification levels' becomes a property — so the fact is stored even when it isn't a clean triple. Schema-guided extraction can be templated to pull the specific attributes our policy corpus needs.",
+        "preserves_vectorless": "YES (explicitly supports keyword/synonym and Cypher retrieval with vector similarity bypassed entirely)",
+        "maturity": "production-proven (shipped LlamaIndex feature; our stack already uses LlamaIndex + Neo4j)",
+        "implementation_cost": "Low. Best fit-to-stack: we already run LlamaIndex + Neo4j. Adopt SchemaLLMPathExtractor with an attribute-rich schema and store attributes as node properties; retrieve via TextToCypher / LLMSynonymRetriever to stay vectorless. Smallest engineering delta of all options.",
+        "source": "LlamaIndex — Introducing the Property Graph Index (2024) — https://www.llamaindex.ai/blog/introducing-the-property-graph-index-a-powerful-new-way-to-build-knowledge-graphs-with-llms"
+      },
+      {
+        "name": "KGGen — LLM triple extraction with LLM-based entity/relation consolidation",
+        "how_it_works": "Two-stage DSPy-prompted extraction (entities, then s-p-o relations) followed by aggregation and an iterative LLM-based clustering/resolution step that merges duplicates across tense/plurality/case/abbreviation. Targets KG density and validity.",
+        "what_it_fixes": "Less about attribute facts (it stays at plain triples) and more about extraction QUALITY/coverage: 98% triple validity and 66.07% MINE information-retention vs 47.80% for GraphRAG and 29.84% for OpenIE — i.e. fewer dropped facts and better entity normalization, which indirectly reduces the 'fact exists but not anchored to the right entity' failure.",
+        "preserves_vectorless": "PARTIAL (construction uses S-BERT embeddings for clustering, and its evaluation retrieval mixes MiniLM embeddings + BM25 — the extraction prompts are reusable, the clustering would need a BM25/LLM-only substitute to stay vectorless)",
+        "maturity": "research-prototype (Feb 2025, open-source library)",
+        "implementation_cost": "Low-Medium. Borrow its iterative LLM entity-resolution prompts to improve our entity normalization; swap S-BERT clustering for BM25+LLM to preserve vectorless.",
+        "source": "KGGen: Extracting Knowledge Graphs from Plain Text with Language Models (2025), arXiv:2502.09956 — https://arxiv.org/html/2502.09956v2"
+      },
+      {
+        "name": "EventKG / Temporal-Event KG modeling (SEM-based reified events)",
+        "how_it_works": "Models events as reified nodes with normalized temporal anchoring (time points/intervals), typed participant roles, locations, and causal/temporal interrelations, extending the Simple Event Model. Temporal expressions are normalized and attached to events.",
+        "what_it_fixes": "Provides a mature schema pattern for the temporal/procedural rule class ('within 24 hours', recurring 'meets weekly'): deadlines and frequencies become normalized temporal properties on reified event nodes rather than being lost in prose. Complements AutoSchemaKG's event triples with an explicit temporal data model.",
+        "preserves_vectorless": "YES (symbolic event/temporal schema; no embeddings required)",
+        "maturity": "production-proven schema (EventKG is an established resource; the modeling pattern, not the specific corpus, is what we'd reuse)",
+        "implementation_cost": "Medium. Adopt the reified-event + normalized-time modeling pattern in Neo4j (:Event with start/end/frequency properties, role-typed edges). Useful as the schema target for whichever event-extraction prompt (AutoSchemaKG-style) we choose.",
+        "source": "EventKG: A Multilingual Event-Centric Temporal Knowledge Graph (Gottschalk & Demidova, 2018), arXiv:1804.04526 — https://arxiv.org/pdf/1804.04526"
+      }
+    ],
+    "best_for_our_case": "Best fit is a layered combination, in priority order: (1) LlamaIndex Property Graph Index with a SchemaLLMPathExtractor — lowest engineering delta because our stack is already LlamaIndex + Neo4j, it stores attribute facts as node properties ('committee.member_count=9', 'levels=N'), and it ships fully VECTORLESS retrievers (TextToCypher, LLMSynonymRetriever) we can wire to our existing BM25/PPR. (2) Microsoft GraphRAG-style claim/covariate extraction added as a second LLM pass — materializes prose rules/attributes as :Claim nodes with subject/object/type/status/description/source-span, which also strengthens our exact-provenance contribution; fully vectorless to store and index with Lucene BM25. (3) For the specific policy-rule class ('report within 24 hours', 'must take an oath'), GraphCompliance's ⟨Subject, Condition, Constraint, Context⟩ compliance-unit tuples are the most precisely targeted and stay symbolic/vectorless — and they dovetail with our existing Pillar 5 question-class routing ('within how many hours…', 'who is responsible…'). Supporting ideas worth adopting cheaply: AutoSchemaKG/EventKG events-as-first-class-citizens for procedural facts (include :Event nodes in our existing PPR projection), and HippoRAG 2's dual-node (phrase+passage) design which is a principled generalization of our Pillar 5 chunk-direct path. AVOID as primary picks: PropRAG and KGGen (their construction ideas are useful but their retrieval/clustering lean on embeddings, only PARTIAL on vectorless) and n-ary/hyper-relational extraction (Text2NKG/CubeRE) which is the most powerful for quantitative-qualifier facts but the highest-cost to model in binary-native Neo4j (reified relationship nodes) — keep it as a targeted add-on for the 'committee meets weekly with 9 members' question class rather than a wholesale rebuild. Net thesis framing: the 48/100 is an INGESTION coverage gap; adding a claim/proposition/attribute extraction layer (vectorless) closes most of it without touching the vectorless retrieval invariant that keeps the 3-paradigm comparison clean.",
+    "sources": [
+      "https://microsoft.github.io/graphrag/index/default_dataflow/",
+      "https://arxiv.org/html/2404.16130v2",
+      "https://arxiv.org/html/2510.26309v1",
+      "https://www.sciencedirect.com/science/article/pii/S2212473X25001026",
+      "https://arxiv.org/html/2505.23628v1",
+      "https://github.com/HKUST-KnowComp/AutoSchemaKG",
+      "https://arxiv.org/abs/2312.06648",
+      "https://chentong0.github.io/factoid-wiki/",
+      "https://arxiv.org/pdf/2504.18070",
+      "https://arxiv.org/html/2405.14831v1",
+      "https://arxiv.org/html/2502.14802v2",
+      "https://github.com/osu-nlp-group/hipporag",
+      "https://arxiv.org/html/2310.05185v3",
+      "https://arxiv.org/pdf/2211.10018",
+      "https://www.llamaindex.ai/blog/introducing-the-property-graph-index-a-powerful-new-way-to-build-knowledge-graphs-with-llms",
+      "https://arxiv.org/html/2502.09956v2",
+      "https://arxiv.org/pdf/1804.04526",
+      "https://arxiv.org/html/2507.03226v2",
+      "https://arxiv.org/html/2510.20345v1"
+    ]
+  },
+  {
+    "angle": "Chunk-centric and lexical-graph GraphRAG: surface the source PROSE that carries attribute facts and rules by co-retrieving chunk/passage text directly through the graph (entity→chunk links, passage nodes in PPR, proposition/atom nodes), rather than relying on entity-relationship triples to encode the fact. Evaluated specifically for vectorless feasibility, since the thesis forbids dense embeddings in Graph RAG.",
+    "summary": "This solution family fixes the exact failure mode behind the 48/100 score: attribute facts and rules (\"committee has 9 members\", \"report within 24 hours\", \"N classification levels\") live in document PROSE, not in entity-relationship triples, so an entity-graph retriever that only returns triples cannot reach them. The unifying fix is to make the CHUNK/passage prose a first-class retrieval target reachable through the graph — either by always co-retrieving the source chunks an entity is mentioned in (LightRAG source_id pattern, Neo4j lexical-graph-with-entities pattern), by ranking passages directly from entity PPR scores via a node-passage membership matrix (HippoRAG/HippoRAG 2), or by decomposing prose into atomic propositions/atoms that become graph nodes carrying the full natural-language fact (Hierarchical Lexical Graph, AtomicRAG, GraphReader). Crucially, the current system already has the structural backbone for the strongest of these (Entity→MENTIONED_IN→Chunk + Personalized PageRank), so the highest-value upgrades are vectorless and incremental rather than rewrites. The key vectorless lever throughout is replacing each technique's dense query-to-node linking with the Lucene BM25 the system already runs, and adding node-specificity (IDF) weighting plus an explicit passage-scoring step.",
+    "techniques": [
+      {
+        "name": "HippoRAG / HippoRAG 2 — passage ranking from entity PPR via node-passage matrix",
+        "how_it_works": "Builds an OpenIE entity/phrase graph, then runs Personalized PageRank seeded on query entities. The PPR scores over entity nodes are multiplied by a precomputed node-passage membership matrix P (how often each phrase appears in each passage), yielding a relevance score PER PASSAGE; passages are ranked and returned as the retrieval result. HippoRAG 2 adds passage nodes directly into the graph (phrase nodes + passage nodes co-ranked by PPR) and an LLM triple-filtering 'recognition memory' step.",
+        "what_it_fixes": "Instead of returning entity triples, it returns the actual passage PROSE, scored by how strongly the query-relevant entities propagate into it. A passage stating 'the committee meets weekly with 9 members' gets surfaced because its constituent entities accumulate PPR mass — the attribute/rule is delivered as prose, not as a triple it was never encoded in. Node specificity (1/#passages-containing-node) is an IDF-like weight that down-ranks generic terms.",
+        "preserves_vectorless": "PARTIAL — vectorless EXCEPT for two steps: (a) query-to-node linking via embedding cosine similarity, and (b) synonym edges between near-identical phrases. The paper/community note both can be replaced with exact-match / BM25 query linking. The current system ALREADY does (a) with Lucene BM25 and skips (b), so the missing piece is purely the node-passage matrix P + node-specificity weighting on top of the existing PPR — fully vectorless.",
+        "maturity": "production-proven (NeurIPS'24 + ICML'25, open-source OSU-NLP-Group/HippoRAG, widely reproduced)",
+        "implementation_cost": "Low-moderate. The system already has Entity-RELATES_TO PPR (Pillar 4) and Entity-MENTIONED_IN-Chunk edges. Need to (1) build/query a chunk-to-entity membership view in Cypher, (2) after gds.pageRank.stream, aggregate entity PPR scores up to chunks (chunk_score = sum over its entities of ppr*specificity), (3) rank chunks by that score and feed the chunk text. ~1-2 days; reuses existing GDS projection and BM25 seeding.",
+        "source": "HippoRAG: Neurobiologically Inspired Long-Term Memory for LLMs (2024, arXiv:2405.14831); HippoRAG 2 / From RAG to Memory (2025, arXiv:2502.14802)"
+      },
+      {
+        "name": "LightRAG — entity/relationship nodes carry source_id chunk references, co-retrieve chunk prose",
+        "how_it_works": "Each extracted entity and relationship stores a source_id field listing the chunk IDs it was extracted from (e.g. 'chunk-001|||chunk-002'). At retrieval, dual-level keyword matching finds entities (low-level) and relationship/theme keys (high-level); the matched nodes' source_id chunk IDs are then split and looked up in a key-value store, and the FULL chunk text is co-retrieved and passed to the LLM alongside the entities and relationships.",
+        "what_it_fixes": "Guarantees the originating prose travels with every matched entity. Even when the answer fact ('within 24 hours') is not in any triple, it IS in the chunk the entity was extracted from — so co-retrieving that chunk delivers the rule. Directly mirrors and would strengthen the system's existing chunk-direct path by making EVERY entity hit also yield its full source chunk(s).",
+        "preserves_vectorless": "PARTIAL by default (uses embeddings for keyword-to-entity matching), but the source_id→chunk co-retrieval mechanism itself is purely lookup-based and vectorless. Swapping LightRAG's vector keyword matching for the system's Lucene BM25 on Entity.name yields a fully vectorless variant; Neo4j's own writeups confirm vector indexing is architecturally separable from the graph/chunk-lookup operations.",
+        "maturity": "production-proven (arXiv:2410.05779, large open-source community, Neo4j integration writeups)",
+        "implementation_cost": "Low. The system already stores Entity→MENTIONED_IN→Chunk, which IS the source_id link. Mainly an ordering/coverage change: ensure every BM25/PPR-matched entity contributes its full chunk text (already largely done) and add a 'high-level' relationship-keyword channel if desired. ~0.5-1 day.",
+        "source": "LightRAG: Simple and Fast Retrieval-Augmented Generation (2024, arXiv:2410.05779); Neo4j 'Under the Covers with LightRAG: Retrieval'"
+      },
+      {
+        "name": "Neo4j 'Lexical Graph with Extracted Entities' + Graph-Enhanced Search (chunk + HAS_ENTITY traversal)",
+        "how_it_works": "Canonical Neo4j GraphRAG pattern: chunk nodes (prose) coexist with entity nodes via HAS_ENTITY/MENTIONS edges and PART_OF document edges. Retrieval finds entry-point chunks (or entities), then traverses HAS_ENTITY/RELATES_TO to pull connected chunks, and returns the chunk PROSE plus structural context. The Field Guide's 'Parent-Child' and 'Graph-Enhanced Vector Search' patterns are variants; the Cypher-template / Text2Cypher patterns are the explicitly vectorless members of the same catalog.",
+        "what_it_fixes": "Makes chunks reachable two ways: directly (full-text on chunk text) and via entities (full-text on entity name → HAS_ENTITY → chunk). 'Context spread across many chunks not found by search' is the named problem it solves — exactly the prose-attribute case where the fact sits in a chunk whose entity wasn't the query keyword. Returns prose, not triples.",
+        "preserves_vectorless": "YES (for the chunk-direct + entity-mediated full-text variant). Neo4j confirms the architecture supports finding chunks via full-text/BM25 on chunk text, then co-retrieving related entities/chunks via graph edges — no embeddings required. (The library's default Basic/Parent-Child retrievers ARE vector-based, so only the full-text/Text2Cypher variants qualify.)",
+        "maturity": "production-proven (official neo4j-graphrag-python library + GraphRAG Field Guide reference patterns)",
+        "implementation_cost": "Very low — this is essentially the system's current schema (Document<-Chunk<-MENTIONED_IN<-Entity). The actionable delta is adding/strengthening the bidirectional chunk<->entity co-retrieval so an entity hit always returns chunk prose and a chunk full-text hit can expand to neighboring entities' chunks. Reuses existing Lucene full-text indexes. ~0.5 day.",
+        "source": "GraphRAG Field Guide: Navigating the World of Advanced RAG Patterns (Neo4j, 2024); graphrag.com 'Lexical Graph with Extracted Entities'"
+      },
+      {
+        "name": "GraphReader — agent reads atomic-fact nodes then read_chunk() the source prose (fully vectorless)",
+        "how_it_works": "Chunks are decomposed into nodes, each = a key element (noun/verb) + a set of atomic facts summarized from that chunk, with atomic facts labeled by source chunk ID; nodes connect when a key element of one appears in another's atomic facts. An LLM agent plans, selects initial nodes by reasoning over key elements, reads atomic facts, then calls read_chunk(IDs) to pull the ORIGINAL prose, and read_neighbor_node / search_more to explore — coarse-to-fine, entirely by LLM reasoning, NO embeddings anywhere.",
+        "what_it_fixes": "The atomic-fact layer captures statements buried in prose ('reported within 24 hours') that triples drop, and read_chunk() then surfaces the exact source prose for citation. Because navigation is pure LLM reasoning over node text, it reaches facts whose chunk the lexical keyword query would have missed, while still grounding every answer in retrievable prose with chunk-ID provenance.",
+        "preserves_vectorless": "YES — explicitly and fully vectorless; the paper states navigation is done entirely through LLM planning/reflection and function calls, with atomic facts indexed by chunk ID and no embedding-based retrieval.",
+        "maturity": "research-prototype (EMNLP 2024 Findings, arXiv:2406.14550; community reimplementations e.g. Neo4j+LangGraph, PyPI graphreader — not a turnkey production library)",
+        "implementation_cost": "Moderate-high. Requires an extra ingestion pass to extract atomic facts + key elements per chunk and store them as nodes (the system already has chunks + entities, so key-element nodes overlap with existing entities), plus an agentic retrieval loop (multi-call LLM with read_chunk/read_neighbor tools) — more LLM calls and a new control loop. ~3-5 days; raises latency/cost per query.",
+        "source": "GraphReader: Building Graph-based Agent to Enhance Long-Context Abilities of LLMs (2024, arXiv:2406.14550, EMNLP Findings)"
+      },
+      {
+        "name": "Hierarchical Lexical Graph (HLG) — proposition/statement nodes ranked by entity overlap (StatementGraphRAG)",
+        "how_it_works": "Three tiers: Lineage (source chunks + provenance links), Entity-Relationship (entities + typed relations for keyword lookup), and Summarization (atomic PROPOSITIONS extracted from prose, clustered into topics). StatementGraphRAG retrieves by: keyword retrieval ranking statements by entity-overlap count, optional vector similarity, then graph beam search across statements sharing entities, then cross-encoder rerank. Every statement links back to its source chunk in the Lineage tier.",
+        "what_it_fixes": "Propositions keep prose-level qualifiers (temporal bounds, conditions, counts) that S-P-O triples discard, while remaining indexed by their entities so keyword/BM25 lookup reaches them. The entity-overlap statement ranking (Equation 2) is the vectorless entry point — a query's entities select the propositions that contain the most of them, surfacing the attribute fact stated in prose and tracing it to source for provenance.",
+        "preserves_vectorless": "PARTIAL — the full SGRAG pipeline adds dense statement embeddings + a cross-encoder reranker, but its 'Keyword-Based Entry Point' (rank statements by query-entity overlap) and graph beam search over shared entities are vectorless. A vectorless variant = proposition nodes + BM25/entity-overlap ranking + beam search, dropping the embedding similarity and (optionally) keeping a lexical reranker.",
+        "maturity": "research-prototype (2025, arXiv:2506.08074; reports +7.5pt correctness over baselines, code described in paper)",
+        "implementation_cost": "Moderate. Needs a proposition-extraction ingestion pass producing statement nodes linked to source chunks + entities (the system's entity tier + chunk tier already exist, so this adds the Summarization tier). Retrieval can reuse Lucene BM25 + the existing graph traversal for entity-overlap/beam search. ~3-4 days.",
+        "source": "Hierarchical Lexical Graph for Enhanced Multi-Hop Retrieval (2025, arXiv:2506.08074)"
+      },
+      {
+        "name": "AtomicRAG — knowledge-atom nodes + Atom-Entity graph with PPR",
+        "how_it_works": "Decomposes prose into 'knowledge atoms' — minimal, self-contained, non-anaphoric natural-language statements (finer than chunks, richer than triples). Builds an Atom-Entity graph: atom nodes + entity nodes, containment edges (atom→entity), relevance edges (entity-entity weighted by #relation types), synonym edges (embedding similarity). Retrieval blends semantic similarity seeds with entity seeds, runs Personalized PageRank to diffuse relevance, then merges winning atoms at the source-document level for citation.",
+        "what_it_fixes": "Atoms preserve quantitative/conditional prose verbatim ('report within 24 hours', 'committee has 9 members') because they stay as full natural-language statements rather than being reified into predicate-object pairs — exactly the facts the system's triples lose. Atoms carry their mentioned entities and document provenance, so the fact is both reachable via entities and citable.",
+        "preserves_vectorless": "PARTIAL — core retrieval uses dense atom/query embeddings for PPR initialization AND for synonym edges, so as published it is NOT vectorless. A vectorless adaptation is plausible (BM25 atom seeds + node-specificity instead of embedding seeds; drop synonym edges) — the atom-as-node + containment-edge + PPR structure is embedding-agnostic, but this is a non-trivial port, not the authors' design.",
+        "maturity": "research-prototype (2026, arXiv:2604.20844, very recent)",
+        "implementation_cost": "Moderate-high. Atom extraction ingestion pass + new atom node layer + PPR over the atom-entity graph; achieving vectorless requires substituting the embedding-based seeding/synonymy with BM25 + specificity. ~4-5 days and unproven in vectorless form. Lower priority than HippoRAG-style passage scoring which reuses existing nodes.",
+        "source": "AtomicRAG: Atom-Entity Graphs for Retrieval-Augmented Generation (2026, arXiv:2604.20844)"
+      }
+    ],
+    "best_for_our_case": "Two complementary, fully-vectorless, low-cost upgrades fit best and reuse what already exists. (1) HippoRAG-style passage scoring is the single highest-value change: the system already runs Personalized PageRank over Entity-RELATES_TO (Pillar 4) and already has Entity→MENTIONED_IN→Chunk edges, so adding a node-passage membership step — chunk_score = sum over the chunk's entities of (PPR_score × node_specificity), where specificity = 1/#chunks-containing-the-entity acts as a vectorless IDF — turns the existing entity ranking into a direct PROSE-passage ranking. This is exactly the mechanism that surfaces 'committee has 9 members'-type facts as the passage that contains the most query-relevant entities, with no embeddings (the only embedding steps in HippoRAG — query-to-node linking and synonym edges — are already replaced by the system's Lucene BM25 and skipped, respectively). (2) The LightRAG / Neo4j 'Lexical Graph with Extracted Entities' co-retrieval pattern is the cheap reinforcement: guarantee every BM25/PPR-matched entity ALWAYS contributes its full source chunk text (and let a chunk full-text hit expand to neighboring entities' chunks). Together these keep Graph RAG fully vectorless (clean 3-paradigm comparison preserved) while making prose the retrieval target. As a richer thesis contribution if time allows, add a proposition/atomic-fact node layer (Hierarchical Lexical Graph's Summarization tier or GraphReader's atomic facts) ranked vectorlessly by query-entity overlap — this directly attacks the F3-untagged-prose limitation documented in the project's own findings and generalizes beyond the regex tags the current chunk-direct path relies on. GraphReader is the cleanest fully-vectorless end-to-end design but the most expensive (agentic multi-call loop); AtomicRAG is the closest conceptual match to the attribute-fact problem but is embedding-dependent as published, so it is a research-direction reference, not a drop-in.",
+    "sources": [
+      "https://arxiv.org/abs/2406.14550",
+      "https://arxiv.org/html/2406.14550v1",
+      "https://aclanthology.org/2024.findings-emnlp.746/",
+      "https://arxiv.org/abs/2405.14831",
+      "https://arxiv.org/abs/2502.14802",
+      "https://arxiv.org/pdf/2502.14802",
+      "https://github.com/OSU-NLP-Group/HippoRAG",
+      "https://medium.com/@tuhinsharma121/how-hipporag-mimics-human-memory-for-smarter-ai-search-86097e1f7bf2",
+      "https://arxiv.org/html/2410.05779v1",
+      "https://neo4j.com/blog/developer/under-the-covers-with-lightrag-retrieval/",
+      "https://neo4j.com/blog/developer/graphrag-field-guide-rag-patterns/",
+      "https://graphrag.com/reference/knowledge-graph/lexical-graph/",
+      "https://graphrag.com/reference/knowledge-graph/lexical-graph-extracted-entities/",
+      "https://neo4j.com/docs/neo4j-graphrag-python/current/api.html",
+      "https://arxiv.org/html/2506.08074v1",
+      "https://arxiv.org/abs/2604.20844",
+      "https://arxiv.org/html/2604.20844"
+    ]
+  },
+  {
+    "angle": "Production GraphRAG frameworks (2024–2026): how Microsoft GraphRAG, LightRAG, HippoRAG 2, nano-graphrag, and Neo4j GraphRAG patterns recover facts/attributes/rules buried in document PROSE that are NOT clean entity-relationship triples — assessed specifically against the thesis's vectorless constraint.",
+    "summary": "Every production framework solves the \"prose fact not in a triple\" problem with the SAME core idea: keep the raw text alongside the graph and route retrieval through it, not only through entity-relationship edges. Three concrete mechanisms recur — (a) text-unit / passage NODES linked to the entities they mention (Microsoft text-units, HippoRAG 2 \"contains\" passage nodes, Neo4j __HAS_ENTITY__ / parent-child), so a prose fact is reachable by walking from any entity on the page to the chunk text; (b) LLM-written COMMUNITY REPORTS that summarize a cluster into prose, surfacing themes/attributes that no single triple holds; and (c) structured CLAIM/COVARIATE extraction that captures \"statements about entities\" (subject, object, value, source text span) — e.g. \"committee meets weekly with 9 members\" becomes a first-class indexed claim rather than being lost. The thesis system already has the backbone for (a) — it has Chunk←MENTIONED_IN←Entity and already does BM25→PPR — so the chunk-direct path is essentially a vectorless reimplementation of HippoRAG 2's passage-node idea and Microsoft's text-unit anchoring; the missing piece is broadening which chunks get reached (the current F3-tagging only catches modal/temporal chunks). Crucially, the frameworks split cleanly on embeddings: LightRAG's dual-level retrieval and nano-graphrag / Microsoft LOCAL search require a vector DB for the query→entity seeding step, whereas Microsoft GLOBAL search (map-reduce over all community reports), claim/covariate extraction, and the PPR-over-passage-graph mechanism are all embedding-agnostic and portable to a fully vectorless stack.",
+    "techniques": [
+      {
+        "name": "Microsoft GraphRAG — Global Search (map-reduce over community reports)",
+        "how_it_works": "Communities are detected via Leiden clustering, then an LLM writes a prose 'community report' summarizing each cluster's themes/events. At query time, global search does NOT embed/select reports — it map-reduces over ALL reports at a chosen hierarchy level: each report chunk yields rated key points (map), then the top points are aggregated into the answer (reduce).",
+        "what_it_fixes": "Prose attributes and corpus-level themes ('information has N classification levels', 'the committee's purpose is X') live in the LLM-written report prose, not in any single triple. Because reports are generated from clustered entities+relationships+claims, a fact mentioned anywhere in a community surfaces in its report even if it was never extracted as a clean edge.",
+        "preserves_vectorless": "YES",
+        "maturity": "production-proven",
+        "implementation_cost": "Medium-high. Need a community-detection pass (Neo4j GDS Leiden is already available — PPR projection exists) + one LLM call per community to write the report (one-time, offline). Reports stored as :Community nodes with text. Global search = batched LLM map-reduce, no new infra. Fits the existing GPT-5.4 + Neo4j GDS stack directly.",
+        "source": "Edge et al., 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization', 2024 (arXiv:2404.16130); GraphRAG global search docs https://microsoft.github.io/graphrag/query/global_search/"
+      },
+      {
+        "name": "Microsoft GraphRAG — Claims / Covariates extraction",
+        "how_it_works": "A secondary extraction prompt (separate from entity/relationship extraction) pulls 'covariates' = factual CLAIMS about entities, each with subject, object, type, description, status, time-bounds, and an explicit source_text_span. Claims attach to entities/communities and feed both local context and community reports.",
+        "what_it_fixes": "Directly targets the exact failure class. 'Faculty must take an oath', 'report within 24 hours', 'committee meets weekly with 9 members' are precisely claim-shaped statements about an entity that are NOT clean subject-predicate-object triples. Capturing them as covariates (with source span) makes attribute/rule facts first-class and retrievable — and gives the thesis's provenance requirement (text span) for free.",
+        "preserves_vectorless": "YES",
+        "maturity": "production-proven (note: off by default in MS GraphRAG, needs prompt tuning per domain)",
+        "implementation_cost": "Medium. One extra LLM extraction pass at ingest, writing :Claim nodes (with text_span, page_number) attached to the entities they reference. Retrieval = BM25 over claim text + the existing entity→claim link. No vector store. Reuses the entity_extractor.py pattern; generalizes the current regex F3-tagging (has_deadline/has_modal) into LLM-extracted claims so it isn't limited to modal/temporal prose.",
+        "source": "GraphRAG dataflow / indexing docs https://microsoft.github.io/graphrag/index/default_dataflow/ ; Edge et al. 2024 (arXiv:2404.16130)"
+      },
+      {
+        "name": "HippoRAG 2 — Passage nodes with 'contains' edges + PPR",
+        "how_it_works": "Adds each raw passage as a PASSAGE NODE in the graph, connected by 'contains' context-edges to every phrase/entity extracted from it (dual-node: dense passages + sparse phrases). Seed nodes are scored, then Personalized PageRank ranks the whole graph; passages get ranked by graph position, so a passage is retrievable even when no clean triple was extracted from it.",
+        "what_it_fixes": "This is the canonical 'fact in prose, not in a triple' fix. Because the passage itself is a node reachable from any entity it mentions, PPR walks from query-seeds reach the passage and surface its prose facts. It explicitly handles the case where 'clean triple extraction fails' — the contextual text persists as a node.",
+        "preserves_vectorless": "PARTIAL — the passage-node + 'contains'-edge + PPR architecture is embedding-agnostic and maps almost 1:1 onto the thesis's existing Chunk←MENTIONED_IN←Entity + BM25→PPR stack. BUT HippoRAG 2's DEFAULT seeding ('Query-to-Triple' matching and direct passage fallback) uses dense text embeddings. To stay vectorless, replace the embedding seeding with the thesis's existing BM25 entity/chunk seeding; keep the passage-as-node + PPR idea. So: architecture YES, the paper's stock implementation NO.",
+        "maturity": "research-prototype (ICML 2025, strong benchmarks)",
+        "implementation_cost": "Low-Medium — largely ALREADY BUILT. The thesis graph already has Chunk nodes linked to entities and already runs BM25-seeded PPR over the Entity graph. The change is to (a) include Chunk/passage nodes in the GDS projection (or add Chunk→Entity reverse reachability) so PPR ranks passages directly, and (b) ensure the chunk-direct BM25 path is not gated to only F3-tagged chunks. This is the highest-leverage, lowest-cost option given the current stack.",
+        "source": "Gutiérrez et al., 'From RAG to Memory: Non-Parametric Continual Learning for LLMs' (HippoRAG 2), ICML 2025 (arXiv:2502.14802)"
+      },
+      {
+        "name": "LightRAG — Dual-level (low/high) keyword retrieval",
+        "how_it_works": "Extracts both 'local' (entity-specific) and 'global' (thematic) keywords from the query, then matches them against a vector database of entity and relation descriptions; retrieved nodes pull in their one-hop neighbors and the pre-linked supporting text snippets stored as key-value pairs.",
+        "what_it_fixes": "The 'global keyword' level targets thematic/abstract prose facts not tied to one entity, and the stored text-snippet values per entity/relation recover supporting prose. Conceptually relevant to the attribute-fact problem via its high-level retrieval tier.",
+        "preserves_vectorless": "NO — the paper is explicit that the dual-level mechanism 'fundamentally depends on embeddings': it uses 'an efficient vector database to match local query keywords with candidate entities' and global keywords with relations. Without vector matching the keyword-to-entity linking fails. Including for completeness; its specific retrieval design conflicts with the vectorless invariant.",
+        "maturity": "production-proven (EMNLP 2025, widely deployed OSS)",
+        "implementation_cost": "Not recommended for this stack — adopting it as-described would require a vector DB, breaking the vectorless design. Only the idea of separate low/high-level query keywords is transferable (and BM25 can do keyword matching), but that is a minor tweak, not LightRAG itself.",
+        "source": "Guo et al., 'LightRAG: Simple and Fast Retrieval-Augmented Generation', EMNLP 2025 (arXiv:2410.05779); https://github.com/HKUDS/LightRAG"
+      },
+      {
+        "name": "nano-graphrag / Microsoft GraphRAG — Local Search (entity-anchored text units)",
+        "how_it_works": "Local search identifies query-relevant entities, then fans out to retrieve the connected TEXT UNITS (raw chunks associated with those entities), neighboring entities, relationships, and community reports; candidates are ranked/filtered into the context window before generation. nano-graphrag is a ~1,100-line minimal reimplementation of the same flow.",
+        "what_it_fixes": "The text-unit retrieval step is the prose-fact recovery mechanism: once an entity on the relevant page is found, its source chunk text (containing the prose attribute/rule) is pulled into context even though the fact was never a triple. This is the same anchoring the thesis's chunk-direct path uses.",
+        "preserves_vectorless": "PARTIAL — the entity→text-unit ANCHORING is vectorless and identical to the thesis backbone, but Microsoft/nano local search's entity-IDENTIFICATION step uses 'Entity Description Embedding' (vector lookup) to find seed entities. Swap that seeding for the thesis's BM25 entity search and the rest (text-unit fan-out, community reports, ranking) is embedding-free.",
+        "maturity": "production-proven (MS GraphRAG) / production-proven-OSS (nano-graphrag)",
+        "implementation_cost": "Low — confirms and validates the path already taken. The actionable lesson: generalize the existing chunk-direct retrieval so EVERY retrieved entity also pulls its full source text-unit(s) into context by default (not only F3-tagged chunks), mirroring local search's unconditional text-unit fan-out.",
+        "source": "GraphRAG local search docs https://microsoft.github.io/graphrag/query/local_search/ ; nano-graphrag https://github.com/gusye1234/nano-graphrag"
+      },
+      {
+        "name": "Neo4j GraphRAG — Parent-Child & Graph-Enhanced Vector retrievers + Global Community Summary retriever",
+        "how_it_works": "Neo4j's GraphRAG 'field guide' patterns: Parent-Child links small precise chunks to larger parent chunks via HAS_CHILD; Graph-Enhanced Vector Search links chunks to extracted entities via __HAS_ENTITY__ then traverses the domain graph from found chunks; Global Community Summary Retriever returns all community summaries at a level (Leiden communities) with NO vector similarity.",
+        "what_it_fixes": "Parent-Child recovers the surrounding prose context around a precise hit (so a rule buried near a matched term is included); Graph-Enhanced links the matched chunk to graph structure for multi-hop; Global Community Summary surfaces dataset-level prose themes/attributes. All address prose facts that a bare triple-traversal misses.",
+        "preserves_vectorless": "PARTIAL — Neo4j explicitly classifies its patterns: Basic / Parent-Child / Hypothetical-Question / Graph-Enhanced-Vector all REQUIRE chunk embeddings for the seeding hit; whereas Text2Cypher / Cypher-templates AND the Global Community Summary retriever are explicitly VECTORLESS ('does not use vector similarity'). So the community-summary and Cypher patterns are directly usable; the parent-child / graph-enhanced patterns are usable only if their vector-seeding hit is replaced by BM25/full-text (Neo4j supports Lucene full-text, which the thesis already uses).",
+        "maturity": "production-proven",
+        "implementation_cost": "Low-Medium — Neo4j Lucene full-text indexes (already in use for Pillar 1 BM25) can replace the vector-seeding step in parent-child / graph-enhanced patterns; Global Community Summary requires the same Leiden + report-writing one-time pass as the Microsoft global-search option above. No new infrastructure beyond GDS (already at 2.27.0).",
+        "source": "Neo4j Developer Blog, 'GraphRAG Field Guide: Navigating the World of Advanced RAG Patterns' (Kohlwey) https://neo4j.com/blog/developer/graphrag-field-guide-rag-patterns/ ; Neo4j GraphRAG Python package docs https://neo4j.com/developer/genai-ecosystem/graphrag-python/"
+      }
+    ],
+    "best_for_our_case": "Two complementary additions fit best and BOTH stay fully vectorless. (1) HippoRAG-2-style passage/chunk nodes ranked by PPR is the single highest-leverage move because the thesis ALREADY has Chunk←MENTIONED_IN←Entity and ALREADY runs BM25-seeded PPR — the only change is to include Chunk nodes in the PPR-reachable graph so a prose fact is retrievable whenever ANY entity on its page is reached, and to stop gating the chunk-direct path to only F3-tagged (modal/temporal) chunks. That generalizes the current narrow regex tagging into the general 'passage-node' solution the production frameworks converged on. (2) Microsoft GraphRAG's CLAIM/COVARIATE extraction is the best ingest-time complement: an extra LLM pass that captures 'statements about entities' (committee size, classification-level count, oath requirement, 24-hour rule) as :Claim nodes with source text spans — directly converting the failure-class facts into indexed, BM25-searchable, provenance-carrying units, and it generalizes the existing has_deadline/has_modal regex tags. For corpus-level/thematic prose questions, Microsoft GLOBAL search (map-reduce over LLM-written community reports, provably vectorless) and Neo4j's Global Community Summary retriever are the right tools and reuse the Leiden/GDS infra already present. AVOID LightRAG's dual-level retrieval and the embedding-seeded variants of Microsoft/nano LOCAL search and Neo4j parent-child/graph-enhanced — they require a vector DB and would break the deliberate vectorless invariant; where their ANCHORING idea is useful, replace the vector-seeding step with the thesis's existing Lucene BM25 entity/chunk search.",
+    "sources": [
+      "https://microsoft.github.io/graphrag/",
+      "https://microsoft.github.io/graphrag/query/global_search/",
+      "https://microsoft.github.io/graphrag/query/local_search/",
+      "https://microsoft.github.io/graphrag/index/default_dataflow/",
+      "https://www.microsoft.com/en-us/research/publication/from-local-to-global-a-graph-rag-approach-to-query-focused-summarization/",
+      "https://arxiv.org/html/2404.16130v2",
+      "https://arxiv.org/abs/2502.14802",
+      "https://arxiv.org/html/2502.14802v1",
+      "https://proceedings.mlr.press/v267/gutierrez25a.html",
+      "https://arxiv.org/html/2410.05779v1",
+      "https://github.com/HKUDS/LightRAG",
+      "https://github.com/gusye1234/nano-graphrag",
+      "https://neo4j.com/blog/developer/graphrag-field-guide-rag-patterns/",
+      "https://neo4j.com/developer/genai-ecosystem/graphrag-python/",
+      "https://graphrag.com/reference/graphrag/global-community-summary-retriever/"
+    ]
+  },
+  {
+    "angle": "Query routing / agentic retrieval — classify each question by type (attribute/factual-lookup vs relational/multi-hop) and route lookup questions away from the entity-graph path to a vectorless full-text/BM25 chunk retriever, while sending relational questions to the entity graph. The router is a thin upstream layer; it does not change either retriever, so the vectorless invariant is fully preservable as long as the router itself uses lexical/LLM features (not dense embeddings) and the \"fallback\" retriever is BM25/full-text rather than vector search.",
+    "summary": "This family does not try to make the entity graph reach prose facts; instead it accepts that the entity-graph path structurally cannot answer buried attribute/rule questions and adds an upstream decision step that detects such questions and routes them to a text/keyword retriever (which the thesis already has as a chunk-direct BM25 path). The decision can be a small trained classifier (Adaptive-RAG's T5-Large 3-way router; or even cheaper, a TF-IDF+SVM / hand-crafted-feature classifier shown to beat embedding-based routers at 93% accuracy with zero embeddings), a zero-shot LLM prompt over the existing GPT-5.4, or an agentic loop (Self-RAG/CRAG-style retrieval grading that detects a poor graph hit and re-routes to chunk search). The most thesis-aligned result is A2RAG, which names the exact failure (\"extraction loss\": graphs miss numerical thresholds, temporal qualifiers, conditional constraints) and treats the graph as a navigational map with a provenance map-back to source text — escalating to source chunks when triples are insufficient, with the routing/map-back steps requiring no dense vectors. Every technique here can stay fully vectorless: the routing signal is lexical or LLM-prompt-based, and the alternate retriever is the system's existing BM25/full-text chunk path. The cost is a measurable per-query routing step and a clean ablation axis (route vs always-graph vs always-chunk), which is itself strong thesis material.",
+    "techniques": [
+      {
+        "name": "Adaptive-RAG (query-complexity classifier routing)",
+        "how_it_works": "A small dedicated classifier (T5-Large, ~770M) predicts a query's complexity class A/B/C and routes to no-retrieval / single-step retrieval / multi-step retrieval respectively. Training labels are collected automatically from which strategy actually answered each training question correctly, so no manual labeling of question types is required.",
+        "what_it_fixes": "Reframes the thesis problem as a routing decision rather than a graph-completeness problem: an attribute/factual-lookup question is a 'simple/single-step' class that should go to a flat text retriever, while a relational question is a 'multi-step' class that should traverse the entity graph. The classifier learns this boundary from observed answer success, directly capturing 'this question won't be answered by the entity graph.'",
+        "preserves_vectorless": "YES",
+        "maturity": "production-proven (NAACL 2024, widely reimplemented; reference + community code on GitHub)",
+        "implementation_cost": "Medium. Either fine-tune a T5-Large router (need a labeled or auto-labeled split of the 12-doc test set: which paradigm answered each question) OR skip training and emulate the 3-class decision with a zero-shot GPT-5.4 prompt (low cost, no new infra). The router output then selects between the existing chunk-direct BM25 path and the entity-graph+PPR path — both already built.",
+        "source": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented LLMs through Question Complexity (Jeong et al., NAACL 2024), arXiv:2403.14403 — https://arxiv.org/abs/2403.14403"
+      },
+      {
+        "name": "Lightweight lexical query router (TF-IDF / hand-crafted features + SVM)",
+        "how_it_works": "A classical classifier (SVM/LogReg/RandomForest) over purely lexical query features — unigram/bigram TF-IDF and 23 hand-crafted structural features (query length, question-word type, negation, syntactic patterns) — predicts the retrieval paradigm for each query. No embeddings and no LLM call at routing time.",
+        "what_it_fixes": "Gives a fast, fully-lexical detector of attribute/lookup vs relational questions. Question-word and structural cues ('within how many hours', 'how many levels', 'who must take an oath') are exactly the kind of lexical signals that flag a prose-fact lookup that the entity graph will miss, routing it to the BM25 chunk path.",
+        "preserves_vectorless": "YES",
+        "maturity": "research-prototype (2026 baseline study on RAGRouter-Bench) but built entirely from production-standard scikit-learn components",
+        "implementation_cost": "Low. scikit-learn TfidfVectorizer + LinearSVC trained on the labeled test set (~hundreds of questions, each labeled by which paradigm wins). Reported TF-IDF+SVM hits 93.2% macro-F1 and beats a MiniLM-embedding router by 3.1 points — i.e. the vectorless router is not just acceptable, it is better here. Trains in seconds; inference is sub-millisecond.",
+        "source": "Lightweight Query Routing for Adaptive RAG: A Baseline Study on RAGRouter-Bench (2026), arXiv:2604.03455 — https://arxiv.org/html/2604.03455v1"
+      },
+      {
+        "name": "A2RAG — agentic graph-as-navigational-map with provenance map-back (extraction-loss recovery)",
+        "how_it_works": "Treats the knowledge graph not as a complete fact store but as a navigational map to locate relevant corpus regions, then runs a deterministic 3-stage escalation (Local 1-hop -> Bridge K-hop -> Global degree-normalized PPR) with a sufficiency check after each stage. Critically, it adds a provenance map-back function pi: nodes -> source text chunks, so when extracted triples are insufficient it recovers the precise evidence from the original document text.",
+        "what_it_fixes": "This is the single closest match to the thesis problem: it explicitly names 'extraction loss' — graphs capture who-relates-to-what but miss numerical thresholds, temporal qualifiers, conditional constraints and exceptions that 'remain only in source text.' That is exactly 'meets weekly with 9 members', 'report within 24 hours', 'N classification levels'. The map-back step retrieves the prose chunk anchored to a graph node even when the fact was never a triple.",
+        "preserves_vectorless": "PARTIAL",
+        "maturity": "research-prototype (2026; validated on HotpotQA, 2WikiMultiHop + a proprietary financial QA set; ~10-12% Recall@2 gains, ~50% latency cut vs IRCoT)",
+        "implementation_cost": "Medium-High. The escalation logic (Local/Bridge/Global) maps almost 1:1 onto the existing Neo4j 1-hop + PPR stack, and the provenance map-back is exactly the system's existing MENTIONED_IN edge from Entity to Chunk — so map-back needs no vectors. PARTIAL flag: the paper uses 'hybrid lexical-semantic' seed matching and mentions a dense encoder for baselines; to stay strictly vectorless, replace seed alignment with the existing Lucene BM25 entity-name match and keep map-back lexical. The sufficiency check can be a GPT-5.4 prompt (no embeddings).",
+        "source": "A2RAG: Adaptive Agentic Graph Retrieval for Cost-Aware and Reliable Reasoning (2026), arXiv:2601.21162 — https://arxiv.org/pdf/2601.21162"
+      },
+      {
+        "name": "Self-RAG / Corrective-RAG (CRAG) retrieval-grading re-route",
+        "how_it_works": "After an initial retrieval, a lightweight evaluator scores whether the retrieved evidence actually supports answering the query, emitting Correct / Ambiguous / Incorrect. On low confidence the system discards the result and triggers a corrective action — in the canonical paper, web search; in our adaptation, a fallback to the BM25 chunk-direct retriever. Self-RAG additionally lets the model decide whether to retrieve at all via reflection tokens.",
+        "what_it_fixes": "Handles the case where you cannot tell a-priori that the graph will fail: run the entity-graph path first, grade its evidence, and when the grade is low (graph returned generic entities but no supporting prose), re-route to full-text chunk retrieval. This is a runtime self-correcting safety net for attribute/rule questions that slip past the upfront router.",
+        "preserves_vectorless": "YES",
+        "maturity": "production-proven (CRAG arXiv:2401.15884; Self-RAG ICLR 2024; both shipped as LangGraph reference flows)",
+        "implementation_cost": "Low-Medium. The grader is one GPT-5.4 prompt scoring graph evidence for relevance/grounding (the project already runs a G/Y/R citation judge and a continuous-faithfulness judge — the same LLM-as-judge machinery). 'Incorrect/Ambiguous' triggers a re-run through the existing chunk-direct BM25 path. Adds ~1 LLM call per query plus a possible second retrieval; no embeddings.",
+        "source": "Corrective Retrieval-Augmented Generation (Yan et al., 2024), arXiv:2401.15884 — https://arxiv.org/pdf/2401.15884 ; Self-RAG (Asai et al., ICLR 2024), arXiv:2310.11511"
+      },
+      {
+        "name": "LangGraph agentic-RAG tool-router (tool-binding + document grading + query rewrite)",
+        "how_it_works": "An LLM agent is bound to multiple retriever tools and autonomously decides, per query, whether to retrieve and which tool to call (a conditional route_on_tool_calls edge). A grade_documents node checks retrieved content for 'keyword(s) or semantic meaning related to the question'; if irrelevant it rewrites the query and loops. Factual lookups route to structured/keyword tools, relational queries to graph tools.",
+        "what_it_fixes": "Provides the concrete production orchestration skeleton for the router: register the entity-graph retriever and the BM25 chunk-direct retriever as two tools, and let the agent pick. The grading-then-rewrite loop catches graph misses on attribute questions and redirects to the keyword tool — operationalizing the route decision as tool selection rather than a separate classifier.",
+        "preserves_vectorless": "YES",
+        "maturity": "production-proven (LangGraph is the most mature 2026 agentic-RAG framework; first-party docs + LangSmith observability)",
+        "implementation_cost": "Medium. Pulls in LangGraph as an orchestration dependency (the project is currently FastAPI + custom pipelines, not LangChain), OR the same tool-routing pattern can be hand-rolled in ~50-100 lines around the existing two retrievers without adopting LangGraph. The docs demo vector tools, but tools are arbitrary callables — bind BM25/Cypher-full-text retrievers instead. Costs 5-7 LLM calls per cycle; use the small-model-for-routing / large-model-for-generation tiering they recommend.",
+        "source": "Build a custom RAG agent with LangGraph (LangChain official docs, 2026) — https://docs.langchain.com/oss/python/langgraph/agentic-rag"
+      },
+      {
+        "name": "Dual-channel agentic GraphRAG (parallel relational + text channels with sub-query decomposition)",
+        "how_it_works": "Rather than choosing one path, the agent decomposes each query into sub-queries and issues them on two channels in parallel — relational subject-predicate-object queries over the graph and text queries over chunks — then fuses results. A query-expansion module generates additional sub-queries targeting missing evidence when verification fails (GraphSearch). A-RAG generalizes this to three explicit tools: keyword_search, semantic_search, chunk_read, with the agent picking granularity.",
+        "what_it_fixes": "Sidesteps the routing-misclassification risk entirely for hard cases: the text channel always runs alongside the graph channel, so a buried prose fact ('weekly, 9 members') is captured by the chunk/keyword channel even when the graph channel only finds the committee entity. Useful as the heaviest-but-most-recall-safe option for multi-hop questions that mix relational structure and prose attributes.",
+        "preserves_vectorless": "PARTIAL",
+        "maturity": "research-prototype (GraphSearch arXiv:2509.22009 + A-RAG arXiv:2602.03442, both 2025-26 with GitHub code; no production track record)",
+        "implementation_cost": "Medium. The relational channel is the existing graph path; the text channel is the existing BM25 chunk path; fusion can reuse the existing RRF (_rrf_fuse already implemented). PARTIAL: GraphSearch's reference text channel uses jina-embeddings (vector) and A-RAG's middle tool is semantic_search — to stay vectorless, run only A-RAG's keyword_search + chunk_read as the text channel (the fetched A-RAG analysis explicitly confirms a keyword_search+chunk_read-only 'vectorless' configuration is viable). Adds LLM sub-query decomposition calls per query.",
+        "source": "GraphSearch: An Agentic Deep Searching Workflow for Graph RAG (2025), arXiv:2509.22009 — https://arxiv.org/pdf/2509.22009 ; A-RAG: Scaling Agentic RAG via Hierarchical Retrieval Interfaces (2026), arXiv:2602.03442 — https://arxiv.org/pdf/2602.03442"
+      }
+    ],
+    "best_for_our_case": "For a vectorless Graph RAG over a 12-doc policy corpus where 48/100 failures are prose attribute-facts and rules, the strongest fit is a TWO-PART solution. (1) Upstream router using either a lightweight lexical classifier (TF-IDF/hand-crafted-features + SVM, arXiv:2604.03455) or, simpler, a zero-shot GPT-5.4 prompt emulating Adaptive-RAG's 3-class decision — both are fully vectorless (the lexical router actually BEAT an embedding router 93.2 vs 89.7 macro-F1, which is a citable result that the vectorless choice costs nothing here). The router detects attribute/rule/temporal question shapes (the project already has _classify_question with has_deadline / has_modal tags — extend that into the routing signal) and sends them straight to the existing chunk-direct BM25 path instead of the entity-graph path. (2) A CRAG-style retrieval-grading safety net (arXiv:2401.15884) reusing the existing LLM-as-judge: run the graph path, grade its evidence, and on a low grade re-route to BM25 chunks — catching misclassified questions at runtime. Conceptually frame the whole thing with A2RAG's 'extraction loss' / graph-as-navigational-map + provenance-map-back idea (arXiv:2601.21162), which names the exact failure mode and whose map-back is just the existing Entity->MENTIONED_IN->Chunk edge (no vectors). This combo (a) preserves vectorless strictly, (b) reuses components already built (chunk-direct BM25, _rrf_fuse, classify_question, the G/Y/R + continuous judges), (c) needs no graph re-ingestion, and (d) yields a clean ablation axis — route vs always-graph vs always-chunk vs grade-and-correct — which is itself a publishable thesis contribution about WHEN entity-graph retrieval should defer to lexical retrieval. AVOID adopting LangGraph or the dense dual-channel reference implementations wholesale: LangGraph adds a heavy orchestration dependency the FastAPI stack does not need (hand-roll the tool router in ~100 lines), and GraphSearch/A-RAG's default channels assume dense embeddings — only their keyword_search+chunk_read configuration is vectorless-safe.",
+    "sources": [
+      "https://arxiv.org/abs/2403.14403",
+      "https://arxiv.org/html/2403.14403",
+      "https://aclanthology.org/2024.naacl-long.389/",
+      "https://arxiv.org/html/2604.03455v1",
+      "https://arxiv.org/pdf/2401.15884",
+      "https://blog.langchain.com/agentic-rag-with-langgraph/",
+      "https://docs.langchain.com/oss/python/langgraph/agentic-rag",
+      "https://arxiv.org/pdf/2601.21162",
+      "https://arxiv.org/html/2601.21162v1",
+      "https://arxiv.org/pdf/2509.22009",
+      "https://arxiv.org/html/2509.22009",
+      "https://arxiv.org/pdf/2602.03442",
+      "https://ragaboutit.com/query-adaptive-rag-routing-complex-questions-to-multi-hop-retrieval-while-keeping-simple-queries-fast/",
+      "https://microsoft.github.io/graphrag/query/drift_search/",
+      "https://neo4j.com/blog/developer/graphrag-and-agentic-architecture-with-neoconverse/",
+      "https://dify.ai/blog/agentic-rag-smarter-retrieval-with-autonomous-reasoning"
+    ]
+  },
+  {
+    "angle": "SOLUTION FAMILY 5: Hybrid graph+vector retrieval — the canonical industry fix for prose/attribute facts that pure entity-graph retrieval misses — plus the documented, measured limits of pure GraphRAG on simple factual/local lookup. CRITICAL FRAMING FOR THE THESIS: every technique in this family adds a dense vector index, so it BREAKS the project's vectorless invariant and maps directly to the deliberately-deferred Pillar 7 (mdfiles/02-decisions/2026-05-25_defer-pillar-7-hybrid-retriever.md). It is reported here because it is the mainstream/industry-standard answer to exactly the 48/100 prose-fact failure observed — and because the literature is the strongest possible justification for the thesis's per-paradigm-strengths narrative: vector RAG OWNS single-hop factual lookup, GraphRAG OWNS multi-hop/relational, and hybrid tops aggregate accuracy. So this family is best used as a (a) thesis Related-Work / Limitations citation and (b) the explicit non-vectorless comparison branch, NOT as a vectorless fix.",
+    "summary": "Hybrid graph+vector retrieval is the documented industry-standard cure for exactly the failure this system hit: it runs a dense vector (or vector+full-text) search path alongside the entity-graph path and fuses the results, so prose/attribute facts that were never extracted as entity-relationship triples are still reachable through semantic similarity over chunk text. The literature is unanimous and quantitative that pure GraphRAG underperforms plain vector RAG on simple/single-hop factual lookup (e.g. 49.3% vs 60.9% fact-retrieval accuracy on the Novel dataset; 46.9% vs 55.3% on NovelQA detail queries; 0.48-0.61 vs 0.50 factual correctness on the ORAN benchmark), with the root cause being limited graph coverage — only ~65% of answer entities even appear in the constructed KG, and global community summaries lose fine-grained detail. Hybrid pipelines consistently top aggregate accuracy (e.g. Hybrid GraphRAG 0.58 vs GraphRAG 0.50 vs Vector 0.48 on ORAN; ~6.4% lift over the best single baseline on MultiHop-RAG), making them the mainstream production recommendation (\"Vectors for breadth, Graphs for depth\"). However, EVERY variant requires a dense embedding index and vector search, so it categorically breaks the thesis's vectorless invariant and is identical in spirit to the project's already-deferred Pillar 7. For this corpus the right move is to cite this family as the empirical backbone of the per-paradigm-strengths argument and the explicit non-vectorless comparison branch — not as a vectorless fix.",
+    "techniques": [
+      {
+        "name": "Neo4j GraphRAG HybridCypherRetriever / HybridRetriever (neo4j-graphrag-python)",
+        "how_it_works": "HybridRetriever queries a dense vector index (semantic) and a Lucene full-text index (lexical) simultaneously and fuses the matched nodes. HybridCypherRetriever extends this: it identifies an initial node set via the combined vector+full-text search, then runs a developer-specified Cypher MATCH to traverse the graph and pull connected context. The vector path lets it reach chunk prose that has no extracted entity anchor.",
+        "what_it_fixes": "Directly addresses prose/attribute facts (committee size, classification levels, deadlines, oaths) that were never turned into triples: the dense-vector leg matches the chunk text semantically even when no entity exists, while the graph leg still supplies relational depth. This is the canonical, vendor-blessed fix for the exact 48/100 failure mode.",
+        "preserves_vectorless": "NO",
+        "maturity": "production-proven",
+        "implementation_cost": "LOW for a normal stack but NON-TRIVIAL here: the retriever class itself is a one-liner (HybridCypherRetriever(driver, vector_index, fulltext_index, retrieval_query, embedder)), but it MANDATES a dense embedding model (text-embedding-ada-002) + a Neo4j vector index over chunk embeddings. On the current Neo4j thesis-mdv2 graph (877 chunks already present) you would embed all chunk text and create the vector index — a few hours of work — but it violates the vectorless invariant. Equivalent to un-deferring Pillar 7.",
+        "source": "Neo4j Developer Blog, 'Enhancing Hybrid Retrieval With Graph Traversal Using the GraphRAG Python Package' (2024-2025) https://neo4j.com/blog/developer/enhancing-hybrid-retrieval-graphrag-python-package/ ; User Guide: RAG, neo4j-graphrag-python docs https://neo4j.com/docs/neo4j-graphrag-python/current/user_guide_rag.html"
+      },
+      {
+        "name": "VectorCypherRetriever (vector-seed + graph-expansion)",
+        "how_it_works": "Runs a pure dense vector similarity search over chunk/node embeddings to get seed nodes, then executes a Cypher query to traverse RELATES_TO/MENTIONED_IN edges and gather neighbouring context. Vector search does the 'reach the right prose chunk' job; the graph does the 'expand to relational context' job.",
+        "what_it_fixes": "Same prose-fact gap: the vector seed lands on the correct chunk by meaning (not by an extracted entity name), so attribute facts buried in narrative text become retrievable; the graph hop then adds the relational enrichment GraphRAG is good at. It is the inverse-ordered sibling of the project's existing BM25-seed + PPR-expand design, but with a dense seed instead of a lexical one.",
+        "preserves_vectorless": "NO",
+        "maturity": "production-proven",
+        "implementation_cost": "LOW-MEDIUM: structurally near-identical to the existing _rrf_fuse / PPR-seed pipeline — swap/augment the BM25 seed with a dense vector seed. Requires the same chunk-embedding index as above, so it breaks vectorless. Architecturally the smallest delta from the current code (the fusion primitive _rrf_fuse already exists), which is precisely why CLAUDE.md notes Pillar 7 is 'a 1-method addition if un-deferred'.",
+        "source": "Neo4j GraphRAG Python package retrievers; 'Enhancing Hybrid Retrieval With Graph Traversal' (Neo4j, 2025) https://neo4j.com/blog/developer/enhancing-hybrid-retrieval-graphrag-python-package/"
+      },
+      {
+        "name": "Neo4j + dedicated vector DB hybrid (Qdrant/Milvus alongside Neo4j)",
+        "how_it_works": "Keeps the knowledge graph in Neo4j and a separate dense index in Qdrant/Milvus; the vector DB handles 'local search' / fuzzy semantic lookup while Neo4j is queried for precise relational answers, and the two result sets are merged by a lightweight scorer. This is the 'Vectors for breadth, Graphs for depth' production pattern.",
+        "what_it_fixes": "The vector store guarantees coverage of every prose chunk regardless of entity extraction, eliminating the graph-coverage gap entirely for factual lookup; the graph supplies multi-hop/relational answers. In the thesis stack this is essentially fusing the existing Normal RAG (Qdrant, 877 points) with Graph RAG — exactly what Pillar 7 describes.",
+        "preserves_vectorless": "NO",
+        "maturity": "production-proven",
+        "implementation_cost": "MEDIUM but mostly ALREADY BUILT: both stores already exist (Qdrant faculty_handbook collection + Neo4j thesis-mdv2). The only new work is a fusion layer (RRF over the two result lists) — the _rrf_fuse primitive is in place. This is the literal definition of the deferred Pillar 7 'Normal + Graph fusion'; enabling it abandons the vectorless invariant by construction.",
+        "source": "Qdrant docs, 'GraphRAG with Qdrant and Neo4j' https://qdrant.tech/documentation/examples/graphrag-qdrant-neo4j/ ; HackerNoon, 'Building a Hybrid RAG Agent with Neo4j Graphs and Milvus Vector Search' https://hackernoon.com/building-a-hybrid-rag-agent-with-neo4j-graphs-and-milvus-vector-search"
+      },
+      {
+        "name": "Integration / fused RAG+GraphRAG retrieval (research result, measured +6.4%)",
+        "how_it_works": "Retrieve candidate evidence from BOTH a vector RAG pipeline and a GraphRAG pipeline, then merge/re-rank into a single context for generation. The systematic evaluation shows the fused approach beats either paradigm alone because their failure modes are complementary (vector misses multi-hop, graph misses single-hop detail).",
+        "what_it_fixes": "Restores the single-hop/detail facts GraphRAG loses (because the vector leg supplies them) while keeping GraphRAG's multi-hop wins — net positive on mixed query sets. Measured +6.4% over the best single baseline on MultiHop-RAG with Llama-3.1-70B; directly evidences that fusing the two is superior to choosing one.",
+        "preserves_vectorless": "NO",
+        "maturity": "research-prototype",
+        "implementation_cost": "MEDIUM: needs both pipelines producing scored candidate lists + a fusion/re-rank step. Both pipelines exist in the thesis; the fusion is the missing piece. Breaks vectorless because the vector RAG leg is dense by definition.",
+        "source": "'RAG vs. GraphRAG: A Systematic Evaluation and Key Insights', arXiv:2502.11371v3 (2025) https://arxiv.org/html/2502.11371v3"
+      },
+      {
+        "name": "Hybrid GraphRAG benchmark configuration (ORAN study) — evidence, not a new method",
+        "how_it_works": "Builds three parallel pipelines (Vector RAG, GraphRAG, Hybrid GraphRAG = graph traversal + vector similarity fused) and scores them with RAGAS-style metrics across easy/medium/hard difficulty. Hybrid GraphRAG = the union of a vector path and a graph path feeding one generator.",
+        "what_it_fixes": "Provides the headline measured gains the thesis can cite: Hybrid GraphRAG factual correctness 0.58 (highest at every difficulty) vs GraphRAG 0.50 vs Vector RAG 0.48; faithfulness Hybrid 0.59 / GraphRAG 0.59 / Vector 0.55. Vector RAG was best on EASY questions (0.61) and declined on harder ones — the exact crossover the thesis predicts. Also documents the hybrid cost: lowest context relevance (0.04) due to verbosity from combined retrieval.",
+        "preserves_vectorless": "NO",
+        "maturity": "research-prototype",
+        "implementation_cost": "N/A — this is a benchmark to cite, not a component to build. Useful as a Related-Work / Evaluation citation justifying the per-query-type ablation and the hybrid tradeoff (accuracy up, context relevance/verbosity worse).",
+        "source": "'Benchmarking Vector, Graph and Hybrid RAG Pipelines for Open Radio Access Networks (ORAN)', arXiv:2507.03608v1 (2025) https://arxiv.org/html/2507.03608v1"
+      },
+      {
+        "name": "Pure-GraphRAG factual-lookup limitation (the 'why' — limited graph coverage)",
+        "how_it_works": "Not a fix but the documented root cause this family targets: GraphRAG retrieves evidence only from extracted entities/relations, so any answer-critical fact left in prose is unreachable; global community summaries further smooth away fine-grained detail. Quantified coverage gap: only 65.8% of answer entities appear in the constructed KG for HotpotQA, 65.5% for Natural Questions.",
+        "what_it_fixes": "Explains precisely why this 12-doc system scored 48/100 — attribute facts ('committee meets weekly with 9 members', 'N classification levels', 'report within 24 hours', 'faculty oath') are prose, not triples, so the entity graph can't reach them. RAG beats GraphRAG on single-hop/detail (Natural Questions 64.78 vs 60.04 F1; NovelQA detail 55.28% vs 46.88%; Novel fact-retrieval 60.92% vs 49.29%). This is the thesis's core 'paradigm-level limitation' evidence — citeable as-is, no code.",
+        "preserves_vectorless": "YES",
+        "maturity": "production-proven",
+        "implementation_cost": "N/A — citation only. Use it in the Limitations/Related-Work chapter to frame the 48/100 score as an EXPECTED, literature-confirmed property of vectorless entity-centric retrieval rather than a bug.",
+        "source": "'When to use Graphs in RAG: A Comprehensive Analysis (GraphRAG-Bench)', arXiv:2506.05690v3 (ICLR 2026) https://arxiv.org/html/2506.05690v3 ; 'RAG vs. GraphRAG', arXiv:2502.11371v3 https://arxiv.org/html/2502.11371v3"
+      }
+    ],
+    "best_for_our_case": "NONE of the hybrid retrieval techniques fit a VECTORLESS Graph RAG — every one of them adds a dense embedding index and vector-search path, which is the literal thing the thesis forbids to keep the 3-paradigm comparison clean. They all collapse into the project's already-deferred Pillar 7 (Normal+Graph fusion), and the closest one (VectorCypherRetriever / Qdrant+Neo4j fusion) is almost the existing _rrf_fuse pipeline with a dense seed instead of a BM25 seed. So the correct use of this family for THIS case is NOT implementation but ARGUMENTATION: (1) Cite the pure-GraphRAG factual-lookup limitation (GraphRAG-Bench 2506.05690 and RAG-vs-GraphRAG 2502.11371) to reframe the 48/100 as a literature-confirmed, EXPECTED consequence of vectorless entity-centric retrieval (~65% KG answer-entity coverage; vector RAG winning single-hop/detail by 5-12 points) rather than a defect — this strengthens the thesis's per-paradigm-strengths narrative. (2) Cite the ORAN hybrid benchmark (2507.03608) and the +6.4% fusion result to show hybrid is the mainstream fix and to justify keeping Pillar 7 as a clearly-labeled, opt-in NON-vectorless comparison branch you can run as a single ablation cell IF you ever choose to demonstrate the upper bound — while explicitly noting it breaks the invariant. For a genuinely vectorless improvement to prose-fact recall, do NOT use this family; the right levers are the vectorless families (better lexical/chunk-direct coverage, structure-aware/PageIndex-style routing), with hybrid reserved as the documented 'industry would do this, we deliberately don't' contrast point.",
+    "sources": [
+      "https://arxiv.org/html/2506.05690v3",
+      "https://arxiv.org/html/2502.11371v3",
+      "https://arxiv.org/html/2507.03608v1",
+      "https://arxiv.org/pdf/2507.03608",
+      "https://neo4j.com/blog/developer/enhancing-hybrid-retrieval-graphrag-python-package/",
+      "https://neo4j.com/docs/neo4j-graphrag-python/current/user_guide_rag.html",
+      "https://qdrant.tech/documentation/examples/graphrag-qdrant-neo4j/",
+      "https://hackernoon.com/building-a-hybrid-rag-agent-with-neo4j-graphs-and-milvus-vector-search",
+      "https://www.falkordb.com/blog/what-is-graphrag/",
+      "https://www.buildmvpfast.com/blog/graphrag-vs-vector-rag-knowledge-graph-ai-2026",
+      "https://github.com/GraphRAG-Bench/GraphRAG-Benchmark",
+      "https://neo4j.com/labs/genai-ecosystem/graphrag/"
+    ]
+  }
+]

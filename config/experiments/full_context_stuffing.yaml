@@ -1,0 +1,55 @@
+experiment:
+  id: full_context_stuffing
+  name: "Baseline — full context stuffing (dump entire corpus into LLM)"
+  description: |
+    Lower-bound baseline that bypasses retrieval entirely: dump the full
+    document corpus (or as much as fits in the context window) into the
+    prompt and let GPT-5.4 find the answer in-context.
+
+    This is the *"why bother with retrieval at all"* control. Used to
+    expose the latency, cost, and "context rot" tradeoff that real-world
+    RAG systems are designed to avoid.
+
+mode: full_context
+
+full_context:
+  max_tokens: 128000          # ceiling on dumped context
+  truncation_strategy: "first_n_docs"   # first_n_docs | smallest_docs_first | round_robin
+  include_metadata: true       # prepend each doc with its name + page count
+
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - citation_precision      # likely degrades sharply — no [Source N] structure
+    - citation_recall
+    - green_rate
+    - yellow_rate
+    - red_rate
+    - continuous_faithfulness_mean
+    - latency_ms              # expected to be highest of all configs
+    - tokens_prompt           # expected to be order(s) of magnitude higher than retrieval modes
+    - tokens_completion
+    - cost_usd                # explicit cost tracking — the "this is unsustainable" number
+    - context_rot_index       # custom metric: drop in faithfulness at deep token positions
+    - abstention_rate
+
+notes: |
+  Maps to CLAUDE.md ablation experiment #9.
+
+  Why this matters for the thesis:
+  Answers the canonical examiner question *"Why not just use long context?"*
+  Predicted outcomes:
+    - cost_usd:   highest of all configs (~50-100x retrieval modes per query)
+    - latency_ms: highest of all configs (~5-10x retrieval modes)
+    - faithfulness: degrades on multi-hop questions due to context rot
+                    (mid-context attention drop documented in Liu 2023)
+    - citation_precision: collapses (no [Source N] structure to grade)
+
+  The 12-doc corpus is ~145 + 11 × small = roughly 350-400 pages total.
+  GPT-5.4 context window can hold this, so full-context-stuffing IS feasible
+  here — that's deliberate: the thesis can report not "we couldn't fit it"
+  but "we fit it and measured the cost".
+
+  Implementation note: this experiment doesn't need a retrieval pipeline;
+  it needs only the generator + a corpus loader. Simplest of the 9 to wire up.

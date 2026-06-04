@@ -1,0 +1,47 @@
+experiment:
+  id: normal_hierarchical_chunk
+  name: "Normal RAG — full pipeline + hierarchical chunking (explicit)"
+  description: |
+    Full Normal RAG pipeline with explicit hierarchical chunking (chunks
+    respect heading/section boundaries from LlamaParse-extracted JSON).
+    Identical to experiment #4 in practice — current default — but
+    captured as its own config so the chunking-strategy axis is
+    explicit in the ablation table alongside #5 (semantic).
+
+mode: normal
+
+ingestion:
+  chunk_strategy: hierarchical
+
+normal_rag:
+  use_bm25: true
+  use_fusion: true
+  use_reranker: true
+  chunk_strategy: hierarchical
+  candidate_k: 10
+  final_top_k: 5
+  rrf_k: 60
+
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - citation_precision
+    - citation_recall
+    - green_rate
+    - yellow_rate
+    - red_rate
+    - continuous_faithfulness_mean
+    - provenance_completeness
+    - latency_ms
+    - tokens_prompt
+    - tokens_completion
+    - abstention_rate
+
+notes: |
+  Maps to CLAUDE.md ablation experiment #6.
+  This is the *current default* chunking strategy. Predicted outcome:
+  matches #4 numbers exactly (same retrieval, same chunks). The point of
+  running it as a separate experiment is to make the chunking axis legible
+  in the comparison table — readers should see #5 vs #6 as a direct chunking
+  comparison with everything else held constant.

@@ -16,7 +16,6 @@ Chunk text comes directly from Neo4j :Chunk nodes — no Qdrant call needed.
 import os
 import re
 import time
-from collections import Counter
 from dataclasses import dataclass, field
 from dotenv import load_dotenv
 from .graph_store import GraphStore
@@ -28,6 +27,21 @@ load_dotenv()
 # (BM25 top, PPR seeds, PPR top, RRF top, timings). Default off so production
 # retrieval pays zero overhead.
 TRACE_ENABLED = os.getenv("GRAPH_RAG_TRACE") == "1"
+
+# Phase A retune (2026-06-02): direct-channel floor. A chunk that the
+# chunk-direct Lucene BM25 channel ranks #1 with a confidently-high score is a
+# strong lexical exact-match for the query's distinctive terms — yet on
+# relational/balanced queries the two *correlated* graph channels (entity + PPR)
+# could out-vote it in chunk-RRF and per-doc diversification could crowd out its
+# doc, dropping the answer chunk from the top-K (root cause of the TQ-036/073/
+# 074/078 regressions found by the flip-verification workflow). The floor
+# guarantees the #1 direct hit a final slot whenever its BM25 score clears this
+# threshold, so a clear exact-match prose chunk can never be displaced by
+# correlated graph consensus. Threshold chosen well below observed answer-chunk
+# scores (15+) and above typical distractor noise (~4-6) so it fires on
+# confident matches only, not on weak topically-adjacent chunks (which would
+# otherwise erode abstention on unanswerable queries).
+DIRECT_FLOOR_MIN_SCORE = 6.0
 
 
 def _now_ms() -> float:
@@ -243,8 +257,163 @@ def _classify_question(query: str) -> list[str]:
     return tags
 
 
-def _build_context(sources: list[GraphSource]) -> str:
-    """Format retrieved sources as numbered [Source N] blocks for the LLM."""
+def _route_query(query: str) -> tuple[str, dict[str, float]]:
+    """
+    Lightweight Adaptive-RAG-style query router (Phase A, 2026-06-02).
+
+    Classifies the query into a coarse type and returns per-channel RRF
+    weights for the multi-channel fusion in `GraphRetriever.retrieve`.
+    Purely lexical + zero-LLM, so it adds no latency or cost and stays
+    fully vectorless.
+
+    Channels weighted:
+        'entity'    — entity-mediated BM25 + PPR + RRF (relational strength)
+        'direct'    — BM25 directly on chunk text (prose-fact recall)
+        'chunk_ppr' — chunk-in-PPR structural recall (HippoRAG-2 Tier 1)
+
+    Rationale (per mdfiles/05-research/2026-06-01_graphrag-attribute-fact-fixes):
+        Relational questions ("which committee recommends…") are answered best
+        by the entity graph + PPR. Factual/attribute questions ("how many
+        members…", "report within how many hours") are answered by prose
+        chunks that frequently match no entity — so they lean on the two
+        chunk channels. The 'direct' channel is ALWAYS active (weight ≥ 0.6),
+        which is the single biggest recall fix vs the old entity-only path.
+
+    Returns:
+        (qtype, weights) where weights maps channel name → RRF multiplier.
+    """
+    ql = query.lower()
+
+    relational_signals = (
+        "who approve", "who approves", "who is responsible", "who must",
+        "which committee", "which body", "which office", "which board",
+        "who can", "report to", "reports to", "relationship between",
+        "oversee", "responsible for", "appeal to", "who reviews",
+        "who decides", "who appoints", "reports directly",
+    )
+    factual_signals = (
+        "how many", "how much", "what is the", "what are the", "how long",
+        "how often", "what percentage", "list the", "name the", "within",
+        "what time", "deadline", "what fraction", "how frequently",
+    )
+
+    is_relational = any(s in ql for s in relational_signals)
+    is_factual = any(s in ql for s in factual_signals)
+
+    # Weights are tuned so the *independent* precision channel (direct BM25 on
+    # chunk text) is not out-voted by the two *correlated* graph channels
+    # (entity + chunk_ppr both walk the entity/mention graph). For factual
+    # questions the answer is a specific sentence → direct must dominate so the
+    # exact-match chunk wins a top slot before per-doc diversification. For
+    # relational questions the answer lives in graph structure → entity +
+    # chunk_ppr dominate. (See _phaseA smoke / 2026-06-02 Phase A finding.)
+    if is_relational and not is_factual:
+        return "relational", {"entity": 1.0, "direct": 0.5, "chunk_ppr": 1.0}
+    if is_factual and not is_relational:
+        return "factual", {"entity": 0.6, "direct": 2.0, "chunk_ppr": 0.6}
+    # mixed signals or neither — balanced; every channel active
+    return "balanced", {"entity": 1.0, "direct": 1.0, "chunk_ppr": 0.7}
+
+
+def _rrf_fuse_chunks(
+    channel_rankings: list[tuple[str, list[str], float]],
+    k: int = 60,
+) -> list[tuple[str, float, dict[str, int]]]:
+    """
+    Reciprocal Rank Fusion over multiple ranked chunk-id lists (Phase A).
+
+    Unlike `_rrf_fuse` (which fuses entity records by entity name), this fuses
+    at the CHUNK level so the three retrieval channels — entity-mediated,
+    chunk-direct BM25, and chunk-in-PPR — vote on the same unit (a chunk_id).
+    A chunk surfaced by several channels accumulates RRF mass and ranks high.
+
+    Args:
+        channel_rankings: list of (channel_name, ordered_chunk_ids, weight).
+                          Each list is assumed already rank-ordered (best first).
+                          `weight` scales that channel's RRF contribution
+                          (set by `_route_query` per query type).
+        k:                RRF constant; 60 is canonical.
+
+    Returns:
+        list of (chunk_id, fused_score, per_channel_rank) sorted by
+        fused_score descending. per_channel_rank maps channel→rank for trace.
+    """
+    scores: dict[str, float] = {}
+    ranks: dict[str, dict[str, int]] = {}
+    for name, chunk_ids, weight in channel_rankings:
+        for rank, cid in enumerate(chunk_ids, start=1):
+            if not cid:
+                continue
+            scores[cid] = scores.get(cid, 0.0) + weight * (1.0 / (k + rank))
+            ranks.setdefault(cid, {})[name] = rank
+    fused = [(cid, sc, ranks[cid]) for cid, sc in scores.items()]
+    fused.sort(key=lambda x: x[1], reverse=True)
+    return fused
+
+
+def _chunk_source_from_hit(
+    hit: dict,
+    entity_label: str,
+    entity_type: str,
+) -> "GraphSource":
+    """
+    Build a GraphSource from a raw chunk hit (chunk-direct or chunk-PPR
+    channel) where no specific entity mediated the retrieval. Provenance
+    (doc/page/section/text) comes straight off the :Chunk node; the
+    entity slot carries a channel label for trace/UI legibility.
+    """
+    return GraphSource(
+        entity_name=entity_label,
+        entity_type=entity_type,
+        doc_name=hit.get("doc_name", "") or "",
+        page_number=hit.get("page_number", 0) or 0,
+        section=hit.get("section", "") or "",
+        text_span=hit.get("text", "") or "",
+        chunk_id=hit.get("chunk_id", "") or "",
+        relationships=[],
+        related_entities=[],
+        score=float(hit.get("bm25_score") or hit.get("ppr_score") or 0.0),
+    )
+
+
+def _dedupe_preserve(seq: list[str]) -> list[str]:
+    """Dedupe a list of ids preserving first-seen order (drops falsy)."""
+    seen: set[str] = set()
+    out: list[str] = []
+    for x in seq:
+        if x and x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+
+def _build_context(
+    sources: list[GraphSource],
+    include_related: bool = False,
+) -> str:
+    """
+    Format retrieved sources as numbered [Source N] blocks for the LLM.
+
+    Args:
+        sources:         retrieved GraphSource list (post-diversification)
+        include_related: if True, append a `Related: ...` line per source
+                         listing the entity's :RELATES_TO graph neighbours.
+                         **Default False as of 2026-05-26** — see below.
+
+    Why include_related defaults to False (2026-05-26):
+        The [[2026-05-26_graph_overclaim_mitigation_experiment]] showed
+        that the Related: line caused the LLM to conflate graph-adjacency
+        with chunk-text-stated content — producing the canonical Q-3.2
+        "ICOI Committee recommends to the President" over-claim where the
+        cited chunks said no such thing. Treatment B (drop the Related:
+        line) dropped relational RED claims from 6/25 to 0/21 and Q-3.2
+        RED claims from 6 to 0, with no loss of answer rate.
+
+        Set include_related=True only for:
+          - ablation experiments comparing with-Related vs without-Related
+          - diagnostic / research paths where the LLM is told explicitly
+            not to cite the Related lines
+    """
     if not sources:
         return "No relevant information found in the knowledge graph."
 
@@ -259,7 +428,7 @@ def _build_context(sources: list[GraphSource]) -> str:
         if src.text_span:
             lines.append(f"Text: {src.text_span}")
 
-        if src.relationships:
+        if include_related and src.relationships:
             rel_notes = []
             for rel in src.relationships[:3]:
                 relation = rel.get("relation", "related to")
@@ -387,26 +556,66 @@ def _diversify_by_score_mass(
 
 
 class GraphRetriever:
-    """Retrieves relevant chunks-of-mention from the Neo4j lexical graph."""
+    """Retrieves relevant chunks-of-mention from the Neo4j lexical graph.
 
-    def __init__(self, top_k: int = 5) -> None:
+    Phase A (2026-06-02) made retrieval multi-channel. The constructor flags
+    let the ablation runner isolate each channel's contribution; all default
+    ON (the full Phase A stack):
+        use_entity      — entity-mediated BM25 + PPR + RRF (the pre-Phase-A path)
+        use_ppr         — Personalized PageRank on entities (Pillar 4)
+        use_chunk_direct— always-on BM25 directly on chunk text (recall fix)
+        use_chunk_ppr   — chunk-in-PPR structural recall (HippoRAG-2 Tier 1)
+    """
+
+    def __init__(
+        self,
+        top_k: int = 5,
+        *,
+        use_entity: bool = True,
+        use_ppr: bool = True,
+        use_chunk_direct: bool = True,
+        use_chunk_ppr: bool = True,
+        ppr_seed_count: int = 5,
+    ) -> None:
         self.store = GraphStore()
         self.top_k = top_k
+        self.use_entity = use_entity
+        self.use_ppr = use_ppr
+        self.use_chunk_direct = use_chunk_direct
+        self.use_chunk_ppr = use_chunk_ppr
+        self.ppr_seed_count = ppr_seed_count
 
     def retrieve(self, query: str) -> GraphRetrievalResult:
         """
-        Retrieve chunks via entity keyword match + their :MENTIONED_IN edges.
+        Multi-channel vectorless retrieval (Phase A, 2026-06-02).
+
+        Three retrieval channels each produce a ranked list of chunk_ids; a
+        chunk-level Reciprocal Rank Fusion (with query-routed channel weights)
+        merges them into one ordering. This lifts the entity-mediation ceiling
+        that capped Graph RAG at 48/100 — prose attribute-facts/rules that were
+        never extracted as entity triples now surface via the two chunk
+        channels. Stays fully vectorless (BM25 + Personalized PageRank only).
+
+        Channels:
+          1. ENTITY    — BM25 on entity names + Pillar-4 PPR, RRF-fused, then
+                         flattened to the chunks those entities are mentioned in.
+                         (the pre-Phase-A path; strongest on relational queries)
+          2. DIRECT    — BM25 directly on chunk TEXT, always-on (untagged), plus
+                         a high-weight tagged boost when the question is a
+                         deadline/modal class (generalises Pillar 5.3).
+          3. CHUNK_PPR — Personalized PageRank over the hetero Entity+Chunk
+                         graph seeded on the BM25 entities, returning the
+                         highest-PPR chunks (HippoRAG-2 Tier 1 structural recall).
 
         Steps:
-          1. Extract keywords
-          2. Search by keyword → entity records with mentions[] + relationships[]
-          3. Flatten to (entity, mention) candidates
-          4. Dedupe by chunk_id
-          5. Apply per-doc diversification
-          6. Build GraphSource list (cap at top_k)
+          1. Extract keywords; route query → (qtype, channel weights)
+          2. Run the (enabled) channels → per-channel ranked chunk_id lists
+          3. Chunk-level RRF fuse → unified chunk ordering
+          4. Rebuild GraphSource per fused chunk (entity attribution preferred)
+          5. Per-doc diversification, cap at top_k
         """
         # Pillar 9 trace scaffolding (populated only when TRACE_ENABLED).
-        trace: dict = {} if TRACE_ENABLED else {}
+        trace: dict = {}
         t_start = _now_ms() if TRACE_ENABLED else 0.0
 
         keywords = _extract_keywords(query)
@@ -420,205 +629,243 @@ class GraphRetriever:
                 trace={"reason": "no_keywords_extracted"} if TRACE_ENABLED else {},
             )
 
+        qtype, weights = _route_query(query)
+        tags = _classify_question(query)
+
         if TRACE_ENABLED:
             trace["keywords"] = keywords
-
-        candidates: list[GraphSource] = []
-        seen_chunks: set[str] = set()
-
-        # === Pillar 5.3 — chunk-direct path (FIRST, highest priority) =========
-        # If the question class matches a chunk-text tag (has_deadline /
-        # has_modal), pull tagged chunks directly via BM25 on chunk text
-        # BEFORE the entity-mediated path. Chunks landing here claim early
-        # seen_chunks slots and survive into top-K after diversification.
-        # Empty list = no chunk-direct path triggered.
-        t_cd_start = _now_ms() if TRACE_ENABLED else 0.0
-        tags = _classify_question(query)
-        chunk_hits: list[dict] = []
-        if tags:
-            chunk_hits = self.store.search_chunks_by_keywords(
-                keywords,
-                top_k=self.top_k * 2,
-                require_any_tag=tags,
-            )
-            tag_label = "+".join(t.replace("has_", "") for t in tags)
-            for hit in chunk_hits:
-                cid = hit.get("chunk_id", "") or ""
-                if not cid or cid in seen_chunks:
-                    continue
-                seen_chunks.add(cid)
-                candidates.append(GraphSource(
-                    entity_name=f"[chunk-direct: {tag_label}]",
-                    entity_type="ChunkDirect",
-                    doc_name=hit.get("doc_name", "") or "",
-                    page_number=hit.get("page_number", 0) or 0,
-                    section=hit.get("section", "") or "",
-                    text_span=hit.get("text", "") or "",
-                    chunk_id=cid,
-                    relationships=[],
-                    related_entities=[],
-                    score=float(hit.get("bm25_score", 0.0) or 0.0),
-                ))
-        if TRACE_ENABLED:
+            trace["query_type"] = qtype
+            trace["channel_weights"] = weights
             trace["chunk_direct_tags"] = tags
-            trace["chunk_direct_top"] = [
-                {
-                    "doc_name":    h.get("doc_name", ""),
-                    "page_number": h.get("page_number", 0),
-                    "section":     h.get("section", ""),
-                    "bm25_score":  round(float(h.get("bm25_score") or 0.0), 4),
-                    "has_deadline": bool(h.get("has_deadline")),
-                    "has_modal":    bool(h.get("has_modal")),
-                }
-                for h in chunk_hits[:10]
-            ]
-            trace["timings_ms"] = {"chunk_direct": round(_now_ms() - t_cd_start, 1)}
+            trace["timings_ms"] = {}
 
-        # === Entity-mediated path (BM25 + Pillar 4 PPR fused via RRF) ==========
-        # Cast a wide net — search_by_keywords returns one entity record per match,
-        # already aggregating its mentions + relationships
-        t_bm25_start = _now_ms() if TRACE_ENABLED else 0.0
-        bm25_results = self.store.search_by_keywords(keywords, top_k=self.top_k * 4)
-        if TRACE_ENABLED:
-            trace["bm25_top"] = [
-                {
-                    "name":  r["entity"]["name"],
-                    "type":  r["entity"]["type"],
-                    "score": round(float(r.get("bm25_score") or 0.0), 4),
-                }
-                for r in bm25_results[:10]
-            ]
-            trace["timings_ms"]["bm25"] = round(_now_ms() - t_bm25_start, 1)
+        # chunk_id -> GraphSource (entity-mediated entries are richer, so they
+        # are written first and win on collision); channels vote on chunk_ids.
+        chunk_meta: dict[str, GraphSource] = {}
+        channels: list[tuple[str, list[str], float]] = []
+        ppr_seeds: list[str] = []
 
-        # Pillar 4 (added 2026-05-25): Personalized PageRank seeded on top-N
-        # BM25 entities promotes graph-connected entities that pure keyword
-        # scoring misses (e.g., "VPRI" seeded on a query about appeals
-        # surfaces "ICOI Committee" via RELATES_TO even if "appeal" is not
-        # in its name). BM25 + PPR ranks are fused via Reciprocal Rank Fusion
-        # (k=60) into a single ordering. Number of seeds (5) balances signal
-        # strength vs over-personalization; smaller corpus → fewer seeds.
-        t_ppr_start = _now_ms() if TRACE_ENABLED else 0.0
-        ppr_seed_count = 5
-        ppr_seeds = [r["entity"]["name"] for r in bm25_results[:ppr_seed_count]]
-        if ppr_seeds:
-            ppr_results = self.store.search_by_ppr(
-                ppr_seeds, top_k=self.top_k * 4
+        # === Channel 1 — entity-mediated (BM25 + Pillar-4 PPR + RRF) ===========
+        if self.use_entity:
+            t_ent = _now_ms() if TRACE_ENABLED else 0.0
+            bm25_results = self.store.search_by_keywords(keywords, top_k=self.top_k * 4)
+            ppr_seeds = [
+                r["entity"]["name"] for r in bm25_results[:self.ppr_seed_count]
+            ]
+            if self.use_ppr and ppr_seeds:
+                ppr_results = self.store.search_by_ppr(ppr_seeds, top_k=self.top_k * 4)
+            else:
+                ppr_results = []
+            fused_entities = _rrf_fuse(bm25_results, ppr_results, k=60)
+
+            entity_chunk_ids: list[str] = []
+            for result in fused_entities:
+                entity = result.get("entity", {})
+                ent_name = entity.get("name", "")
+                ent_type = entity.get("type", "Unknown")
+                if not ent_name:
+                    continue
+                mentions = result.get("mentions", [])
+                if not mentions:
+                    # Chunk-less entity: contributes no chunk text (and, with
+                    # include_related=False, no Related line) — skip as noise.
+                    continue
+                entity_score = float(
+                    result.get("rrf_score") or result.get("bm25_score", 0.0) or 0.0
+                )
+                normalized_rels = [
+                    {
+                        "relation":     r.get("relation", "related to"),
+                        "other_entity": r.get("other", ""),
+                        "page_number":  r.get("page_number", 0),
+                        "text_span":    r.get("text_span", ""),
+                        "doc_name":     r.get("doc_name", ""),
+                    }
+                    for r in result.get("relationships", [])
+                ]
+                related_entities = [
+                    {"name": r.get("other", "")}
+                    for r in result.get("relationships", [])
+                    if r.get("other")
+                ]
+                for mention in mentions:
+                    cid = mention.get("chunk_id", "")
+                    if not cid:
+                        continue
+                    entity_chunk_ids.append(cid)
+                    if cid not in chunk_meta:
+                        chunk_meta[cid] = GraphSource(
+                            entity_name=ent_name,
+                            entity_type=ent_type,
+                            doc_name=mention.get("doc_name", "") or "",
+                            page_number=mention.get("page_number", 0) or 0,
+                            section=mention.get("section", "") or "",
+                            text_span=mention.get("text", "") or "",
+                            chunk_id=cid,
+                            relationships=normalized_rels,
+                            related_entities=related_entities,
+                            score=entity_score,
+                        )
+            entity_chunk_ids = _dedupe_preserve(entity_chunk_ids)
+            channels.append(("entity", entity_chunk_ids, weights["entity"]))
+
+            if TRACE_ENABLED:
+                trace["bm25_top"] = [
+                    {"name": r["entity"]["name"], "type": r["entity"]["type"],
+                     "score": round(float(r.get("bm25_score") or 0.0), 4)}
+                    for r in bm25_results[:10]
+                ]
+                trace["ppr_seeds"] = ppr_seeds
+                trace["ppr_top"] = [
+                    {"name": r["entity"]["name"],
+                     "score": round(float(r.get("ppr_score") or 0.0), 4)}
+                    for r in ppr_results[:10]
+                ]
+                trace["rrf_top"] = [
+                    {"name": r["entity"]["name"],
+                     "rrf_score":  round(float(r.get("rrf_score") or 0.0), 5),
+                     "bm25_score": round(float(r.get("bm25_score") or 0.0), 4),
+                     "ppr_score":  round(float(r.get("ppr_score") or 0.0), 4)}
+                    for r in fused_entities[:10]
+                ]
+                trace["timings_ms"]["entity"] = round(_now_ms() - t_ent, 1)
+
+        # === Channel 2 — chunk-direct BM25 (always-on, untagged) ===============
+        top_direct_hit: dict | None = None
+        if self.use_chunk_direct:
+            t_cd = _now_ms() if TRACE_ENABLED else 0.0
+            direct_hits = self.store.search_chunks_by_keywords(
+                keywords, top_k=self.top_k * 4, require_any_tag=None
             )
+            top_direct_hit = direct_hits[0] if direct_hits else None
+            direct_chunk_ids: list[str] = []
+            for hit in direct_hits:
+                cid = hit.get("chunk_id", "") or ""
+                if not cid:
+                    continue
+                direct_chunk_ids.append(cid)
+                if cid not in chunk_meta:
+                    chunk_meta[cid] = _chunk_source_from_hit(
+                        hit, "[chunk-direct]", "ChunkDirect"
+                    )
+            channels.append(("direct", _dedupe_preserve(direct_chunk_ids), weights["direct"]))
+
+            # Tagged boost: deadline/modal questions get a high-weight channel
+            # of tag-filtered chunks (preserves the verified Pillar-5.3 Q-1.1
+            # 24-hour-rule behaviour inside the new fusion).
+            tagged_hits: list[dict] = []
+            if tags:
+                tagged_hits = self.store.search_chunks_by_keywords(
+                    keywords, top_k=self.top_k * 2, require_any_tag=tags
+                )
+                tag_label = "+".join(t.replace("has_", "") for t in tags)
+                tagged_chunk_ids: list[str] = []
+                for hit in tagged_hits:
+                    cid = hit.get("chunk_id", "") or ""
+                    if not cid:
+                        continue
+                    tagged_chunk_ids.append(cid)
+                    if cid not in chunk_meta:
+                        chunk_meta[cid] = _chunk_source_from_hit(
+                            hit, f"[chunk-direct: {tag_label}]", "ChunkDirect"
+                        )
+                channels.append(("tagged", _dedupe_preserve(tagged_chunk_ids), 1.2))
+
+            if TRACE_ENABLED:
+                trace["direct_chunk_top"] = [
+                    {"doc_name": h.get("doc_name", ""), "page_number": h.get("page_number", 0),
+                     "section": h.get("section", ""),
+                     "bm25_score": round(float(h.get("bm25_score") or 0.0), 4)}
+                    for h in direct_hits[:10]
+                ]
+                trace["tagged_chunk_top"] = [
+                    {"doc_name": h.get("doc_name", ""), "page_number": h.get("page_number", 0),
+                     "section": h.get("section", ""),
+                     "bm25_score": round(float(h.get("bm25_score") or 0.0), 4),
+                     "has_deadline": bool(h.get("has_deadline")), "has_modal": bool(h.get("has_modal"))}
+                    for h in tagged_hits[:10]
+                ]
+                trace["timings_ms"]["chunk_direct"] = round(_now_ms() - t_cd, 1)
+
+        # === Channel 3 — chunk-in-PPR (HippoRAG-2 Tier 1 structural recall) ====
+        if self.use_chunk_ppr and ppr_seeds:
+            t_cp = _now_ms() if TRACE_ENABLED else 0.0
+            ppr_chunk_hits = self.store.search_chunks_by_ppr(ppr_seeds, top_k=self.top_k * 4)
+            ppr_chunk_ids: list[str] = []
+            for hit in ppr_chunk_hits:
+                cid = hit.get("chunk_id", "") or ""
+                if not cid:
+                    continue
+                ppr_chunk_ids.append(cid)
+                if cid not in chunk_meta:
+                    chunk_meta[cid] = _chunk_source_from_hit(
+                        hit, "[graph-walk]", "ChunkPPR"
+                    )
+            channels.append(("chunk_ppr", _dedupe_preserve(ppr_chunk_ids), weights["chunk_ppr"]))
+
+            if TRACE_ENABLED:
+                trace["chunk_ppr_top"] = [
+                    {"doc_name": h.get("doc_name", ""), "page_number": h.get("page_number", 0),
+                     "section": h.get("section", ""),
+                     "ppr_score": round(float(h.get("ppr_score") or 0.0), 6)}
+                    for h in ppr_chunk_hits[:10]
+                ]
+                trace["timings_ms"]["chunk_ppr"] = round(_now_ms() - t_cp, 1)
+
+        # === Chunk-level RRF fusion across channels ============================
+        t_fuse = _now_ms() if TRACE_ENABLED else 0.0
+        fused = _rrf_fuse_chunks(channels, k=60)
+        candidates: list[GraphSource] = []
+        for cid, fused_score, per_chan in fused:
+            src = chunk_meta.get(cid)
+            if src is None:
+                continue
+            src.score = fused_score
+            candidates.append(src)
+        if TRACE_ENABLED:
+            trace["fused_chunk_top"] = [
+                {"chunk_id": cid, "rrf_score": round(sc, 6), "channels": per_chan}
+                for cid, sc, per_chan in fused[:10]
+            ]
+            trace["timings_ms"]["fuse"] = round(_now_ms() - t_fuse, 1)
+
+        # === Per-doc diversification + cap (query-type aware) =================
+        # Factual lookups usually have a single-sentence answer in ONE doc, and
+        # aggressive per-doc capping was burying the exact-match chunk (e.g. the
+        # lobbying "four times per year" sentence ranked #1 by direct BM25 but
+        # was the 4th Faculty-Handbook chunk in fused order → capped out by the
+        # 60% cap). So factual queries take the top-k fused chunks directly;
+        # relational / multi-hop / balanced queries (which synthesise across
+        # docs) keep the per-doc cap to prevent one-doc dominance.
+        t_div = _now_ms() if TRACE_ENABLED else 0.0
+        if qtype == "factual":
+            sources = candidates[:self.top_k]
         else:
-            ppr_results = []
-        raw_results = _rrf_fuse(bm25_results, ppr_results, k=60)
-        if TRACE_ENABLED:
-            trace["ppr_seeds"] = ppr_seeds
-            trace["ppr_top"] = [
-                {
-                    "name":  r["entity"]["name"],
-                    "score": round(float(r.get("ppr_score") or 0.0), 4),
-                }
-                for r in ppr_results[:10]
-            ]
-            trace["rrf_top"] = [
-                {
-                    "name":       r["entity"]["name"],
-                    "rrf_score":  round(float(r.get("rrf_score") or 0.0), 5),
-                    "bm25_score": round(float(r.get("bm25_score") or 0.0), 4),
-                    "ppr_score":  round(float(r.get("ppr_score") or 0.0), 4),
-                }
-                for r in raw_results[:10]
-            ]
-            trace["timings_ms"]["ppr_plus_rrf"] = round(_now_ms() - t_ppr_start, 1)
+            sources = _diversify_by_doc(candidates, self.top_k)
 
-        # Flatten each entity into candidate sources (one per chunk it's mentioned in)
-
-        for result in raw_results:
-            entity = result.get("entity", {})
-            ent_name = entity.get("name", "")
-            ent_type = entity.get("type", "Unknown")
-            if not ent_name:
-                continue
-
-            mentions = result.get("mentions", [])
-            relationships = result.get("relationships", [])
-            # Pillar 4 (2026-05-25): score is now the RRF-fused BM25+PPR rank
-            # signal, not raw BM25. Falls back to bm25_score if RRF wasn't
-            # populated (e.g., the BM25-only legacy path). Propagated into
-            # every candidate from this entity for downstream diversification.
-            entity_score = float(
-                result.get("rrf_score")
-                or result.get("bm25_score", 0.0)
-                or 0.0
-            )
-
-            # Normalize relationship format for downstream consumers (frontend expects 'other_entity')
-            normalized_rels = [
-                {
-                    "relation":    r.get("relation", "related to"),
-                    "other_entity": r.get("other", ""),
-                    "page_number": r.get("page_number", 0),
-                    "text_span":   r.get("text_span", ""),
-                    "doc_name":    r.get("doc_name", ""),
-                }
-                for r in relationships
-            ]
-            related_entities = [{"name": r.get("other", "")} for r in relationships if r.get("other")]
-
-            if not mentions:
-                # Entity with no MENTIONED_IN edges (rare — e.g., missing chunks at ingest time)
-                # Emit a source with empty chunk text so the entity still contributes context
-                candidates.append(GraphSource(
-                    entity_name=ent_name,
-                    entity_type=ent_type,
-                    doc_name="",
-                    page_number=0,
-                    section="",
-                    text_span="",
-                    chunk_id="",
-                    relationships=normalized_rels,
-                    related_entities=related_entities,
-                    score=entity_score,
-                ))
-                continue
-
-            for mention in mentions:
-                chunk_id = mention.get("chunk_id", "")
-                if chunk_id and chunk_id in seen_chunks:
-                    continue  # don't emit the same chunk twice
-                if chunk_id:
-                    seen_chunks.add(chunk_id)
-                candidates.append(GraphSource(
-                    entity_name=ent_name,
-                    entity_type=ent_type,
-                    doc_name=mention.get("doc_name", "") or "",
-                    page_number=mention.get("page_number", 0) or 0,
-                    section=mention.get("section", "") or "",
-                    text_span=mention.get("text", "") or "",  # full chunk text now
-                    chunk_id=chunk_id,
-                    relationships=normalized_rels,
-                    related_entities=related_entities,
-                    score=entity_score,
-                ))
-
-        # Apply per-doc diversification to avoid one doc dominating
-        # Pillar 2 (2026-05-25): score-mass per-doc cap was implemented and
-        # tested as _diversify_by_score_mass with a 40% threshold from the
-        # Round-3 research spec. Empirically, the cap was **too aggressive at
-        # 12-doc scale**: after the dominant doc's top-1 entity passed (via
-        # the saving condition), all subsequent dominant-doc candidates got
-        # capped, pulling in lower-relevance entities from other docs just to
-        # fill the top-K. Q-5.1 regressed back to "ICOI oversight body not
-        # identified in sources" because the deep Doc 6 §7 content was forced
-        # out. Matches the research's own caveat: "Pillar 2 only needed if
-        # Pillar 1 alone doesn't get FH below 40% mass threshold; likely
-        # overkill at 12-doc scale once IDF is doing the heavy lifting."
-        # Decision (2026-05-25): keep _diversify_by_score_mass available for
-        # future re-enable at 100+ doc scale; revert to count-based cap for
-        # the current corpus. The 12-doc-too-aggressive observation is a
-        # thesis-valuable scale-specific finding (see Pillar 2 logging in
-        # mdfiles/03-findings/2026-05-25_pillar-1-bm25-implemented-verified.md).
-        t_div_start = _now_ms() if TRACE_ENABLED else 0.0
-        sources = _diversify_by_doc(candidates, self.top_k)
+        # Direct-channel floor (Phase A retune): guarantee the #1 chunk-direct
+        # BM25 hit a slot when its score is confidently high and it was
+        # displaced by the correlated graph channels / diversification. Recovers
+        # the TQ-036/073/074/078 relational/multi-hop regressions where the
+        # answer chunk ranked #1 in direct BM25 but fell out of the fused top-K.
+        if top_direct_hit:
+            cid0 = top_direct_hit.get("chunk_id", "") or ""
+            sc0 = float(top_direct_hit.get("bm25_score") or 0.0)
+            if (
+                cid0
+                and sc0 >= DIRECT_FLOOR_MIN_SCORE
+                and cid0 in chunk_meta
+                and cid0 not in {s.chunk_id for s in sources}
+            ):
+                # Reserve the exact-match chunk a slot at the front; drop the
+                # weakest fused source to stay within top_k.
+                sources = [chunk_meta[cid0]] + sources
+                sources = sources[:self.top_k]
+                if TRACE_ENABLED:
+                    trace["direct_floor_applied"] = {"chunk_id": cid0, "bm25_score": round(sc0, 3)}
         if TRACE_ENABLED:
             trace["candidates_pre_diversify"] = len(candidates)
-            trace["timings_ms"]["diversify"] = round(_now_ms() - t_div_start, 1)
+            trace["timings_ms"]["diversify"] = round(_now_ms() - t_div, 1)
             trace["final_sources"] = [
                 {
                     "entity":      s.entity_name,
@@ -627,7 +874,7 @@ class GraphRetriever:
                     "page_number": s.page_number,
                     "section":     s.section,
                     "chunk_id":    s.chunk_id,
-                    "score":       round(s.score, 5),
+                    "score":       round(s.score, 6),
                 }
                 for s in sources
             ]

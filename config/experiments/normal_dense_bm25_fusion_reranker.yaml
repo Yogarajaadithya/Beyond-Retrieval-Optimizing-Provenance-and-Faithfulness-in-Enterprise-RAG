@@ -1,0 +1,41 @@
+experiment:
+  id: normal_dense_bm25_fusion_reranker
+  name: "Normal RAG — full pipeline (dense + BM25 + RRF + cross-encoder reranker)"
+  description: |
+    The complete Normal RAG pipeline as currently deployed. Dense + BM25
+    candidates fused via RRF (k=60), then re-ordered by a cross-encoder
+    reranker (ms-marco-MiniLM-L-6-v2) before being sent to the LLM. This
+    is the *current production setting* for Normal RAG mode.
+
+mode: normal
+
+normal_rag:
+  use_bm25: true
+  use_fusion: true
+  use_reranker: true
+  chunk_strategy: hierarchical
+  candidate_k: 10
+  final_top_k: 5
+  rrf_k: 60
+
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - citation_precision
+    - citation_recall
+    - green_rate
+    - yellow_rate
+    - red_rate
+    - continuous_faithfulness_mean
+    - latency_ms
+    - tokens_prompt
+    - tokens_completion
+    - abstention_rate
+
+notes: |
+  Maps to CLAUDE.md ablation experiment #4 — the *Normal RAG headline number*.
+  All cross-paradigm comparisons (vs Graph RAG, vs PageIndex) should treat
+  this as Normal RAG's best result. Predicted outcome: highest accuracy
+  among Normal RAG variants on local_fact + definitional archetypes; still
+  weaker than Graph RAG on relational and cross-doc_disambiguation.

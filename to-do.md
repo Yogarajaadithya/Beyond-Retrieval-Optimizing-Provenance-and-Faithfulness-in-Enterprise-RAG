@@ -17,6 +17,32 @@
 > - **Abstention heuristic** refined → pilot reads clean **11/14 answered, 2/2 unanswerable refused, 0 unexpected** through Graph RAG
 > - **Remaining paradigm-level limit**: F3-untagged (deep body prose without modal/temporal patterns) — see [[Body-Text-Rule-Limitation]]
 
+> **🆕 2026-05-26 — Autonomous batch:**
+> - **Parallel pilot harnesses** ([`_full_pilot_test_normal.py`](_full_pilot_test_normal.py), [`_full_pilot_test_pageindex.py`](_full_pilot_test_pageindex.py)) — same schema as the Graph RAG one; ready to produce the first cross-paradigm comparison ✅
+> - **Continuous faithfulness scorer** ([`src/validation/continuous_scorer.py`](src/validation/continuous_scorer.py)) — 0-1 score + `correlate_with_discrete()` (Pearson r). Answers *"why 3 classes not continuous?"* ✅
+> - **9 ablation experiment YAML configs** in [`config/experiments/`](config/experiments/) — Normal RAG (4 variants), chunking axis (2), Graph RAG (four-pillar flags), PageIndex, full-context baseline. README documents schema + 3 deferred configs ✅
+> - **Remaining bottlenecks**: write `experiment_manager.py` runner; scale-up test set 14 → 100+ (user-gated)
+
+> **🆕 2026-06-02 — Graph RAG quality program, Phase A landed** (centrepiece: [[2026-06-02_phaseA-multichannel-retrieval-graphrag]] / [mdfiles/03-findings/2026-06-02_phaseA-multichannel-retrieval-graphrag.md](mdfiles/03-findings/2026-06-02_phaseA-multichannel-retrieval-graphrag.md)):
+> - **Phase A — multi-channel vectorless retrieval** ([`src/graph_rag/graph_retriever.py`](src/graph_rag/graph_retriever.py), [`src/graph_rag/graph_store.py`](src/graph_rag/graph_store.py)): entity-mediated BM25+PPR + always-on chunk-direct BM25 + chunk-in-PPR (hetero `:Entity`+`:Chunk` GDS projection), chunk-level RRF with query-routed weights, query-type-aware diversification, direct-channel floor. **Graph RAG 48→63/100 (+15)** (two stages: core 48→54, floor retune 54→63); factual 15→24, relational 10→17, ambiguous 4→8; **GREEN 74→81%, RED 7→3%, abstentions 28→6**. NO re-ingestion. ✅ ⚠️ GPT-5.4 nondeterministic run-to-run → "low-60s, robustly +12–16"; retrieval deterministic.
+> - **21-agent flip-verification workflow**: 12 genuine gains confirmed, 4 real regressions (one root cause, fixed by the floor), 3 unanswerable "losses" shown to be abstention-detector artifacts (not confabulations). ✅
+> - **Phase C — abstention hardening + deterministic retrieval metric** ✅ ([[2026-06-02_phaseC-abstention-and-retrieval-metrics]]): C1 prompt hardening (clean refusal, no adjacent-fact narration) + C2 robust `detect_abstain` restored **unanswerable 3→9/9 (perfect)**, correctness **63→68**, GREEN 81→87% / RED 3→1%. C3 added a **deterministic retrieval@k** metric ([`_retrieval_at_k.py`](_retrieval_at_k.py)) — noise-free headline: **Hit@5 71→92%** (multi_hop 65→100%). Forced confidence gate proved unnecessary. **Full arc: 48→54→63→68.**
+> - **Decomposition scopes what's left**: retrieval near-ceiling (92%), residual gap is SYNTHESIS (multi_hop 100% retrieved / 55% correct).
+> - **Phase B — 📌 DEFERRED to project wrap-up** (user decision 2026-06-02): enriched re-ingestion (new DB `thesis-mdv3`, additive `:Claim` + GraphCompliance `:ComplianceUnit` nodes). Design/ADR is **execute-ready**: [[2026-06-02_phase-b-enriched-ingestion-design]]. Honest framing: contribution-first, correctness-modest. Revisit at the end if time allows; re-entry = create `thesis-mdv3` + run Gate 1. Same discipline as Pillar 7 / PageIndex-latency deferrals.
+> - **Methodology TODO**: cross-paradigm re-benchmark must apply the C1 abstention prompt to Normal/PageIndex too (or declare Graph's abstention discipline a deliberate paradigm-specific enhancement); lead with deterministic retrieval@k given GPT-5.4 generation noise.
+> - **First FAIR cross-paradigm comparison** ✅ ([[2026-06-02_fair-cross-paradigm-50q-comparison]]): 50 Q, identical hardened prompt for all 3 modes (only retrieval differs). **PageIndex 49/50, Normal 37, Graph 36** — Graph reached parity with Normal after Phase A+C (was 48 vs 74), overtook it on relational, best faithfulness (RED 0%) + fastest. Graph residual weakness = multi-hop synthesis (4/10). Result: [`_eval_50_3modes.json`](_eval_50_3modes.json). **Next**: optional full-100 fair re-run (less noisy) when API spend is OK.
+
+> **🆕 2026-06-03 — Cleanup + RAGAS fix + Agentic-routing evidence base** (findings: [[2026-06-03_codebase-cleanup-quality-review]], [[2026-06-03_routing-benchmark-v2-per-type-matrix]]):
+> - **Codebase cleanup + 9-agent quality review** ✅: deleted 7 scratch files; 10 behavior-preserving fixes applied (verified identical). **Report-only bugs to fix opportunistically**: `vector_store.upsert` uses a random UUID as point-id → re-ingest creates duplicates (**fix before Phase B re-ingestion**); `chunker` infinite-loop guard if overlap≥size; `continuous_scorer.correlate_with_discrete` int-coercion crash; `document_loader` bbox parsed as list (never populated); API non-streaming `/query` None-content 500 + unbounded `_eval_store`.
+> - **RAGAS UI speedup** ✅: judge gpt-5.4→gpt-4.1 + `Semaphore(1)` fixed the Compare-view collision (4.8s vs ~30-90s). Retrieval+generation stay gpt-5.4.
+> - **Routing benchmark v2 + per-type matrix** ✅ (Contribution 4 evidence): fresh 100-Q v2 set ([`test_questions_v2.json`](data/test_set/test_questions_v2.json), 9 types, verified, 0 overlap, no priors) + fair 100×3 eval → **PageIndex 91 / Graph 78 / Normal 77**; per-type winners derived. **Type-router → ~95/100, beats all-PageIndex (91) at ~30% lower cost.**
+
+#### NEW — Contribution 4 (Agentic Routing) — Phase 4, scoped + ready to build
+- [ ] **Build the routing agent** (`src/agentic/`): LLM question-type classifier (query → one of 9 types) → routing table from [[2026-06-03_routing-benchmark-v2-per-type-matrix]] (synthesis/cross-doc/definitional→PageIndex; relational/numeric/abstention→Graph) → optional RED-triggered self-correction (re-route on hallucinated citation).
+- [ ] **Evaluate the agent** on the **held-out v1 100** (`test_questions.json`) — clean train/test split since routing is derived from v2. Compare vs each single mode + the type-routed oracle (~95).
+> - **Phase B (DEFERRED, needs new DB `thesis-mdv3`)**: ingestion-time claim/compliance-tuple extraction for prose rules neither chunk channel reaches. Phase C (abstention/confidence gate) recovers the unanswerable tradeoff.
+> - **Remaining genuine limit**: hard cross-document multi-hop synthesis (TQ-073-style) at this corpus scale.
+
 ---
 
 ## High Priority (needed before evaluation)
@@ -27,10 +53,8 @@
   - Markdown rendering (italic, headings, bullets) — Done
   - Clickable `[Source N]` citations with scroll-to-source — Done
 
-- [ ] **Build test dataset** — 100+ categorized questions with ground truth answers and exact source locations
-  - Per professor's 2026-05-11 correction: categories should be paradigm-strength **hypotheses** (e.g. "local fact → Vector wins", "relational → Graph wins"), not just metadata labels
-  - Original split (revisit before authoring): 30 factual / 30 relational / 20 multi-hop / 10 unanswerable / 10 ambiguous
-  - File: `data/test_set/test_questions.json`
+- [x] ~~**Build test dataset** — 100+ categorized questions~~ ✅ **DONE 2026-06-01** — 100 verified questions in `data/test_set/test_questions.json` (30 factual / 30 relational / 20 multi-hop / 10 unanswerable / 10 ambiguous; every answerable anchor verified in-source, every unanswerable verified absent). First correctness eval run: PageIndex 86 / Normal 74 / Graph 48 out of 100. See [[2026-06-01_full_100q_evaluation_report]].
+  - **Remaining**: human spot-check ~15 graded answers; paired McNemar's significance tests; the "categories-as-hypotheses" framing is now empirically validated (and the 'Graph wins relational' hypothesis falsified).
 
 - [ ] **Human annotations** — 50-100 manually labeled G/Y/R pairs for validating the citation validator
   - File: `data/test_set/human_annotations.json`
@@ -89,6 +113,7 @@
   - Target page: "Concepts & Explanation" page in thesis Notion workspace
 
 - [ ] **Trace log viewer in UI** — `TraceLogViewer.tsx` component to show step-by-step log per query in the frontend
+  - **2026-05-26 — implemented end-to-end then immediately deferred** at user request. Built `GET /trace/{query_id}` + in-memory `_trace_store` + `GraphRAGResult.trace` field + React `TraceViewer.tsx` + sidebar toggle, then reverted via inverse of every edit. The underlying disk-write tracing ([`src/graph_rag/trace_logger.py`](src/graph_rag/trace_logger.py) under `GRAPH_RAG_TRACE=1`) is unchanged. See [[2026-05-26_defer-frontend-trace-viewer]] for full rationale + revisit criteria. Restorable from git history (~30 min of work) if revisited.
 
 - [ ] **Ablation dashboard** — `AblationDashboard.tsx` to visualize experiment results side by side
 

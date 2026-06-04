@@ -1,0 +1,38 @@
+### DOCUMENT: Information Security Policy — Information Security (SPG 601.27)
+### 9 chunks
+
+[page 1 | Information Security 601.27]
+Applies to: All Faculty, Staff, and Affiliates
+
+[page 1 | 1. Overview and Guiding Principles]
+The University of Michigan has legal, contractual, and ethical obligations to protect the confidentiality, integrity, and availability of its systems and data. This policy strikes a balance between protecting university systems and data, maintaining the open environment that enables faculty, staff, and students to excel, innovate, and collaborate across the world, and ensuring that U-M core missions and institutional priorities remain paramount. The university promotes and supports an institutional culture that elevates its overall information security posture by following these principles: :
+
+[page 2 | 4. Supplemental IT Standards]
+This information security policy is supported and supplemented by specific operational, procedural, and technical standards. These Standards are mandatory and are enforced in the same manner as this policy.
+This policy recognizes the need to accommodate unique research, teaching, and clinical needs that may not be practicable to accomplish through the use of U-M IT services provided by the major institutional IT providers. In those cases, it is the the responsibility of the unit or user to adhere to the appropriate information security requirements as outlined in this policy and the supplemental Standards.
+
+[page 2 | 2. Scope]
+This policy is platform and technology neutral. It applies to the the Ann Arbor campus, Michigan Medicine, UM-Dearborn, UM-Flint, all affiliates, and all faculty, staff, workforce members, sponsored affiliates. It also encompasses:
+
+[page 2 | 3. Policy]
+All institutional data must be protected in accordance with the provisions below, which take into consideration the level of sensitivity and criticality that the data has to U-M.
+
+[page 3 | 6. Violations and Sanctions]
+Violations of this policy may result in disciplinary action up to and including suspension or revocation of computer accounts and access to networks, non-reappointment, discharge, dismissal, and/or legal action. In addition, the connectivity of machines and servers to the U-M network that do not comply with this policy or its associated Standards may be limited or removed.
+Any U-M department or unit found to have violated this policy may be held accountable for the financial penalties, legal fees, and other remediation costs associated with a resulting information security incident and other regulatory non-compliance.
+
+[page 3 | 5. Oversight and Enforcement]
+The Office of the Chief Information Security Officer (CISO) is responsible for the development, implementation, monitoring, and enforcement of the university's information security program. Other university staff perform essential information security and cybersecurity risk management functions contributing to program implementation and regulatory compliance.
+The CISO will periodically present an update on the status of the university information assurance program to U-M IT governance bodies, executive officers, and the Board of Regents.
+
+[page 4 | File Attachments]
+Printable PDF of SPG 601.27, Information Security
+(
+)
+
+[page 4 | Related Links:]
+Statement on Stewardship: Stewardship of Information and Technology Resources
+(
+)
+Hard copies of this document are considered uncontrolled. If you have a printed version, please refer to the University SPG website (spg.umich.edu) for the official, most recent version.
+© 2018 The Regents of the University of Michigan

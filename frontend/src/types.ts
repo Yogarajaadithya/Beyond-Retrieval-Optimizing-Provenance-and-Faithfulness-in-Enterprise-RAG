@@ -72,7 +72,8 @@ export interface ChatMessage {
   text: string;
   mode?: Mode;
   result?: QueryResponse;
-  loading?: boolean;
+  loading?: boolean;   // pre-first-event (no sources yet)
+  streaming?: boolean; // sources received, tokens still arriving
   error?: string;
   timestamp?: number;
 }

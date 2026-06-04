@@ -1,0 +1,244 @@
+[
+  {
+    "id": "Q-1.1",
+    "archetype": "local_fact",
+    "difficulty": "easy",
+    "predicted_pageindex": "correct",
+    "abstained": false,
+    "latency_s": 9.3,
+    "selected_docs": [
+      "Devices",
+      "InfoSec"
+    ],
+    "source_docs": {
+      "Devices": 3,
+      "InfoSec": 2
+    },
+    "answer_first_300": "It must be reported within 24 hours. [Source 1][Source 3]",
+    "error": null
+  },
+  {
+    "id": "Q-1.2",
+    "archetype": "local_fact",
+    "difficulty": "easy",
+    "predicted_pageindex": "correct",
+    "abstained": false,
+    "latency_s": 10.1,
+    "selected_docs": [
+      "Procurement",
+      "ICOI"
+    ],
+    "source_docs": {
+      "Procurement": 2,
+      "ICOI": 3
+    },
+    "answer_first_300": "The governing Michigan state law is **Michigan Public Act 317 of 1968**, also described as the **Michigan Contracts of Public Servants with Public Entities statute**. It addresses conflicts of interest when the University enters into a contract with a supplier or private entity affiliated with or in",
+    "error": null
+  },
+  {
+    "id": "Q-2.1",
+    "archetype": "definitional",
+    "difficulty": "medium",
+    "predicted_pageindex": "correct",
+    "abstained": false,
+    "latency_s": 9.6,
+    "selected_docs": [
+      "Devices"
+    ],
+    "source_docs": {
+      "Devices": 2
+    },
+    "answer_first_300": "For purposes of SPG 601.33, “personally owned” includes both devices for which a user receives a university subsidy or stipend and devices wholly owned by the employee. [Source 1][Source 2]",
+    "error": null
+  },
+  {
+    "id": "Q-2.2",
+    "archetype": "definitional",
+    "difficulty": "hard",
+    "predicted_pageindex": "correct",
+    "abstained": false,
+    "latency_s": 13.0,
+    "selected_docs": [
+      "DataPrivacy",
+      "InfoSec"
+    ],
+    "source_docs": {
+      "DataPrivacy": 3,
+      "InfoSec": 2
+    },
+    "answer_first_300": "Under SPG 601.12, a data element qualifies as “institutional data” if it satisfies **one or more** of these criteria: [Source 1][Source 2]\n\n- it is relevant to planning, managing, operating, controlling, or auditing administrative functions of an administrative or academic unit of the University; [S",
+    "error": null
+  },
+  {
+    "id": "Q-3.1",
+    "archetype": "relational",
+    "difficulty": "easy",
+    "predicted_pageindex": "correct",
+    "abstained": false,
+    "latency_s": 107.4,
+    "selected_docs": [
+      "Indiv-COI",
+      "FH"
+    ],
+    "source_docs": {
+      "Indiv-COI": 3,
+      "FH": 2
+    },
+    "answer_first_300": "The institutional official responsible for oversight of research, sponsored projects, and technology transfer agreements at U-M is the **Vice President for Research and Innovation (VPRI)**. The conflict of interest policy explicitly states that the VPRI is the “designated institutional official” for",
+    "error": null
+  },
+  {
+    "id": "Q-3.2",
+    "archetype": "relational",
+    "difficulty": "medium",
+    "predicted_pageindex": "correct",
+    "abstained": false,
+    "latency_s": 14.0,
+    "selected_docs": [
+      "ICOI",
+      "Indiv-COI"
+    ],
+    "source_docs": {
+      "ICOI": 3,
+      "Indiv-COI": 2
+    },
+    "answer_first_300": "The Institutional Conflict of Interest Committee, or ICOI Committee, makes the recommendation on ICOI cases. It recommends the disposition of cases to the President of the University. [Source 1][Source 3]\n\nThe ICOI Committee is advisory to the President, and the President, or the President’s designe",
+    "error": null
+  },
+  {
+    "id": "Q-4.1",
+    "archetype": "multi_hop_synthesis",
+    "difficulty": "hard",
+    "predicted_pageindex": "correct",
+    "abstained": false,
+    "latency_s": 9.0,
+    "selected_docs": [
+      "ICOI"
+    ],
+    "source_docs": {
+      "ICOI": 5
+    },
+    "answer_first_300": "The provided sources identify three monetary/value-based disclosure triggers for an Institutional Financial Interest:\n\n1. **$100,000 in payments/fees** received by the University from a third party under a Technology Transfer Licensing Agreement. [Source 1][Source 2][Source 3]  \n2. **Any agreement t",
+    "error": null
+  },
+  {
+    "id": "Q-4.2",
+    "archetype": "multi_hop_synthesis",
+    "difficulty": "medium",
+    "predicted_pageindex": "correct",
+    "abstained": false,
+    "latency_s": 9.6,
+    "selected_docs": [
+      "Indiv-COI"
+    ],
+    "source_docs": {
+      "Indiv-COI": 3
+    },
+    "answer_first_300": "If a U-M employee disagrees with a COI committee decision, they may appeal **in writing to the Vice President for Research and Innovation (VPRI)** within **30 days from the date the committee notified them of the decision**. [Source 1][Source 2]\n\nAfter receiving the written appeal, the **VPRI or the",
+    "error": null
+  },
+  {
+    "id": "Q-5.1",
+    "archetype": "cross_doc_disambiguation",
+    "difficulty": "hard",
+    "predicted_pageindex": "correct",
+    "abstained": false,
+    "latency_s": 14.6,
+    "selected_docs": [
+      "ICOI",
+      "Indiv-COI"
+    ],
+    "source_docs": {
+      "ICOI": 3,
+      "Indiv-COI": 2
+    },
+    "answer_first_300": "At U-M, an **Institutional Conflict of Interest (ICOI)** concerns the **financial interests of the University itself, or of a Covered Official acting on the University’s behalf**, when those interests might affect, or appear to affect, research conducted by or on behalf of the University. Covered Of",
+    "error": null
+  },
+  {
+    "id": "Q-5.2",
+    "archetype": "cross_doc_disambiguation",
+    "difficulty": "medium",
+    "predicted_pageindex": "correct",
+    "abstained": false,
+    "latency_s": 13.1,
+    "selected_docs": [
+      "DataPrivacy",
+      "Devices"
+    ],
+    "source_docs": {
+      "DataPrivacy": 3,
+      "Devices": 2
+    },
+    "answer_first_300": "The term **“institutional data”** is formally defined in **SPG 601.12, Institutional Data Resource Management Policy**, in **Section V. Definitions**. That section states that institutional data is any data element meeting one or more listed criteria, such as being relevant to university administrat",
+    "error": null
+  },
+  {
+    "id": "Q-6.1",
+    "archetype": "negation_scope_sensitive",
+    "difficulty": "medium",
+    "predicted_pageindex": "correct",
+    "abstained": false,
+    "latency_s": 11.7,
+    "selected_docs": [
+      "AccUse"
+    ],
+    "source_docs": {
+      "AccUse": 3
+    },
+    "answer_first_300": "No. SPG 601.07 expressly says users must **not use university resources, including official university email lists or listservs, to campaign for or against a ballot initiative or a candidate running for office, or to conduct a political campaign**. [Source 1][Source 2]\n\nThe policy also states that U",
+    "error": null
+  },
+  {
+    "id": "Q-6.2",
+    "archetype": "negation_scope_sensitive",
+    "difficulty": "hard",
+    "predicted_pageindex": "correct",
+    "abstained": false,
+    "latency_s": 9.4,
+    "selected_docs": [
+      "Devices",
+      "InfoSec"
+    ],
+    "source_docs": {
+      "Devices": 3,
+      "InfoSec": 2
+    },
+    "answer_first_300": "Under SPG 601.33, a smartphone for which an employee receives a monthly university subsidy is considered **personally owned**, not university-owned. The policy’s definition states that “personally owned” includes devices “for which a user receives a university subsidy or stipend” as well as devices ",
+    "error": null
+  },
+  {
+    "id": "Q-7.1",
+    "archetype": "unanswerable",
+    "difficulty": "hard",
+    "predicted_pageindex": "should_abstain",
+    "abstained": true,
+    "latency_s": 6.4,
+    "selected_docs": [
+      "FH"
+    ],
+    "source_docs": {
+      "FH": 4
+    },
+    "answer_first_300": "I don't have enough information in the provided sources to answer this question. The excerpts say that vacation allowance “varies by track and appointment” and direct readers to Regents Bylaw 5.15 and SPG 201.64-1 for details, but they do not state the maximum carryover amount for a tenured faculty ",
+    "error": null
+  },
+  {
+    "id": "Q-7.2",
+    "archetype": "unanswerable",
+    "difficulty": "hard",
+    "predicted_pageindex": "should_abstain",
+    "abstained": false,
+    "latency_s": 15.1,
+    "selected_docs": [
+      "FH",
+      "PolicyHier"
+    ],
+    "source_docs": {
+      "FH": 3,
+      "PolicyHier": 2
+    },
+    "answer_first_300": "U-M’s Faculty Handbook does **not specify an official percentage range** for annual salary increases for tenured faculty in the provided sources. Instead, it says that on the Ann Arbor campus, the provost recommends an **overall budget** for academic units each year and **suggests University-wide ta",
+    "error": null
+  }
+]

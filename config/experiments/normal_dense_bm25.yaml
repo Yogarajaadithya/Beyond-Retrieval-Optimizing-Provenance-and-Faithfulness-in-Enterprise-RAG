@@ -1,0 +1,39 @@
+experiment:
+  id: normal_dense_bm25
+  name: "Normal RAG — dense + BM25 (no fusion, no reranker)"
+  description: |
+    Adds sparse BM25 retrieval alongside dense — but concatenates results
+    without Reciprocal Rank Fusion. Isolates the *contribution of BM25
+    candidates* before they get blended.
+
+mode: normal
+
+normal_rag:
+  use_bm25: true
+  use_fusion: false
+  use_reranker: false
+  chunk_strategy: hierarchical
+  candidate_k: 10
+  final_top_k: 5
+
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - citation_precision
+    - citation_recall
+    - green_rate
+    - yellow_rate
+    - red_rate
+    - continuous_faithfulness_mean
+    - latency_ms
+    - tokens_prompt
+    - tokens_completion
+    - abstention_rate
+
+notes: |
+  Maps to CLAUDE.md ablation experiment #2.
+  Predicted outcome: lifts accuracy on rare-keyword / acronym questions
+  vs. dense-only, but without fusion the ordering of merged candidates is
+  arbitrary — measures the upper bound of BM25's *retrieval recall* before
+  fusion enforces a principled order.

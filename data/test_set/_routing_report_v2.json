@@ -1,0 +1,178 @@
+{
+  "created": "2026-06-03",
+  "benchmark": "test_questions_v2.json (100 fresh, 9 types)",
+  "method": "fair: identical hardened prompt, only retrieval differs",
+  "overall": {
+    "Normal": {
+      "correct": 77,
+      "abstain": 24,
+      "avg_latency_s": 4.1,
+      "cost_per_100_usd": 0.69
+    },
+    "Graph": {
+      "correct": 78,
+      "abstain": 23,
+      "avg_latency_s": 3.4,
+      "cost_per_100_usd": 0.66
+    },
+    "PageIndex": {
+      "correct": 91,
+      "abstain": 10,
+      "avg_latency_s": 15.4,
+      "cost_per_100_usd": 2.37
+    }
+  },
+  "per_type_correct_matrix": {
+    "local_fact": {
+      "n": 11,
+      "Normal": 7,
+      "Graph": 8,
+      "PageIndex": 9
+    },
+    "definitional": {
+      "n": 12,
+      "Normal": 10,
+      "Graph": 6,
+      "PageIndex": 12
+    },
+    "relational": {
+      "n": 12,
+      "Normal": 12,
+      "Graph": 12,
+      "PageIndex": 11
+    },
+    "procedural_obligation": {
+      "n": 13,
+      "Normal": 11,
+      "Graph": 11,
+      "PageIndex": 12
+    },
+    "negation_scope": {
+      "n": 10,
+      "Normal": 9,
+      "Graph": 9,
+      "PageIndex": 9
+    },
+    "numeric_enumeration": {
+      "n": 10,
+      "Normal": 10,
+      "Graph": 10,
+      "PageIndex": 9
+    },
+    "multi_hop_synthesis": {
+      "n": 12,
+      "Normal": 7,
+      "Graph": 8,
+      "PageIndex": 11
+    },
+    "cross_doc_disambiguation": {
+      "n": 10,
+      "Normal": 1,
+      "Graph": 4,
+      "PageIndex": 10
+    },
+    "unanswerable": {
+      "n": 10,
+      "Normal": 10,
+      "Graph": 10,
+      "PageIndex": 8
+    }
+  },
+  "routing_table": {
+    "local_fact": {
+      "recommended_mode": "PageIndex",
+      "tie": null,
+      "scores": {
+        "Normal": 7,
+        "Graph": 8,
+        "PageIndex": 9
+      }
+    },
+    "definitional": {
+      "recommended_mode": "PageIndex",
+      "tie": null,
+      "scores": {
+        "Normal": 10,
+        "Graph": 6,
+        "PageIndex": 12
+      }
+    },
+    "relational": {
+      "recommended_mode": "Graph",
+      "tie": [
+        "Graph",
+        "Normal"
+      ],
+      "scores": {
+        "Normal": 12,
+        "Graph": 12,
+        "PageIndex": 11
+      }
+    },
+    "procedural_obligation": {
+      "recommended_mode": "PageIndex",
+      "tie": null,
+      "scores": {
+        "Normal": 11,
+        "Graph": 11,
+        "PageIndex": 12
+      }
+    },
+    "negation_scope": {
+      "recommended_mode": "Graph",
+      "tie": [
+        "Graph",
+        "Normal",
+        "PageIndex"
+      ],
+      "scores": {
+        "Normal": 9,
+        "Graph": 9,
+        "PageIndex": 9
+      }
+    },
+    "numeric_enumeration": {
+      "recommended_mode": "Graph",
+      "tie": [
+        "Graph",
+        "Normal"
+      ],
+      "scores": {
+        "Normal": 10,
+        "Graph": 10,
+        "PageIndex": 9
+      }
+    },
+    "multi_hop_synthesis": {
+      "recommended_mode": "PageIndex",
+      "tie": null,
+      "scores": {
+        "Normal": 7,
+        "Graph": 8,
+        "PageIndex": 11
+      }
+    },
+    "cross_doc_disambiguation": {
+      "recommended_mode": "PageIndex",
+      "tie": null,
+      "scores": {
+        "Normal": 1,
+        "Graph": 4,
+        "PageIndex": 10
+      }
+    },
+    "unanswerable": {
+      "recommended_mode": "Graph",
+      "tie": [
+        "Graph",
+        "Normal"
+      ],
+      "scores": {
+        "Normal": 10,
+        "Graph": 10,
+        "PageIndex": 8
+      }
+    }
+  },
+  "oracle_type_routed": "~95/100 (beats all-PageIndex 91) at ~30% lower cost"
+}

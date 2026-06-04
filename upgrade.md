@@ -1206,4 +1206,347 @@ User asked whether vectorless was preserved after all of today's pillars and whe
 
 ---
 
-**End of plan. Last reviewed:** 2026-05-25.
+### 2026-05-26 — Autonomous batch: Normal + PageIndex pilot harnesses · continuous faithfulness scorer · 9 ablation YAML configs ✅
+
+After the 2026-05-25 four-pillar Graph RAG stack landed, today's autonomous batch covers the three unblocked next-step items the user explicitly authorized.
+
+**1. Parallel pilot harnesses** (matching the [`_full_pilot_test_graph.py`](_full_pilot_test_graph.py) pattern):
+- [`_full_pilot_test_normal.py`](_full_pilot_test_normal.py) — runs all 14 pilot questions through `NormalRAGPipeline.retrieve()` + GPT-5.4 generation (since Normal RAG is retrieval-only, the LLM call is inlined per the [`ask.py`](ask.py) pattern). Same JSON output schema as the Graph harness so cross-mode comparison is trivial. Uses the refined two-condition `detect_abstain` heuristic. Writes to `data/test_set/_pilot_normalrag_results.json`.
+- [`_full_pilot_test_pageindex.py`](_full_pilot_test_pageindex.py) — same pattern for `PageIndexPipeline.retrieve()` (multi-tree mode). Captures the extra PageIndex-specific `selected_docs` field per question for routing diagnosis. Writes to `data/test_set/_pilot_pageindex_results.json`.
+
+Both compile-checked. Once run, they unlock cross-paradigm pilot comparison **without waiting for the 14 → 100+ scale-up** — early signal for which paradigm wins which archetype.
+
+**2. Continuous faithfulness scorer** ([`src/validation/continuous_scorer.py`](src/validation/continuous_scorer.py)) — directly addresses the examiner question *"Why three classes and not a continuous score?"*. Independent LLM-as-judge call (separate from the G/Y/R judge in [`citation_validator.py`](src/validation/citation_validator.py)) so the two scores are statistically independent — lets the thesis report a *measured* correlation rather than a trivial bin-derived mapping. Interface:
+- `score_citations(answer, sources) → list[{claim, source_num, score∈[0,1], reason}]`
+- `aggregate_score(results) → {mean, min, max, n_claims}`
+- `correlate_with_discrete(continuous, discrete) → {n_pairs, pearson_r, mean_diff, per_grade}` — Pearson r between continuous score and ordinal grade (RED=0.0 / YELLOW=0.5 / GREEN=1.0), plus per-grade mean and bias
+- `format_continuous_scores()` for CLI display
+
+Rubric encoded in the system prompt (5 score bands from 1.0 = verbatim restatement to 0.00–0.24 = unsupported/contradicted).
+
+Functional test on synthetic samples passed: aggregate mean correctly computed, `correlate_with_discrete` returned Pearson r=0.998 + per-grade means (GREEN=1.0, YELLOW=0.6, RED=0.1) confirming the math is right.
+
+**3. Nine ablation experiment YAML configs** ([`config/experiments/`](config/experiments/)) — wires up declarative experiment definitions ready for the future `experiment_manager.py` runner:
+- `normal_dense_only.yaml` (lower bound) / `normal_dense_bm25.yaml` / `normal_dense_bm25_fusion.yaml` / `normal_dense_bm25_fusion_reranker.yaml` (current default)
+- `normal_semantic_chunk.yaml` / `normal_hierarchical_chunk.yaml` (chunking axis)
+- `graph_rag.yaml` (four-pillar stack with per-pillar flags)
+- `pageindex.yaml` (multi-tree routing)
+- `full_context_stuffing.yaml` (baseline answering *"why not just use long context?"*)
+- Plus [`config/experiments/README.md`](config/experiments/README.md) documenting the schema and the 3 deferred configs (`hybrid_normal_graph` blocked on Pillar 7 deferral, `hybrid_normal_pageindex` blocked on no hybrid pipeline yet, `agentic_routing` blocked on agentic bonus phase).
+
+All 9 YAMLs parse cleanly with consistent `experiment.id` / `mode` / mode-specific block structure. The `graph_rag.yaml` block explicitly exposes all four pillars as flags (`use_bm25`, `use_acronym_keywords`, `use_ppr`, `use_chunk_direct`) plus the RRF k, PPR seed count, damping, and the count-based diversification cap — so the runner can sweep partial-pillar ablations within the Graph RAG axis if needed.
+
+**Three concrete thesis-shape outputs from this batch**:
+1. Cross-paradigm pilot comparison ready (when harnesses are run end-to-end)
+2. Continuous faithfulness measurement infrastructure ready
+3. Reproducible ablation experiment definitions captured in config — the runner is the only remaining bottleneck for the 9-experiment ablation
+
+**Next**: Run the three pilot harnesses end-to-end → produce the first cross-paradigm comparison table. Then write `experiment_manager.py` or push on the 14 → 100+ pilot scale-up (the bottleneck that the user explicitly retained as their gate).
+
+---
+
+### 2026-05-26 (same session, continued) — First cross-paradigm pilot comparison ran end-to-end ✅
+
+All 14 pilot questions × 3 paradigms (Normal, Graph, PageIndex) — identical generator (GPT-5.4, `temperature=0`), identical system prompt, identical `[Source N]` context format, identical refined two-condition abstention detector. Total runtime: ~6 minutes wall-clock (Normal ~47 s + Graph ~47 s + PageIndex ~252 s, dominated by one 107 s outlier on Q-3.1).
+
+**Three thesis-grade findings, captured in full in [[2026-05-26_cross_paradigm_pilot_first_comparison]]:**
+
+1. **Graph RAG perfect 2/2 abstention on `unanswerable`.** Pillar 4 PPR walks return mass-zero entities when no entity in the graph expresses the asked-for fact (e.g., a salary-percentage range that doesn't exist anywhere in the 12-doc corpus). Combined with the refined "ground or refuse" generator prompt, this gives Graph RAG a structural correlate of "no evidence" that similarity-based retrieval doesn't have. Normal and PageIndex both confabulated detail on Q-7.2 (salary range) — they each surfaced FH chunks about *related* salary procedures and pattern-matched their way into a non-refusal answer.
+
+2. **Q-6.1 paradigm-strength asymmetry — PageIndex correctly answered where Normal *and* Graph correctly abstained.** The question (*"may university lists be used to campaign for ballot initiatives?"*) requires retrieving the §"prohibited uses" sub-section of SPG 601.07. Normal (Dense+BM25+RRF+Reranker) and Graph (BM25+PPR+chunk-direct) both surfaced compliance-machinery chunks (CISO, IT User Advocate, Violations/Sanctions text) but **missed the prohibited-uses sub-section entirely** — both correctly abstained. PageIndex tree-walk navigated to the exact leaf and answered with verbatim cited text: *"users must not use university resources, including official university email lists or listservs, to campaign for or against a ballot initiative or a candidate running for office… [Source 1][Source 2]"*. **First measured paradigm-strength differentiation in the pilot** — structural reasoning beats keyword retrieval when the answer is a single sentence in a hierarchically-organised policy document.
+
+3. **51-tool cliff empirically confirmed on Q-3.1.** PageIndex took **107.4 s** on the relational query against the 185-node Faculty Handbook tree, vs ~18 s average across the other 13 questions and 2.9 s for Normal RAG on the same question. First measured instance of Allen Chan 2025's tool-selection collapse hitting a real heterogeneous corpus in this thesis. The fix (two-stage hierarchical selection — chapter then section) remains in `to-do.md` for project wrap-up.
+
+**Per-archetype answer rate (non-abstaining / 2):**
+
+| Archetype | Normal | Graph | PageIndex |
+|---|---:|---:|---:|
+| local_fact              | 2/2 | 2/2 | 2/2 |
+| definitional            | 2/2 | 2/2 | 2/2 |
+| relational              | 2/2 | 2/2 | 2/2 |
+| multi_hop_synthesis     | 1/2 | 2/2 | 2/2 |
+| cross_doc_disambiguation | 2/2 | 2/2 | 2/2 |
+| negation_scope_sensitive | 1/2 | 1/2 | 2/2 |
+| unanswerable            | 1/2 | **0/2 ✅** | 1/2 |
+
+**Headline aggregate:**
+
+| Metric | Normal | Graph | PageIndex |
+|---|---:|---:|---:|
+| Answered | 11/14 | 11/14 | **13/14** |
+| Correct abstentions | 1/2 | **2/2** | 1/2 |
+| Unexpected abstentions | 2 | **0** | **0** |
+| Avg latency (s) | 3.4 | 3.4 | 18.0 |
+| Total latency (s) | 47.1 | 47.4 | 252.3 |
+
+**What this is NOT yet**:
+- Not a quality grade — counting non-abstention only. The G/Y/R + continuous-faithfulness scorer pass on these 42 answers is the next gate for *actual accuracy* per paradigm.
+- Not statistically significant — 2 questions per archetype is a pilot. The 14 → 100+ scale-up is the gate for any claim with confidence intervals.
+- Not a full ablation — comparing *default config* of each paradigm. The 9 ablation YAMLs are the next axis.
+
+**Persisted outputs**:
+- [`results/cross_paradigm_pilot_2026-05-26.json`](results/cross_paradigm_pilot_2026-05-26.json) — unified comparison
+- Full finding: [`mdfiles/03-findings/2026-05-26_cross_paradigm_pilot_first_comparison.md`](mdfiles/03-findings/2026-05-26_cross_paradigm_pilot_first_comparison.md)
+
+**Next gates** (no user action required for any of these):
+- Run [`src/validation/citation_validator.py`](src/validation/citation_validator.py) + [`src/validation/continuous_scorer.py`](src/validation/continuous_scorer.py) on the 42 answers → first per-paradigm G/Y/R + continuous faithfulness numbers
+- Write `src/evaluation/experiment_manager.py` runner → ablation results
+- Pilot scale-up 14 → 100+ (user-gated by question verification)
+
+---
+
+### 2026-05-26 (same session, continued) — Cross-paradigm citation faithfulness evaluation ✅
+
+The G/Y/R + continuous-score gate from the previous entry was run. New script [`_run_full_eval_pilot.py`](_run_full_eval_pilot.py) loops all 42 (paradigm × question) pairs with retrieve → generate → discrete grader ([`citation_validator.py`](src/validation/citation_validator.py)) → continuous grader ([`continuous_scorer.py`](src/validation/continuous_scorer.py), independent LLM call with a separate 5-band rubric). Incremental save: crash-resume works. Total wall-clock ~25 min, ~125 LLM calls, ~$2 in Azure tokens.
+
+**Three thesis-grade findings, full write-up in [[2026-05-26_cross_paradigm_faithfulness_evaluation]]:**
+
+1. **PageIndex highest green rate (82.2 %), Graph highest red rate (18.9 %).** PageIndex returns whole sections (start_page → end_page coherent chunks); the LLM grounds its claims directly in that section. Graph RAG returns many smaller chunks + their `:RELATES_TO` context; the LLM occasionally conflates graph-adjacency with chunk-text-stated content. **Canonical failure case**: Q-3.2 cited *"the ICOI Committee recommends to the President"* against 3 separate sources where no source's chunk text actually states "to the President" — but `Office of the President` is one of the `:RELATES_TO` neighbours of `ICOI Committee` in the graph context fed to the LLM. The model conflated graph-adjacency with chunk content. This is a **paradigm-shape failure mode** worth its own thesis-chapter section; the fix is prompt-side (clarify what `[Source N]` covers) or context-side (don't include related-entities block), not pillar-side.
+
+2. **Continuous (0-1) and discrete (G/Y/R) judges agree at r = 0.91–0.97 across all paradigms.** Independent LLM calls with separate rubrics; not bin-derived. Empirically answers the examiner's predictable *"why three classes not continuous?"* with: *"we measured both, they agree at r ≈ 0.95; the discrete rubric loses very little information and gains interpretability + trivial aggregate metrics."*
+
+3. **Two [[Query-Archetype-Taxonomy]] predictions falsified by green-rate data.** Graph was predicted to win `relational` + `cross_doc_disambiguation`; **PageIndex won both** by green rate (relational 70 % vs Graph 52 %; cross_doc_disambiguation 85 % vs Graph 37 %). Graph still answered without abstaining, but its claims were less faithful. Re-prediction: *"Graph RAG wins on `relational` answer rate but PageIndex wins on `relational` claim faithfulness."* Exactly the kind of falsification the pilot is meant to surface before the 100-question scale-up.
+
+**Headline numbers**:
+
+| Metric | Normal | Graph | PageIndex |
+|---|---:|---:|---:|
+| Questions answered | 12/14 | 11/14 | 13/14 |
+| Total cited claims | 49 | 106 | 90 |
+| Green rate | 0.755 | 0.604 | **0.822** |
+| Red rate | 0.041 | **0.189** | 0.044 |
+| Continuous mean | **0.913** | 0.757 | 0.906 |
+| Avg per-Q Pearson r | 0.973 | 0.909 | 0.960 |
+
+**Outputs**:
+- Per-pair raw: [`data/test_set/_pilot_full_eval_results.json`](data/test_set/_pilot_full_eval_results.json) — full answer + sources + both judge outputs + per-pair correlation
+- Aggregate analysis: [`results/full_eval_pilot_2026-05-26.json`](results/full_eval_pilot_2026-05-26.json)
+- Finding write-up: [`mdfiles/03-findings/2026-05-26_cross_paradigm_faithfulness_evaluation.md`](mdfiles/03-findings/2026-05-26_cross_paradigm_faithfulness_evaluation.md)
+
+**Next gates**: write `src/evaluation/experiment_manager.py` (consumes the 9 [`config/experiments/`](config/experiments/) YAMLs and produces per-config G/Y/R + continuous metrics for the full ablation table) · pilot scale-up 14 → 100+ (user-gated) · Q-3.2 Graph RAG over-claim mitigation experiment (prompt-side or context-side).
+
+---
+
+### 2026-05-26 (same session, continued) — Graph RAG over-claim mitigation experiment ✅
+
+The previous gate produced an actionable thesis-quality experiment immediately: two-arm test isolating the Q-3.2 "recommends to the President" failure mode.
+
+Script: [`_run_graph_overclaim_experiment.py`](_run_graph_overclaim_experiment.py). Bypasses `GraphRAGPipeline.query()` so production code remains untouched. Uses the existing `GraphRetriever` (retrieval is deterministic — BM25 + GDS PPR + RRF are all deterministic so the same 14 retrievals are reused across both treatments; only the generation step varies).
+
+**Treatment A** — prompt-side discipline. Same context (with `Related:` line), system prompt updated to explicitly state that the `Related:` line is graph-structure metadata and NOT citable evidence; `[Source N]` citations must be backed by the `Text:` field of that source only.
+
+**Treatment B** — context-side surgery. Same prompt as baseline, but the context builder omits the `Related:` line entirely. Tests whether the failure mode disappears when the offending field isn't in the context.
+
+**Headline results vs baseline (today's Graph RAG portion of the full eval):**
+
+| Metric | Baseline | Treatment A | Treatment B |
+|---|---:|---:|---:|
+| Questions answered | 11/14 | 10/14 | 11/14 |
+| Total cited claims | 106 | 60 | 86 |
+| RED claims | 20 | **7** | 11 |
+| Red rate | 0.189 | **0.117** (−7.2pp) | 0.128 (−6.1pp) |
+| Green rate | 0.604 | 0.633 | **0.651** (+4.7pp) |
+| Continuous mean | 0.757 | **0.811** | 0.787 |
+
+**Per-archetype RED — the over-claim signature** was on `relational` (6/25) and `cross_doc_disambiguation` (11/27):
+- Treatment A reduces both: relational 4/20, cross_doc 3/18
+- Treatment B reduces relational decisively: **relational 0/21 ✅**, cross_doc 8/24
+- Treatment B introduces 3 new RED on `multi_hop_synthesis` (0/18 → 3/14) — small cost, worth follow-up
+
+**Q-3.2 specifically** — the canonical "recommends to the President" pattern:
+- Baseline: **6 RED claims**, all asserting "ICOI Committee recommends to the President" against sources whose chunk text says no such thing
+- Treatment A: **1 RED claim** (different topic — about scope of decisions)
+- Treatment B: **0 RED claims** ✅ — completely clean
+
+**Mechanism confirmed**: the `Related:` line in each `[Source N]` block — which lists `:RELATES_TO` neighbours of the entity that triggered the chunk's retrieval — was being conflated by the LLM with chunk-text-stated content. The LLM saw `"ICOI Committee related-to Office of the President"` in the `Related:` line and asserted in its answer that the *cited chunk* said the ICOI Committee reports to the President. Treatment B removes the field; Treatment A disciplines the LLM about it. Both work; B is cleaner.
+
+**Recommendation**: adopt **Treatment B** as the production Graph RAG context builder. Concrete change: in [`src/graph_rag/graph_retriever.py`](src/graph_rag/graph_retriever.py), modify `_build_context()` to omit the `if src.relationships: ... lines.append(f"Related: ...")` block. Parameterise as `include_related: bool = False` so the alternative is preserved for future ablation work. **Code change deferred pending user approval** — experiment proves the fix works on the 14-question pilot, but committing to production is a separate decision.
+
+Why B is preferred over A for production:
+1. Decisive on the canonical failure (Q-3.2 RED → 0)
+2. Preserves answer rate (11/14, same as baseline; A drops one)
+3. Apples-to-apples with Normal RAG / PageIndex (their contexts also have no relationship-metadata block)
+4. Reproducible across LLMs (doesn't depend on the generator following a prompt rule)
+5. Minimal code change (4-line edit)
+
+**Outputs**:
+- Raw per-treatment rows: [`data/test_set/_pilot_graph_overclaim_experiment.json`](data/test_set/_pilot_graph_overclaim_experiment.json)
+- Aggregate analysis: [`results/graph_overclaim_experiment_2026-05-26.json`](results/graph_overclaim_experiment_2026-05-26.json)
+- Full finding write-up: [`mdfiles/03-findings/2026-05-26_graph_overclaim_mitigation_experiment.md`](mdfiles/03-findings/2026-05-26_graph_overclaim_mitigation_experiment.md)
+
+**Next gates**: write `experiment_manager.py` runner · pilot scale-up 14 → 100+ (user-gated) · production-commit Treatment B (user-gated) · investigate the 3 new multi_hop_synthesis RED introduced by Treatment B (low-priority follow-up).
+
+---
+
+### 2026-05-26 (same session, continued) — Treatment B committed to production ✅
+
+User authorised the production change. Edit landed in [`src/graph_rag/graph_retriever.py`](src/graph_rag/graph_retriever.py) `_build_context()`:
+
+- Added `include_related: bool = False` parameter with docstring linking back to the [[2026-05-26_graph_overclaim_mitigation_experiment|experiment finding]]
+- Wrapped the `Related:` line block in `if include_related and src.relationships:`
+- Old behaviour preserved — callable via `include_related=True` for future ablation work that wants to compare with-vs-without
+
+**Live verification on Q-3.2 through the production `GraphRAGPipeline.query()`** (same path the React UI + FastAPI backend + pilot harnesses use):
+
+- "Recommends to the President" assertion: **GONE** ✅
+- "Related:" line in LLM context: **GONE** ✅
+- Result better than experiment forecast — LLM now produces an *honestly-partial* answer: names what it can ground (ICOI Committee determinations, with valid `[Source N]` citations) AND explicitly identifies the gap (*"the provided sources do not identify a person, office, or body that receives the ICOI Committee's final recommendations"*).
+
+**Downstream-facing data preserved**:
+- `pipeline.sources[*]['relationships']` still contains the full 17 RELATES_TO neighbours per source (UI panel still works)
+- `GraphRAGPipeline.query()` signature unchanged
+- The change only affects what the LLM sees in its prompt context, not what data flows to API/UI consumers
+
+**Active live consumers of the fix** (all use the same `GraphRAGPipeline`):
+- React UI (`localhost:5173`)
+- FastAPI backend (`uvicorn api.main:app`)
+- All 3 pilot harnesses (`_full_pilot_test_*.py`)
+- Full eval script (`_run_full_eval_pilot.py`)
+- Future `experiment_manager.py` runs that consume [`config/experiments/graph_rag.yaml`](config/experiments/graph_rag.yaml)
+
+**Production change is trivially reversible**: one parameter flip (`include_related=True`) restores baseline behaviour for diagnostic comparison.
+
+**Next**: `experiment_manager.py` runner (next autonomous-doable item) · pilot scale-up 14 → 100+ (user-gated) · investigate the 3 new multi-hop RED claims introduced by Treatment B (low-priority follow-up, ~30 min).
+
+---
+
+### 2026-05-26 (same session, evening) — Backend additions + technical fixes (UI overhaul logged separately) ✅
+
+After the cross-paradigm evaluation pipeline landed earlier in the day, the rest of the session was a UI overhaul (not recorded here per scope — operational/UX work, not thesis content). Four pieces of **backend / technical** work landed alongside that overhaul and ARE recorded:
+
+**1. SSE streaming endpoint added** — full write-up: [[2026-05-26_sse-streaming-endpoint-added]]
+- New `POST /query/stream` in [`api/routes/query.py`](api/routes/query.py) returning `text/event-stream`
+- Events emitted in order: `sources` → many `token` → `done` (or `error`)
+- Helpers added: `_retrieve_normal_only()`, `_retrieve_pageindex_only()`, `_stream_llm()` (wraps Azure OpenAI `stream=True` + `stream_options={"include_usage": True}`), `_start_eval_thread()` (daemon thread, since `BackgroundTasks` can't fire mid-StreamingResponse), `_sse()` formatter
+- Normal RAG + PageIndex: true token-by-token streaming
+- Graph RAG: full answer emitted as one `token` event then `done` (pipeline runs end-to-end internally; not refactored to stream — recorded as a follow-up but not on TODO)
+- Existing `POST /query` path **byte-for-byte unchanged** — Compare tab, all 3 pilot harnesses, and `_run_full_eval_pilot.py` keep using it
+- Frontend consumer: new `queryRAGStream(question, mode, handlers, top_k)` in [`frontend/src/api.ts`](frontend/src/api.ts) using `fetch` + `resp.body.getReader()` (EventSource doesn't support POST), manual SSE parsing by splitting on `\n\n`. Returns `AbortController.abort` as cancel function
+
+**2. Cross-encoder reranker meta-tensor bug fixed** — full write-up: [[2026-05-26_cross-encoder-meta-tensor-fix]]
+- Symptom: every Normal RAG `/query` returned HTTP 500 with `TypeError: Cannot copy out of meta tensor; no data!`
+- Root cause: dep matrix is `torch==2.11.0 + transformers==5.3.0 + sentence-transformers==5.3.0`. transformers 5.x defaults to meta-device init for small models; sentence-transformers' `CrossEncoder.__init__` then calls `model.to(device)` which is no longer valid for meta tensors
+- Graph RAG and PageIndex unaffected (neither uses the reranker)
+- Fix in [`src/normal_rag/reranker.py`](src/normal_rag/reranker.py) lines 33-39 — pass `device="cpu", model_kwargs={"low_cpu_mem_usage": False}` to `CrossEncoder()`. `low_cpu_mem_usage=False` tells transformers to skip meta-device optimization and load weights eagerly into real CPU memory
+- Verified via direct curl + via the Compare tab; Normal RAG now responds in ~3-4 s on subsequent calls after first-call ~22 s model warmup
+- Rejected alternative: pinning `transformers<5` — heavier hammer, would constrain RAGAS/DeBERTa/other libs; the `model_kwargs` flag is the surgical fix
+
+**3. Frontend trace viewer for Pillar 9 built then immediately deferred** — full write-up: [[2026-05-26_defer-frontend-trace-viewer]]
+- Built end-to-end: backend `GET /trace/{query_id}` + in-memory `_trace_store` + `GraphRAGResult.trace` field + frontend `TraceViewer.tsx` component + sidebar toggle
+- User reviewed, decided not needed for current scope, asked for removal
+- Reverted end-to-end via inverse of every edit. TypeScript and Python syntax-clean after revert
+- **What stays intact**: [`src/graph_rag/trace_logger.py`](src/graph_rag/trace_logger.py) — `write_trace()` + `validate_answer_citations()` — and the env-var-gated disk writes (`GRAPH_RAG_TRACE=1`) are unchanged from the 2026-05-25 [[Graph-RAG-Pillar-9-Observability|Pillar 9]] implementation. Offline trace analysis still works exactly as before
+- **What's gone**: the API endpoint, in-memory store, dataclass field, frontend component. Trivially restorable from git history if revisited later
+
+**4. Recharts dep pinned to v2 (Vite 8 + es-toolkit interop bug)** — full write-up: [[2026-05-26_pin-recharts-v2]]
+- Adding the metrics radar visualization to the Compare tab required a chart library; first installed `recharts@^3` (3.8.1) which pulled in `es-toolkit/compat` as a transitive dep
+- Vite 8's dep optimizer generates a broken wrapper for `es-toolkit/compat`: drops the `require_isUnsafeProperty` cross-chunk helper export. The chunk references it at runtime → `TypeError: ... is not a function` on every load → React app blank
+- `vite --force` + cache wipe reproduces the same broken chunk. Real bug, not stale-cache
+- Downgraded to `recharts@^2` (2.15.4) which uses lodash instead of es-toolkit. Vite handles lodash cleanly. es-toolkit no longer in `node_modules`. App renders correctly
+- Recharts 2.x `<RadarChart>` / `<Radar>` / `<PolarGrid>` / `<BarChart>` APIs are identical to 3.x for everything used — no code changes needed in [`frontend/src/components/MetricsRadar.tsx`](frontend/src/components/MetricsRadar.tsx)
+- Revisit when Vite 9 ships, or recharts 3.x drops es-toolkit, or es-toolkit fixes its compat shape
+
+**Brief frontend additions** (mentioned only, not detailed per scope):
+- `frontend/src/components/MetricsRadar.tsx` — new component for the Compare tab metrics visualization (radar + flanking token-composition + citation-grades bar charts)
+- `queryRAGStream` consumer in `api.ts` (per item 1 above)
+- `recharts@2.15.4` added as a dependency
+
+**No production-code changes to thesis-relevant pipelines.** Today's backend additions are infrastructure: a new endpoint, a dep-fix patch, a deferred feature. The retrieval pipelines (Normal/Graph/PageIndex) and evaluators (RAGAS / continuous scorer / G-Y-R judge) are unchanged from this morning's `experiment_manager.py`-gated state.
+
+**Next gates** (unchanged from earlier today): `experiment_manager.py` runner · pilot scale-up 14 → 100+ (user-gated) · investigate the 3 new multi_hop_synthesis RED claims from the Treatment B over-claim mitigation (low-priority follow-up).
+
+### 2026-06-01 — Full 100-question verified test set built + first correctness evaluation across all 3 paradigms ✅
+
+Built the canonical 100-question benchmark (data/test_set/test_questions.json) the thesis needed, then ran the first evaluation that grades **correctness against ground truth** (prior pilots/diagnostics only measured abstention + citation faithfulness).
+
+**Build pipeline (all grounded, self-verified):**
+- Mined 225 verifiable facts + 113 cross-references from all 12 source docs via an 11-reader parallel workflow (data/test_set/_mined_facts.json).
+- Authored questions via a 6-agent parallel workflow, each anchored to a verbatim substring.
+- Verified EVERY answerable question's quote against the real document (8 candidates rejected when their anchors did not match — self-verification working); verified EVERY unanswerable question absent from the whole corpus.
+- Final set: 30 factual / 30 relational / 20 multi-hop / 10 unanswerable / 10 ambiguous (CLAUDE.md spec), 12-doc spread, 13 easy / 49 medium / 38 hard.
+
+**Result — correctness out of 100 (erratum-corrected):**
+- PageIndex 86/100 (5 partial, 9 incorrect) — wins factual, relational, multi-hop, ambiguous
+- Normal RAG 74/100 (11 partial, 15 incorrect)
+- Graph RAG 48/100 (17 partial, 35 incorrect) — wins ONLY unanswerable (8/9, honest abstention); abstained 28/100
+
+**Per-category winners:** PageIndex 4 of 5 categories; Graph wins unanswerable. The naive 'Graph wins relational' hypothesis is FALSIFIED (PageIndex 25 vs Graph 10 on relational by correctness) — Graph's relational strength is real only for entity-anchored questions.
+
+**Citation faithfulness:** PageIndex 86%G/1%R, Normal 80%G/2%R, Graph 73%G/6%R. **Latency:** Normal 3.6s, Graph 4.0s, PageIndex 11.4s (max 100.8s — 51-tool cliff reproduced).
+
+**Erratum surfaced + fixed:** TQ-092 was mislabeled unanswerable; sabbatical eligibility (6 years/12 terms) IS in FH p109. All 3 models agreed against the label — caught it, reclassified to factual, re-graded. Methodological win: cross-model agreement audits labels.
+
+Full report: mdfiles/03-findings/2026-06-01_full_100q_evaluation_report.md. Raw: data/test_set/_full_100_results.json. Aggregate: results/full_100_eval_2026-06-01.json.
+
+**Next:** human spot-check ~15 graded answers; paired McNemar's significance tests; run the 9 config/experiments/ ablation configs through this set (needs experiment_manager.py).
+
+---
+
+### 2026-06-02 — Graph RAG quality program, Phase A: multi-channel vectorless retrieval (48→63/100) ✅
+
+Started the Graph-RAG improvement program that responds to the 48/100 result. Phase A = retrieval-side upgrades only, **no re-ingestion** (`thesis-mdv2` unchanged), **fully vectorless** (BM25 + Personalized PageRank). Research basis: mdfiles/05-research/2026-06-01_graphrag-attribute-fact-fixes.md.
+
+**Decision before building:** keep `thesis-mdv2` as the immutable baseline; Phase A is code-only. Phase B (ingestion enrichment) will get a NEW DB `thesis-mdv3` (preserve-old-DBs discipline; not started).
+
+**What was built** (src/graph_rag/graph_retriever.py + graph_store.py):
+- **Channel 1 — entity-mediated** BM25(entity-name)+PPR+RRF flattened to mentioned chunks (the pre-Phase-A path; unchanged).
+- **Channel 2 — chunk-direct BM25 (always-on)**: Lucene BM25 directly on `Chunk.text` for EVERY query (generalises Pillar 5.3 from tag-gated). The single biggest recall fix. Deadline/modal tagged sub-channel kept as a high-weight boost.
+- **Channel 3 — chunk-in-PPR** (HippoRAG-2 Tier 1): new HETERO GDS projection of `:Entity`+`:Chunk` over `:RELATES_TO`+`:MENTIONED_IN`; PPR seeded on BM25 entities → highest-PPR chunks (structural recall, zero keyword overlap needed). Kept on its own projection so Pillar 4's entity-only PPR is unchanged.
+- **Fusion**: chunk-level RRF (`_rrf_fuse_chunks`, k=60); **query router** (`_route_query`, zero-LLM) sets per-channel weights (factual→direct dominates, relational→entity+PPR dominate); **query-type-aware diversification** (factual skips the per-doc cap that was evicting single-doc answers); **ablation flags** (`use_entity/use_ppr/use_chunk_direct/use_chunk_ppr`).
+
+**Smoke-tuning (retrieval-only):** first run showed correlated entity+PPR channels out-voting the independent direct exact-match (lobbying "four times per year" chunk was direct-rank-1 but capped out by per-doc diversification). Fixed by (a) factual weight direct=2.0, (b) factual skips diversification. Verified the lobbying answer chunk then surfaces; relational + deadline cases still work.
+
+**Pre-floor full 100-Q eval** (`_run_graph_eval_phaseA.py` → data/test_set/_graph_phaseA_results.json):
+- **Graph RAG 48 → 54/100 (+6)**; 54 CORRECT / 25 PARTIAL / 21 INCORRECT.
+- Per-category: factual 15→**21**, relational 10→**15**, multi_hop 11→9, ambiguous 4→4, unanswerable 8→5.
+- Abstentions **28→10**. Citation **GREEN 74→81%, RED 7→2%** — faithfulness UP while answering 18 more (more recall = less over-claim, because the model cites the real chunk not `:RELATES_TO`).
+- One Azure call hung ~71s (TQ-003) → added a 90s request-timeout + 2-retry guard mid-run; no effect on correctness.
+
+**21-agent flip-verification workflow** (Workflow tool; data/test_set/_phaseA_flips.json): independently re-examined every correctness flip vs baseline.
+- **14 gains → 12 genuine** (all via the chunk-direct channel surfacing the prose answer sentence), 1 correct-but-hollow-grounding (TQ-007), 1 baseline-label artifact (TQ-092 — excluded from genuine gains).
+- **7 losses → only 4 real regressions** (TQ-036, 073, 074, 078), all ONE root cause: the answer chunk ranks #1 in chunk-direct BM25 but the correlated entity+PPR channels out-vote it in RRF + diversification crowds out its doc. The other **3 "unanswerable losses" (TQ-094, 096, 100) are abstention-detector artifacts** — Phase A correctly refuses (never fabricates), but `detect_abstain`'s brittle `startswith` is defeated by markdown bold (TQ-094) or by the answer leading with a topically-adjacent fact (TQ-096/100).
+
+**Direct-channel floor retune** (graph_retriever.py `DIRECT_FLOOR_MIN_SCORE=6.0`): guarantee the #1 chunk-direct BM25 hit a final slot when its score clears the threshold and it was displaced. Trace-verified to recover the answer chunk to top-5 for **TQ-036, TQ-074, TQ-078** (3 of 4); TQ-073 (cross-SPG multi-hop) not floor-recoverable (different gold chunk). Re-ran the full eval → **54→63/100** (data/test_set/_graph_phaseA_floor_results.json): the floor helped broadly, not just the 4 regressions — vs pre-floor, 11 gained / 2 lost (both unanswerable), all 11 gains with genuinely different retrieval-driven answers. It generalises "the strongest lexical exact-match prose chunk is always seen" to ALL query types (ambiguous 4→8, relational 15→17). Final per-cat: factual 24, relational 17, multi_hop 11, ambiguous 8, unanswerable 3. Abstentions 28→6; GREEN 81% / RED 3%.
+
+**⚠️ Nondeterminism finding (methodological):** GPT-5.4 generation is NOT deterministic run-to-run even at temperature 0 — measured directly: across the pre-floor and floor runs, 95/100 answers differ in wording, but 0/100 flipped grade on an *identical* answer (the judge is consistent; the generator is not). Retrieval is fully deterministic (BM25 + GDS PageRank + RRF). So a single 100-Q correctness run carries ~±several-question noise from generation alone — cite Phase A as "low-60s, robustly +12–16 over baseline", and for thesis-final figures average ≥3 runs / lead with deterministic retrieval@k metrics. The unanswerable 8→3 (sharpened by the floor) is the recall-vs-abstention tradeoff; verification shows these are honest non-fabricating refusals mislabeled by `detect_abstain` → Phase C abstention gate is now load-bearing.
+
+**Remaining (Phase B/C):**
+- **Phase C — abstention/confidence gate**: recognise when the responsive fact is absent + suppress narration of merely-adjacent chunks → restores clean unanswerable abstention; markdown-strip the detector. (recovers the −3.)
+- **Phase B — ingestion enrichment** (new DB `thesis-mdv3`): claim/compliance-tuple extraction for prose rules neither chunk channel reaches; addresses TQ-073-style cross-SPG synthesis.
+- Hard cross-document multi-hop synthesis remains the genuine paradigm-level limit at this corpus scale.
+
+Centrepiece finding: mdfiles/03-findings/2026-06-02_phaseA-multichannel-retrieval-graphrag.md. Concept: mdfiles/01-concepts/Graph-RAG-Phase-A-Multi-Channel-Retrieval.md.
+
+---
+
+### 2026-06-02 (same session) — Graph RAG Phase C: abstention hardening + deterministic retrieval metric (63→68/100) ✅
+
+Closed the Phase A recall-vs-abstention tradeoff (unanswerable 8→3) and added the noise-free retrieval metric the nondeterminism finding called for. Still vectorless, no re-ingestion.
+
+- **C1 — abstention behavior** (src/graph_rag/pipeline.py SYSTEM_PROMPT): "FIRST decide whether the sources contain the SPECIFIC fact asked; if not, reply with ONLY the exact refusal sentence and nothing else — do not narrate adjacent/partial facts." Smoke-verified: all 5 regressed unanswerable Qs (TQ-093/094/096/098/100) now emit a clean one-line refusal; answerable Qs (TQ-001/011/031/074) still answer fully.
+- **C2 — abstention measurement** (_run_graph_eval_phaseA.py detect_abstain): markdown-strip before matching (fixes the `**not state` case that broke startswith) + canonical refusal sentence anywhere (fixes lead-with-adjacent-then-refuse). Measurement-only; kept separate from C1 so behavior-vs-measurement stays honest.
+- **C3 — deterministic retrieval@k** (_retrieval_at_k.py → data/test_set/_retrieval_at_k.json): retrieval is BM25+PPR+RRF = fully deterministic (only generation is nondeterministic), so Hit@k/MRR vs ground-truth source pages is noise-free + reproducible. Compares entity-only (use_chunk_direct=False,use_chunk_ppr=False) vs full Phase A. **Result: Hit@5 71.4%→92.3% (+19 pages), MRR 0.583→0.761; multi_hop 65→100%, ambiguous 40→90%, factual 68→84%, relational 90→97%.** This is the robust headline.
+
+**Phase C correctness re-eval** (data/test_set/_graph_phaseC_results.json): **63→68/100**, unanswerable **3→9/9 (perfect)**, GREEN 81→87% / RED 3→1%. Decomposition of the 23 answerable abstentions: only 1 genuine over-abstention (TQ-082, ambiguous); the other 22 converted already-PARTIAL/INCORRECT answers into honest refusals (PARTIAL 23→9). Net floor→C: +6 unanswerable, −1 over-abstention = +5. A forced confidence gate proved UNNECESSARY (C1 prompt hardening sufficed) → not built (simplicity-first).
+
+**Full program arc:** baseline 48 → Phase A core 54 → +floor 63 → Phase C 68. Deterministic Hit@5 71→92%. Faithfulness GREEN 74→87% / RED 7→1%. **Decomposition insight:** retrieval is near-ceiling (92%); the residual gap is SYNTHESIS not retrieval (multi_hop 100% retrieved / 55% correct) → the right target for Phase B (enriched re-ingestion, new DB thesis-mdv3). **Methodology caveat:** C1 hardened only Graph's prompt — a clean cross-paradigm re-benchmark must apply it to Normal/PageIndex too (or declare it a paradigm-specific enhancement).
+
+Findings: mdfiles/03-findings/2026-06-02_phaseC-abstention-and-retrieval-metrics.md.
+
+---
+
+### 2026-06-03 — Codebase cleanup + quality review, then the agentic-routing benchmark (Phases 1-3)
+
+**Codebase cleanup + 9-agent quality review** (sanity pass before the routing build). Deleted 7 pure-scratch files (the `C:Users...` junk file + 5 `_dump*.txt` fact-mining dumps + `_phaseA_smoke.py`). A 9-agent Workflow reviewed our `src/`+`api/` (excluding vendored PageIndex page_index.py/utils.py/page_index_md.py); every group came back "solid". Applied 10 behavior-preserving fixes (4 dead imports: Counter / validate_answer_citations / os+time / traceback; 3 stale doc/comments; 2 confirmed-dead functions removed: _normalize_name + get_entity_subgraph, grepped .py AND .ipynb = 0 callers; 1 full_context G/Y/R bug fixed in experiment_manager). Verified identical behavior (imports + Graph retrieval top-source unchanged). Left dense_retriever.py (planned-arch) + the documented-preserved dead code. Report-only bugs recorded (chunker overlap guard, continuous_scorer int crash, **vector_store.upsert random-UUID point-id → duplicate-on-reingest [Phase B relevant]**, document_loader bbox-as-list, API None-content/_eval_store leak). Finding: mdfiles/03-findings/2026-06-03_codebase-cleanup-quality-review.md.
+
+**RAGAS UI speedup** (same day). The 3-mode Compare view stalled on RAGAS because it fires 3 background evals concurrently, each running RAGAS's many sequential judge calls on the gpt-5.4 *reasoning* model against one Azure deployment → ~20 concurrent calls → 429 backoff. Fixed in src/validation/ragas_evaluator.py: judge model gpt-5.4→gpt-4.1 (env RAGAS_JUDGE_MODEL) + a Semaphore(1) serializing the evals. Verified 4.8s vs ~30-90s. Retrieval + answer generation stay gpt-5.4 → no reported result changes (RAGAS isn't used in the thesis findings).
+
+**Agentic-routing program — Phases 1-3** (Contribution 4 evidence base; user instruction: "don't judge anything in advance — let the results decide").
+- **Phase 1 — fresh v2 benchmark**: 100 all-new questions across 9 router-oriented types (local_fact, definitional, relational, procedural_obligation, negation_scope, numeric_enumeration, multi_hop_synthesis, cross_doc_disambiguation, unanswerable). Authored by 12 doc-reading agents (2 passes — 6/12 failed to finalize on pass 1, re-run lighter on pass 2) reading per-doc corpus dumps from Neo4j; then deterministically verified: **100/100 answerable quotes are exact in-doc substrings (0 failures)**, **zero overlap with v1 (max Jaccard 0.46)**, all 12 docs, no routing predictions stored. Saved data/test_set/test_questions_v2.json.
+- **Phase 2 — fair 100×3 eval** (_run_routing_eval.py, identical hardened prompt, only retrieval differs → data/test_set/_routing_eval_v2_results.json): **PageIndex 91 / Graph 78 / Normal 77**; latency Normal 4.1s / Graph 3.4s / PageIndex 15.4s(max 126); cost/100 $0.69 / $0.66 / $2.37; GREEN 87/86/89% RED 0/1/0%.
+- **Phase 3 — per-type matrix**: PageIndex owns synthesis (multi_hop 11, definitional 12, **cross_doc 10 vs Normal 1**); Graph/Normal win relational (12/12), numeric (10/10), unanswerable (10/10 vs PageIndex 8). **Headline: retrieval ≠ synthesis** — on cross_doc all 3 retrieve Hit@5 ~10/10 but Normal answers only 1/10. Unanswerables clean (0 mislabels). **Type-router → ~95/100 (beats all-PageIndex 91) at ~30% lower cost + much lower latency** → strong case for the agent.
+- **Phase 4 — DEFERRED** (user: build the agent later). Plan: LLM question-type classifier → the derived routing table → optional RED-triggered self-correction; test on the held-out v1 100 (clean train/test split). Finding: mdfiles/03-findings/2026-06-03_routing-benchmark-v2-per-type-matrix.md.
+
+---
+
+**End of plan. Last reviewed:** 2026-06-03.

@@ -5,6 +5,19 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>frontend</title>
+    <script>
+      // Sync data-theme before React mounts so body background is correct
+      // on first paint (no light/dark flash on refresh).
+      (function () {
+        try {
+          var stored = localStorage.getItem("thesis-rag-theme");
+          var mode = (stored === "light" || stored === "dark") ? stored : "dark";
+          document.documentElement.setAttribute("data-theme", mode);
+        } catch (_) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

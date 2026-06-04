@@ -1,0 +1,59 @@
+experiment:
+  id: graph_rag
+  name: "Graph RAG — four-pillar vectorless stack"
+  description: |
+    The full Graph RAG paradigm as implemented 2026-05-25 — fully vectorless.
+    Pillar 1 (Lucene BM25 on Entity.name + Chunk.text), Pillar 1.5 (acronym-
+    aware keyword extraction), Pillar 4 (Personalized PageRank seeded on
+    BM25 top-5, fused with BM25 ranks via RRF k=60), Pillar 5.2/5.3
+    (chunk regex-tagging + question-class chunk-direct retrieval).
+    See mdfiles/03-findings/2026-05-25_pillar-1-bm25-implemented-verified.md
+    for the centrepiece write-up.
+
+mode: graph
+
+graph_rag:
+  use_bm25: true                  # Pillar 1
+  use_acronym_keywords: true      # Pillar 1.5
+  use_ppr: true                   # Pillar 4
+  ppr_seed_count: 5               # top-N BM25 entities used as PPR seeds
+  ppr_damping_factor: 0.85
+  ppr_max_iterations: 20
+  use_chunk_direct: true          # Pillar 5.3
+  rrf_k: 60                       # BM25 + PPR rank fusion constant
+  diversify_max_per_doc_pct: 0.6  # count-based per-doc cap (Pillar 2 reverted)
+  top_k: 5
+
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - citation_precision
+    - citation_recall
+    - green_rate
+    - yellow_rate
+    - red_rate
+    - continuous_faithfulness_mean
+    - latency_ms                  # per-pillar breakdown via Pillar 9 trace
+    - tokens_prompt
+    - tokens_completion
+    - abstention_rate
+    - pillar_attribution          # which pillar surfaced the winning entity (from trace)
+
+notes: |
+  Maps to CLAUDE.md ablation experiment #7.
+  Predicted winners (validated on 14-question pilot 2026-05-25):
+    - relational         (e.g. Q-3.2 "Which committee makes ICOI recs?")  → PPR (Pillar 4)
+    - cross_doc_disambiguation (Q-5.1, Q-5.2)                              → BM25 IDF (Pillar 1)
+    - local_fact with body-text rule (Q-1.1 "within 24 hours")             → chunk-direct (Pillar 5.3)
+  Pilot result: 11/14 answered, 2/2 unanswerable correctly refused,
+  0 unexpected abstentions.
+
+  When running this experiment with the trace logger enabled
+  (GRAPH_RAG_TRACE=1), each per-query JSON in logs/graph_rag/ contains
+  the per-pillar attribution data that feeds the `pillar_attribution`
+  metric — answers *which pillar earned each win*.
+
+  Score-mass diversification (Pillar 2) explicitly disabled — was tested,
+  regressed at 12-doc scale, reverted. Re-enable at ≥ 100-doc scale.
+  See [[2026-05-25_pillar-1-bm25-implemented-verified]] §"Pillar 2 attempt".

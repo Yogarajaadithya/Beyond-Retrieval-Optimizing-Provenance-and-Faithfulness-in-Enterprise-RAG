@@ -1,0 +1,97 @@
+### DOCUMENT: Acceptable Use Policy — Responsible Use of Information Resources SPG 601.07
+### 12 chunks
+
+[page 1 | III. Scope]
+This policy applies to all members of the University of Michigan community and users of its information technology resources and services whether located at the university or elsewhere. Members of the university community who use personally owned devices (including those for which a university subsidy is received) to access U-M IT resources must abide by this policy while using such devices.
+This policy is platform and device neutral. It applies to all university-owned or contracted-for information, as well as electronic and digital resources, whether individually controlled, shared, stand-alone, cloud-based, or networked.
+Users are solely responsible for their personal use of U-M information resources as well as the content of their personal communications. For faculty and staff members, such personal use must not interfere with the employee's obligation to carry out job-related responsibilities in a timely, effective, and appropriate manner.
+Individual units across U-M serve diverse
+
+[page 1 | I. Overview]
+U-M information technology resources are primarily provided for university-related purposes and should be used in a manner consistent with the university's academic, teaching, learning, research, clinical, campus life, public service, and administrative missions. The continuing ability to use these resources is contingent upon their appropriate and responsible use. Members of the university community are expected to be good stewards of the university's information resources and data, and use them in a safe, responsible, ethical, and legal manner.
+This policy is consistent with, and in addition to, relevant federal and state law and other university policies (see Related Policies). In addition, generally applicable laws, regulations, and university policies that deal with appropriate conduct apply equally to the use of university computing resources, including, but not limited to those dealing with discrimination, harassment, sexual harassment, and violence.
+
+[page 1 | IV. User Responsibilities]
+The University of Michigan aspires to a high standard of digital citizenship for all its members. Members of the university community agree to abide by the following norms of behavior with regard to technology use:
+A. Comply with Applicable Laws, Regulations, and U-M Policies
+Comply with all federal, State of Michigan, and other applicable laws, regulations, contracts-including university or third party copyright, patents, trademarks, software license agreements, and university policies regarding electronic communications, protection of institutional data, and operation of information technology resources.
+B. Respect the Intended Usage of Resources
+C. Respect the Shared Nature of Resources
+While U-M makes every effort to accommodate the increased demands for anytime-anywhere IT resources, users should understand that these resources are finite and should:
+D. Respect the Rights and Privacy of Other Users
+U-M is committed to respecting the privacy of individuals and will safeguard inform
+
+[page 1 | Responsible Use of Information Resources 601.07]
+Applies to: All Faculty, Staff, Students, Affiliates, and Alumni
+
+[page 1 | II. Purpose]
+The rights to freedom of thought, inquiry and expression, as defined in Freedom of Speech and Artistic Expression (SPG 601.01) (
+), are paramount values of the university community. The university's commitment to the principles of open expression extends to and includes the Internet and information technology environments. In general, the University cannot and does not wish to be the arbiter of the contents of electronic communications. Neither can the University always protect users from receiving electronic messages they might find offensive.
+It is the policy of the university to maintain access to local, national, and global sources of information and to facilitate an open culture that encourages vigorous exchange of ideas, including ideas that may be controversial or contain content that may be perceived by some as offensive. In general, no conditions or restrictions should be imposed upon access to and use of information technologies more stringent than limits that have been deeme
+
+[page 1 | II. Purpose]
+at may be perceived by some as offensive. In general, no conditions or restrictions should be imposed upon access to and use of information technologies more stringent than limits that have been deemed acceptable for the use of traditional channels of communication.
+
+[page 1 | IV. User Responsibilities]
+users should understand that these resources are finite and should:
+D. Respect the Rights and Privacy of Other Users
+U-M is committed to respecting the privacy of individuals and will safeguard information about individuals subject to limitations imposed by federal and state law and other provisions described in Privacy and the Need to Monitor and Access Records (SPG 601.11) (
+). Members of the university community have a reasonable expectation of privacy in both their institutional roles and personal lives; in turn, they should:
+E. Safeguard the University's Information Technology Resources
+The university employs numerous measures to protect the security and integrity of its information resources and networks but cannot solely prevent unauthorized access or compromised accounts.
+Users are responsible for following published security guidance to ensure that all their devices that access U-M IT resources are adequately protected.
+All users of U-M information technology resources must pr
+
+[page 1 | III. Scope]
+such personal use must not interfere with the employee's obligation to carry out job-related responsibilities in a timely, effective, and appropriate manner.
+Individual units across U-M serve diverse purposes and constituencies and may define additional conditions, restrictions, or guidelines directed at their specific community so long as they are consistent with this policy and do not lower the requirements established by this SPG.
+
+[page 1 | IV. User Responsibilities]
+responsible for following published security guidance to ensure that all their devices that access U-M IT resources are adequately protected.
+All users of U-M information technology resources must promptly report all information security incidents, as defined in Information Security Incident Reporting Policy (SPG 601.25) (
+).
+
+[page 2 | V. Violations and Sanctions]
+Misuse or abuse of U-M information resources should be reported to the IT User Advocate (
+) or the U-M Compliance Hotline (
+), which allows for anonymous reporting.
+Violations of this policy may result in disciplinary action up to and including suspension or revocation of computer accounts and access to networks, non-reappointment, discharge, dismissal, and/or legal action. Discipline (SPG 201.12) (
+) provides for staff member disciplinary procedures and sanctions. Violations of this policy by faculty may result in appropriate sanction or disciplinary action consistent with applicable university procedures. If dismissal or demotion of qualified faculty is proposed, the matter will be addressed in accordance with the procedures set forth in Regents Bylaw 5.09. The Statement of Student Rights and Responsibilities and the Policy on Sexual Misconduct by Students (
+) provide for student disciplinary procedures and sanctions. In addition to U-M disciplinary actions, individuals may be person
+
+[page 2 | V. Violations and Sanctions]
+s and Responsibilities and the Policy on Sexual Misconduct by Students (
+) provide for student disciplinary procedures and sanctions. In addition to U-M disciplinary actions, individuals may be personally subject to criminal or civil prosecution and sanctions if they engage in unlawful behavior related to applicable federal and state laws.
+Printable PDF of SPG 601.07 (
+)
+Printable PDF of SPG 601.07, Responsible Use of Information Resources (
+)
+Next Review Date:
+June 30, 2021
+Related Policies:
+Discipline (/policy/201.12)
+Discrimination and Harassment (/policy/201.89-1)
+Electronic Access to Potentially Offensive Materials (/policy/601.16)
+Freedom of Speech and Artistic Expression (/policy/601.01)
+Identity Misrepresentation (/policy/601.19)
+Policy on Minors Involved in University-Sponsored Programs or Programs Held in University Facilities (/policy/601.34)
+Security of Personally Owned Devices That Access or Maintain Sensitive Institutional Data (/policy/601.33)
+Sexual Harassment (/policy/
+
+[page 2 | V. Violations and Sanctions]
+ograms or Programs Held in University Facilities (/policy/601.34)
+Security of Personally Owned Devices That Access or Maintain Sensitive Institutional Data (/policy/601.33)
+Sexual Harassment (/policy/201.89-0)
+Tech Tools: Cell Phones and Portable Electronic Resources (/policy/514.04)
+Violence in the University Community (/policy/601.18)
+Related Links:
+Statement of Student Rights and Responsibilities (
+)
+Student Sexual Misconduct Policy (
+)
+Sensitive Regulated Data: Permitted and Restricted Uses (DS-06) (
+)
+Information Technology Policies and Standards (
+)
+Hard copies of this document are considered uncontrolled. If you have a printed version, please refer to the University SPG website (spg.umich.edu) for the official, most recent version.
+© 2018 The Regents of the University of Michigan

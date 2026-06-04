@@ -11,6 +11,7 @@ Uses Azure OpenAI (GPT-5.4) as the judge LLM via LlamaIndex wrapper.
 
 import os
 import concurrent.futures
+import threading
 from typing import Any
 from dotenv import load_dotenv
 
@@ -29,8 +30,15 @@ from datasets import Dataset
 
 
 # ── Build LlamaIndex clients pointing at Azure ────────────────────────────────
+# RAGAS judge model: use a FAST non-reasoning model (gpt-4.1), NOT the system's
+# gpt-5.4 generator. RAGAS makes many sequential judge calls per metric; on a
+# reasoning model each is 5-15s, so one eval takes 30-90s and three colliding
+# (Compare view) saturate the deployment's rate limit. gpt-4.1 cuts each call to
+# ~1-2s. This only affects the RAGAS *metric* — retrieval + answer generation
+# stay on AZURE_OPENAI_DEPLOYMENT_NAME (gpt-5.4), so no reported result changes.
+# Override via RAGAS_JUDGE_MODEL if needed.
 _llm = LlamaAzureOpenAI(
-    engine=os.getenv("AZURE_OPENAI_DEPLOYMENT_NAME", "gpt-5.4"),
+    engine=os.getenv("RAGAS_JUDGE_MODEL", "gpt-4.1"),
     azure_endpoint=os.getenv("AZURE_OPENAI_API_BASE", ""),
     api_key=os.getenv("AZURE_OPENAI_API_KEY", ""),
     api_version=os.getenv("AZURE_OPENAI_API_VERSION", ""),
@@ -55,6 +63,12 @@ METRICS_WITH_GT = [faithfulness, answer_relevancy, context_precision]
 
 
 _RAGAS_TIMEOUT_SECONDS = int(os.getenv("RAGAS_TIMEOUT_SECONDS", "120"))
+
+# Serialize RAGAS evals so the three Compare-view requests don't fire ~20
+# concurrent judge calls at the same Azure deployment (which triggers 429
+# rate-limit backoff and makes all three stall). With a fast judge model each
+# eval is short, so they populate one-after-another instead of colliding.
+_RAGAS_LOCK = threading.Semaphore(1)
 
 
 def _run_ragas(
@@ -122,18 +136,19 @@ def evaluate_answer(
         Dict with keys: faithfulness, answer_relevancy, and optionally context_precision.
         Values are floats in [0, 1]. Returns 0.0 on timeout or error.
     """
-    try:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
-            future = executor.submit(_run_ragas, question, answer, contexts, ground_truth)
-            return future.result(timeout=timeout)
+    with _RAGAS_LOCK:   # one RAGAS eval at a time — avoids concurrent-Compare rate-limit collision
+        try:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
+                future = executor.submit(_run_ragas, question, answer, contexts, ground_truth)
+                return future.result(timeout=timeout)
 
-    except concurrent.futures.TimeoutError:
-        print(f"  [RAGAS TIMEOUT] Evaluation exceeded {timeout}s — returning 0.0 scores.")
-        return {"faithfulness": 0.0, "answer_relevancy": 0.0}
+        except concurrent.futures.TimeoutError:
+            print(f"  [RAGAS TIMEOUT] Evaluation exceeded {timeout}s — returning 0.0 scores.")
+            return {"faithfulness": 0.0, "answer_relevancy": 0.0}
 
-    except Exception as e:
-        print(f"  [RAGAS ERROR] {e}")
-        return {"faithfulness": 0.0, "answer_relevancy": 0.0}
+        except Exception as e:
+            print(f"  [RAGAS ERROR] {e}")
+            return {"faithfulness": 0.0, "answer_relevancy": 0.0}
 
 
 def format_ragas_scores(scores: dict[str, float]) -> str:
@@ -141,7 +156,7 @@ def format_ragas_scores(scores: dict[str, float]) -> str:
     Pretty-print RAGAS scores for CLI display.
 
     Example output:
-        📊 RAGAS Scores
+        [RAGAS Scores]
            Faithfulness      : 0.875
            Answer Relevancy  : 0.920
            Context Precision : 0.750

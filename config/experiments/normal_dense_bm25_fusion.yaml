@@ -1,0 +1,41 @@
+experiment:
+  id: normal_dense_bm25_fusion
+  name: "Normal RAG — dense + BM25 + Reciprocal Rank Fusion (no reranker)"
+  description: |
+    Dense + BM25 candidates merged via Reciprocal Rank Fusion (k=60),
+    no neural reranker on top. Isolates the *contribution of fusion ordering*
+    over plain BM25 concatenation.
+
+mode: normal
+
+normal_rag:
+  use_bm25: true
+  use_fusion: true
+  use_reranker: false
+  chunk_strategy: hierarchical
+  candidate_k: 10
+  final_top_k: 5
+  rrf_k: 60
+
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - citation_precision
+    - citation_recall
+    - green_rate
+    - yellow_rate
+    - red_rate
+    - continuous_faithfulness_mean
+    - latency_ms
+    - tokens_prompt
+    - tokens_completion
+    - abstention_rate
+
+notes: |
+  Maps to CLAUDE.md ablation experiment #3.
+  Predicted outcome: stable improvement over #2 on questions where the
+  same document contains both lexically- and semantically-matching chunks
+  (RRF promotes chunks ranked highly by both retrievers). Likely small
+  gain in MRR / NDCG; bigger gain in faithfulness because top-K chunks
+  become more relevant.

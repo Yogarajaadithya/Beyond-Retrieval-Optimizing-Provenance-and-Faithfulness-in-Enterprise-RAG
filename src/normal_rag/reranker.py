@@ -31,7 +31,13 @@ class Reranker:
 
     def __init__(self, model_name: str = RERANKER_MODEL) -> None:
         print(f"Loading reranker model '{model_name}'...")
-        self.model = CrossEncoder(model_name)
+        # device="cpu" + low_cpu_mem_usage=False forces eager weight loading
+        # (transformers 5.x defaults to meta-device init which breaks .to()).
+        self.model = CrossEncoder(
+            model_name,
+            device="cpu",
+            model_kwargs={"low_cpu_mem_usage": False},
+        )
         print("Reranker ready.")
 
     def rerank(self, query: str, candidates: list[dict], top_k: int = 5) -> list[dict]:

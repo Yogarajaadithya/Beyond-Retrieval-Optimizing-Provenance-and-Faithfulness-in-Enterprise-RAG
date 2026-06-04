@@ -134,14 +134,6 @@ def _call_gpt(text: str, page_number: int, doc_context: str = "") -> dict[str, l
         return {"entities": [], "relationships": []}
 
 
-def _normalize_name(name: str) -> str:
-    """
-    Light normalization: strip articles, lowercase for dedup comparison.
-    Preserves original casing for display.
-    """
-    return name.strip().rstrip("s").lower()  # basic stemming to reduce duplicates
-
-
 def extract_from_page(
     page: dict[str, Any],
     doc_name: str,

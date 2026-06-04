@@ -458,15 +458,23 @@ Three concrete uses:
 
 ---
 
-## Throwaway artefacts left at project root
+## Throwaway artefacts at project root
 
-- [`_verify_pillar1.py`](../../_verify_pillar1.py) — Cypher diagnostic script, before/after measurements; re-runnable
-- [`_pillar1_live_test.py`](../../_pillar1_live_test.py) — end-to-end live test, captures full LLM-generated answers + sources; re-runnable
-- [`_diagnose_graphrag.py`](../../_diagnose_graphrag.py) — the 2026-05-20 baseline diagnostic (the script that produced the "100 % FH dominance" measurement); kept for re-runnability
-- [`_full_pilot_test_graph.py`](../../_full_pilot_test_graph.py) — 14-question pilot harness through `GraphRAGPipeline`; abstention heuristic noisy, refinement pending
-- [`_tag_chunks_pillar52.py`](../../_tag_chunks_pillar52.py) — one-time chunk tagger for Pillar 5.2 (`has_deadline` / `has_modal`); idempotent, re-runnable
-- [`_test_pillar5_q11.py`](../../_test_pillar5_q11.py) — focused Q-1.1 smoke test with Pillar 5.2/5.3 wiring active
-- [`_test_pillar4_smoke.py`](../../_test_pillar4_smoke.py) — BM25 vs PPR vs RRF side-by-side comparison on Q-3.1; useful for inspecting what PPR actually surfaces given a seed set
+> **Post-push cleanup (2026-05-25 evening):** the verification one-off scripts were deleted after the GitHub push, since their outputs are already captured in this finding doc and they were not part of the documented setup/reproduction flow. The two operational scripts (used by the README setup steps + the pilot harness) were kept. Entries below are annotated accordingly so the journey record stays honest about which files still exist.
+
+### Kept (operational, referenced from [README](../../README.md))
+
+- [`_full_pilot_test_graph.py`](../../_full_pilot_test_graph.py) — 14-question pilot harness through `GraphRAGPipeline`; abstention heuristic refined post-Pillar-4 (clean reads: 11/14 answered, 2/2 unanswerable refused, 0 unexpected)
+- [`_tag_chunks_pillar52.py`](../../_tag_chunks_pillar52.py) — one-time chunk tagger for Pillar 5.2 (`has_deadline` / `has_modal`); idempotent, re-runnable; required as a setup step after Graph RAG ingest
+
+### Deleted post-push (outputs preserved in this doc)
+
+- ~~`_verify_pillar1.py`~~ — was the Cypher diagnostic script (before/after BM25 measurements). Output preserved in §"Diagnostic evidence (Cypher-level)" above.
+- ~~`_pillar1_live_test.py`~~ — was the end-to-end live test for Pillars 1 / 1+2. Output preserved in §"End-to-end live evidence" and §"Re-verification after revert" above.
+- ~~`_diagnose_graphrag.py`~~ — was the 2026-05-20 baseline diagnostic (the script that produced the original "100 % FH dominance" measurement). Output preserved in [[2026-05-20_pilot-launched-graph-rag-retrieval-bug-confirmed]] and in §"Diagnostic evidence" above.
+- ~~`_test_pillar5_q11.py`~~ — was the focused Q-1.1 smoke test for Pillar 5.2/5.3 wiring. Output preserved in §"Pillar 5.2 + 5.3" above.
+- ~~`_test_pillar4_smoke.py`~~ — was the BM25 vs PPR vs RRF side-by-side comparison on Q-3.1. Output preserved in §"Pillar 4 IMPLEMENTED" above.
+- ~~`_smoketest.py`~~, ~~`_smoketest_pageindex.py`~~ — older pre-multi-doc smoketests, obsolete.
 
 ## Related concepts
 

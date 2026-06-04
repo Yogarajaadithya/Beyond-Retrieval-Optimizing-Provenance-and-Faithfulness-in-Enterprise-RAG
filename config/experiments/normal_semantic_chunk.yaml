@@ -1,0 +1,50 @@
+experiment:
+  id: normal_semantic_chunk
+  name: "Normal RAG — full pipeline + semantic chunking"
+  description: |
+    Full Normal RAG pipeline (dense + BM25 + RRF + reranker), but using
+    *semantic* chunks (embedding-similarity-based breakpoints, not heading
+    structure) at ingestion time. Tests whether semantically-coherent
+    chunks meaningfully change retrieval quality vs heading-aware chunks.
+
+mode: normal
+
+ingestion:
+  chunk_strategy: semantic     # override default.yaml's "hierarchical"
+
+normal_rag:
+  use_bm25: true
+  use_fusion: true
+  use_reranker: true
+  chunk_strategy: semantic
+  candidate_k: 10
+  final_top_k: 5
+  rrf_k: 60
+
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - citation_precision
+    - citation_recall
+    - green_rate
+    - yellow_rate
+    - red_rate
+    - continuous_faithfulness_mean
+    - provenance_completeness    # extra: are chunk boundaries still navigable to page+section?
+    - latency_ms
+    - tokens_prompt
+    - tokens_completion
+    - abstention_rate
+
+notes: |
+  Maps to CLAUDE.md ablation experiment #5.
+  Predicted outcome: similar accuracy to #4 but with weaker provenance —
+  semantic boundaries don't respect section structure, so the "page + section"
+  navigation in the citation viewer becomes less precise. Useful for the
+  thesis's *Why hierarchical?* defence.
+
+  Requires re-ingestion: chunks need to be re-built with semantic strategy
+  and re-uploaded to Qdrant before this experiment can run. Plan a
+  separate Qdrant collection (e.g. `faculty_handbook_semantic`) to avoid
+  clobbering the hierarchical default.
