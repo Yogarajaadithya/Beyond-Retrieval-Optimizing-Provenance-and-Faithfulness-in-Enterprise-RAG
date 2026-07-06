@@ -8,7 +8,8 @@ Handles all Qdrant Cloud operations:
     - Delete collection
 
 Each point stored in Qdrant:
-    - id:      chunk_id (UUID)
+    - id:      deterministic uuid5 of (doc_name|chunk_index|char_start|char_end)
+               — stable across re-ingestion so re-runs overwrite, not duplicate
     - vector:  embedding of chunk text (1536-dim for ada-002)
     - payload: doc_name, page_number, section, section_level,
                text, char_start, char_end, chunk_index, strategy
@@ -25,6 +26,7 @@ from qdrant_client.models import (
     Filter,
     FieldCondition,
     MatchValue,
+    PayloadSchemaType,
 )
 from src.ingestion.chunker import Chunk
 
@@ -81,6 +83,27 @@ class VectorStore:
             ),
         )
         print(f"Created collection '{self.collection_name}' (dim={EMBEDDING_DIM}, cosine)")
+        self.ensure_payload_indexes()
+
+    def ensure_payload_indexes(self) -> None:
+        """Create the payload indexes retrieval + Graph-RAG chunk-pull rely on.
+
+        Filtering a scroll/search by doc_name or page_number REQUIRES a payload
+        index in Qdrant (else it 400s). Idempotent — safe to call on an existing
+        collection that already has them.
+        """
+        for field, schema in (("doc_name", PayloadSchemaType.KEYWORD),
+                               ("page_number", PayloadSchemaType.INTEGER)):
+            try:
+                self.client.create_payload_index(
+                    collection_name=self.collection_name,
+                    field_name=field,
+                    field_schema=schema,
+                )
+                print(f"  Payload index ensured: {field} ({schema})")
+            except Exception as e:
+                # already exists / benign — don't fail ingestion over it
+                print(f"  Payload index {field}: {str(e)[:80]}")
 
     def delete_collection(self) -> None:
         """Drop the collection entirely."""
@@ -113,7 +136,15 @@ class VectorStore:
 
         points = [
             PointStruct(
-                id=str(uuid.uuid4()),
+                # Deterministic point id derived from stable chunk identity
+                # (doc + position), NOT a fresh random UUID. This makes re-ingestion
+                # idempotent: the same chunk maps to the same point id and overwrites
+                # instead of creating a duplicate. (chunk.chunk_id is a random uuid4
+                # regenerated each run, so it cannot serve as the dedup key.)
+                id=str(uuid.uuid5(
+                    uuid.NAMESPACE_URL,
+                    f"{chunk.doc_name}|{chunk.chunk_index}|{chunk.char_start}|{chunk.char_end}",
+                )),
                 vector=embedding,
                 payload={
                     "chunk_id":      chunk.chunk_id,

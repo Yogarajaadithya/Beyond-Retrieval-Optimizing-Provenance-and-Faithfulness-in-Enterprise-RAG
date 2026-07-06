@@ -47,10 +47,9 @@
 
 ## High Priority (needed before evaluation)
 
-- [ ] **Second corpus** (Prof Rec 1) — the last open professor recommendation; needed so the work isn't seen as a single case study
-  - Find ≥10 text-extractable public PDFs from ONE enterprise (governance/compliance/ESG docs). Research prompt drafted; corpus not yet chosen.
-  - Big lift: needs its own LlamaParse pre-processing → re-ingest across all 3 stores (fix `vector_store.upsert` random-UUID dup bug first) → **its own verified test set** (the dominant cost) → repeat/extend the eval.
-  - Scope-control idea: enterprise-but-different-org + similar genre (so taxonomy + Graph tuning transfer), smaller but equally rigorous test set (~40-50 Q).
+- [~] **Second corpus** (Prof Rec 1) — ⏳ **INGESTED 2026-07-06** (Phases 0–2 done); test set + eval remain
+  - Corpus 2 = **Nestlé, 11 corporate governance/compliance PDFs** (`data/document2/`). Ingested + isolated across all 3 stores: Normal `nestle_corpus2` (376 pts) · Graph `corpus2` DB (2,461 entities) · PageIndex 11 trees in `data/pageindex_corpus2/`. Smoke test (5 Q × 3 modes) PASS. Orchestrator `_ingest_corpus2.py`; 3 bug fixes landed (upsert dedup, payload-index auto-create, vendored `page_index.py` offset crash).
+  - **Remaining**: (3) verified ~50-Q Nestlé test set — the dominant cost; (4) 3-mode eval + significance; (5) generalization analysis vs corpus 1. Also: thread `tree_dir`/`docs_root` into `experiment_manager.py` PageIndex branch before eval. See [[2026-07-06_corpus2-nestle-ingestion]].
 
 - [ ] **ENABLE_RAGAS switch** — add `ENABLE_RAGAS=true/false` to `.env`, read in `api/routes/query.py` to skip RAGAS evaluation when off. Reduces latency from ~100s to ~40s for Normal RAG.
 

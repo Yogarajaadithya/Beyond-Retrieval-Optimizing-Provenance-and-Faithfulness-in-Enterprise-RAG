@@ -33,9 +33,12 @@ class TreeBuilder:
         # Saves to data/pageindex/Faculty Handbook_tree.json
     """
 
-    def __init__(self, model: str | None = None) -> None:
+    def __init__(self, model: str | None = None, output_dir: Path | str | None = None) -> None:
         self.model = model or os.getenv("AZURE_OPENAI_DEPLOYMENT_NAME", "gpt-5.4")
-        TREE_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        # Per-corpus tree isolation: corpus 2 passes its own dir (e.g. data/pageindex_corpus2)
+        # so its trees never mix with corpus 1's in data/pageindex. Defaults to corpus 1.
+        self.output_dir = Path(output_dir) if output_dir else TREE_OUTPUT_DIR
+        self.output_dir.mkdir(parents=True, exist_ok=True)
 
     def build(self, pdf_path: str, force_rebuild: bool = False) -> list[dict]:
         """
@@ -93,7 +96,7 @@ class TreeBuilder:
         return data["structure"] if isinstance(data, dict) and "structure" in data else data
 
     def _tree_path(self, pdf_path: Path) -> Path:
-        return TREE_OUTPUT_DIR / f"{pdf_path.stem}_tree.json"
+        return self.output_dir / f"{pdf_path.stem}_tree.json"
 
 
 if __name__ == "__main__":

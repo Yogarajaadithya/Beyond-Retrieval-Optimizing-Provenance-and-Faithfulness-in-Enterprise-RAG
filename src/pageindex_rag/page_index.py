@@ -406,11 +406,16 @@ def calculate_page_offset(pairs):
     return most_common
 
 def add_page_offset_to_toc_json(data, offset):
+    # offset can come back None when page-offset detection finds no consistent
+    # TOC-to-physical mapping (happens on docs with sparse/odd TOCs). Default to 0
+    # (assume TOC page numbers == physical pages) rather than crashing on int+None.
+    if offset is None:
+        offset = 0
     for i in range(len(data)):
         if data[i].get('page') is not None and isinstance(data[i]['page'], int):
             data[i]['physical_index'] = data[i]['page'] + offset
             del data[i]['page']
-    
+
     return data
 
 

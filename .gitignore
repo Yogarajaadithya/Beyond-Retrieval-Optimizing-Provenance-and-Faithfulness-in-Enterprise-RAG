@@ -30,5 +30,12 @@ Thumbs.db
 # Data files — generated or large (PDFs and LlamaParse / PageIndex / chunk JSONs)
 data/documents/**/*.pdf
 data/documents/**/*.json
+data/document1/**/*.pdf
+data/document1/**/*.json
 data/pageindex/*.json
 data/processed/*.json
+
+# Corpus 2 (Nestlé) — same treatment as corpus 1: keep raw docs + trees out of git
+data/document2/**/*.pdf
+data/document2/**/*.json
+data/pageindex_corpus2/*.json

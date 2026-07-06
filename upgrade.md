@@ -1647,4 +1647,30 @@ Built a **5-stage blind human-annotation pipeline** to answer *"how do you valid
 
 **Status: Recs 3, 4, 5, 6, 7 done; Rec 2 both judges validated (2nd-annotator Kappa optional). Remaining: Rec 1 (second corpus).**
 
+---
+
+### 2026-07-06 (same session) — Recommendation 1 (second corpus): Nestlé ingested into all 3 modes
+
+Answering the last open professor recommendation (*"add another corpus or the work reads as a case study"*). Corpus 2 = **11 Nestlé corporate governance/compliance PDFs** (Code of Business Conduct, Corporate Business Principles, Human Rights, Responsible Sourcing, Employee Relations, HR Policy, Safety & Health, Environmental Sustainability, Anti-Bribery Guidance, Quality Policy, Supplier Code Appendix; 114 pp) in `data/document2/`. Different organization, same policy genre as corpus 1 (U-M) so the taxonomy + Graph tuning transfer.
+
+**Phase 0 — validation + corpus-awareness:**
+- Validated all 11: every PDF text-based (zero scanned), PDF page count == JSON page count per doc (provenance won't drift). 3 docs had 1 empty (cover) page — non-blocking.
+- Renamed 3 `output.json` files → their PDF stems so `doc_name` is unique + consistent across all 3 stores.
+- Key insight: **Normal + Graph need no code change** — `VectorStore()`/`GraphStore()` read `QDRANT_COLLECTION`/`NEO4J_DATABASE` from env and `load_dotenv(override=False)` lets runtime env win. Only PageIndex (hardcoded paths) parametrized.
+- **3 real bug fixes** (all backward-compatible, corpus 1 unaffected): (1) `vector_store.upsert` random-`uuid4`→deterministic `uuid5(doc|chunk_index|char_start|char_end)` point id (dedup on re-ingest — long-flagged in the 2026-06-03 cleanup); (2) `create_collection` now auto-creates the `doc_name`+`page_number` payload indexes Graph-RAG's chunk-pull scroll-filter needs (a fresh collection had none → 400); (3) vendored `page_index.py` `add_page_offset_to_toc_json` `offset=None` crash → default 0 (hit doc 8, would have bitten corpus 1 too). Plus `TreeBuilder(output_dir=…)` + `PageIndexPipeline(tree_dir=…, docs_root=…)` for tree isolation.
+
+**Phase 1 — ingestion (orchestrated by `_ingest_corpus2.py`, isolated stores):**
+- Normal RAG → Qdrant `nestle_corpus2`: **11 docs, 376 points**.
+- Graph RAG → Neo4j `corpus2`: **11 Documents, 376 Chunks, 2,461 Entities, 2,631 Relationships, 15,464 Mentions** (chunk count matches Qdrant exactly → all chunks pulled correctly).
+- PageIndex → `data/pageindex_corpus2/`: **11 trees**.
+- Verified all 11 present in every store by direct query. `thesis-mdv2` + `faculty_handbook` untouched.
+
+**Phase 2 — smoke test (`_smoke_corpus2.py`, 5 Q × 3 modes): PASS.** All modes retrieve + generate + cite + abstain correctly; provenance (doc + page) correct; unanswerable refused by all 3. Per-paradigm differences already emerge untuned (PageIndex answers facilitation-payments where Normal+Graph abstain; Graph+PageIndex answer Human-Rights-scope where Normal misses) — the core thesis signal reproducing on a fresh corpus.
+
+**Remaining (Phases 3–5)**: verified ~50-Q Nestlé test set → 3-mode eval (correctness/G-Y-R/latency/cost) + significance → generalization analysis (do corpus-1 per-type patterns hold?). Note: `experiment_manager.py`'s PageIndex branch needs `tree_dir`/`docs_root` threading before the corpus-2 eval.
+
+**Docs**: finding [[2026-07-06_corpus2-nestle-ingestion]]. Committed locally (not pushed); corpus-2 raw docs + trees gitignored (mirror corpus 1).
+
+**Status: Recs 3,4,5,6,7 done; Rec 2 both judges validated (2nd-annotator Kappa optional); Rec 1 corpus-2 ingested (test set + eval remain).**
+
 **End of plan. Last reviewed:** 2026-07-06.

@@ -74,14 +74,21 @@ class PageIndexPipeline:
         pdf_path: str | None = None,
         force_rebuild: bool = False,
         max_depth: int | None = None,
+        tree_dir: str | Path | None = None,
+        docs_root: str | Path | None = None,
     ) -> None:
         self.trees: dict[str, dict] = {}          # doc_name → tree (list of nodes)
         self.pdf_paths: dict[str, str] = {}       # doc_name → original PDF path
         self._doc_descriptions: dict[str, str] = {}  # doc_name → routing sentence
         self._select_client: AzureOpenAI | None = None
         self.max_depth: int | None = max_depth     # tree depth limit for ablation
+        # Per-corpus isolation: corpus 2 passes tree_dir=data/pageindex_corpus2 +
+        # docs_root=data/document2 so it never loads corpus-1 trees/PDFs. Defaults
+        # to corpus 1's locations.
+        self._tree_dir = Path(tree_dir) if tree_dir else TREE_OUTPUT_DIR
+        self._docs_root = Path(docs_root) if docs_root else Path("data/documents")
 
-        builder = TreeBuilder()
+        builder = TreeBuilder(output_dir=self._tree_dir)
 
         if pdf_path is not None:
             # Single-tree mode — build or load just this one
@@ -181,13 +188,13 @@ class PageIndexPipeline:
     # ------------------------------------------------------------------
 
     def _discover_all_trees(self) -> None:
-        """Load every cached *_tree.json from TREE_OUTPUT_DIR."""
-        print(f"Discovering PageIndex trees in {TREE_OUTPUT_DIR}...")
-        if not TREE_OUTPUT_DIR.exists():
+        """Load every cached *_tree.json from the corpus's tree dir."""
+        print(f"Discovering PageIndex trees in {self._tree_dir}...")
+        if not self._tree_dir.exists():
             return
 
-        builder = TreeBuilder()
-        for tree_file in sorted(TREE_OUTPUT_DIR.glob("*_tree.json")):
+        builder = TreeBuilder(output_dir=self._tree_dir)
+        for tree_file in sorted(self._tree_dir.glob("*_tree.json")):
             doc_name = tree_file.stem.removesuffix("_tree")
             pdf_path = self._find_pdf(doc_name)
             if pdf_path is None:
@@ -202,11 +209,10 @@ class PageIndexPipeline:
             print(f"  Loaded: {doc_name} ({len(tree)} top-level nodes)")
 
     def _find_pdf(self, doc_name: str) -> str | None:
-        """Locate the PDF whose stem matches doc_name, scanning data/documents/."""
-        docs_root = Path("data/documents")
-        if not docs_root.exists():
+        """Locate the PDF whose stem matches doc_name, scanning the corpus docs root."""
+        if not self._docs_root.exists():
             return None
-        for pdf in docs_root.rglob(f"{doc_name}.pdf"):
+        for pdf in self._docs_root.rglob(f"{doc_name}.pdf"):
             return str(pdf)
         return None
 
