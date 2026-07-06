@@ -45,21 +45,27 @@ class TreeRetriever:
         tree: list[dict],
         pdf_path: str,
         top_k: int = 5,
+        max_depth: int | None = None,
     ) -> list[dict]:
         """
         Search the tree for nodes relevant to the query.
 
         Args:
-            query:    User query
-            tree:     PageIndex tree (list of top-level nodes)
-            pdf_path: Path to the original PDF (to extract page text)
-            top_k:    Max number of nodes to return
+            query:     User query
+            tree:      PageIndex tree (list of top-level nodes)
+            pdf_path:  Path to the original PDF (to extract page text)
+            top_k:     Max number of nodes to return
+            max_depth: Max tree depth shown to the LLM (None = unlimited).
+                       Depth 0 = top-level nodes only; depth 1 = one level of
+                       children; etc. Used for the retrieval-budget ablation:
+                       shallower trees cost fewer tokens and run faster but may
+                       miss deeply-nested sections.
 
         Returns:
             List of dicts with text + provenance (page numbers, section title, node_id).
         """
         # Step 1: Build a compact tree view (titles + summaries only, no text)
-        compact_tree = self._compact_tree(tree)
+        compact_tree = self._compact_tree(tree, max_depth=max_depth)
 
         # Step 2: Ask LLM which node_ids are relevant
         node_ids = self._llm_select_nodes(query, compact_tree, top_k)
@@ -140,8 +146,17 @@ Directly return the JSON. Do not output anything else."""
         except Exception:
             return []
 
-    def _compact_tree(self, tree: list[dict], indent: int = 0) -> str:
-        """Build a compact text representation of the tree for the LLM prompt."""
+    def _compact_tree(
+        self,
+        tree: list[dict],
+        indent: int = 0,
+        max_depth: int | None = None,
+    ) -> str:
+        """Build a compact text representation of the tree for the LLM prompt.
+
+        max_depth controls how many child levels are shown (None = unlimited).
+        Depth 0 = top-level nodes only; depth 1 = one child level; etc.
+        """
         lines = []
         for node in tree:
             if not isinstance(node, dict):
@@ -155,8 +170,8 @@ Directly return the JSON. Do not output anything else."""
             summary_short = (summary[:100] + "...") if len(summary) > 100 else summary
             lines.append(f"{prefix}[{node_id}] {title} (pages {start}-{end}): {summary_short}")
 
-            if node.get("nodes"):
-                lines.append(self._compact_tree(node["nodes"], indent + 1))
+            if node.get("nodes") and (max_depth is None or indent < max_depth):
+                lines.append(self._compact_tree(node["nodes"], indent + 1, max_depth))
 
         return "\n".join(lines)
 

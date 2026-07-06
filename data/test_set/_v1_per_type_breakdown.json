@@ -1,0 +1,188 @@
+{
+  "baseline": {
+    "local_fact": {
+      "Normal": {
+        "n": 22,
+        "correct": 17,
+        "partial": 2,
+        "incorrect": 3
+      },
+      "Graph": {
+        "n": 22,
+        "correct": 11,
+        "partial": 3,
+        "incorrect": 8
+      },
+      "PageIndex": {
+        "n": 22,
+        "correct": 20,
+        "partial": 0,
+        "incorrect": 2
+      }
+    },
+    "relational": {
+      "Normal": {
+        "n": 17,
+        "correct": 17,
+        "partial": 0,
+        "incorrect": 0
+      },
+      "Graph": {
+        "n": 17,
+        "correct": 9,
+        "partial": 1,
+        "incorrect": 7
+      },
+      "PageIndex": {
+        "n": 17,
+        "correct": 17,
+        "partial": 0,
+        "incorrect": 0
+      }
+    },
+    "multi_hop_synthesis": {
+      "Normal": {
+        "n": 20,
+        "correct": 17,
+        "partial": 3,
+        "incorrect": 0
+      },
+      "Graph": {
+        "n": 20,
+        "correct": 11,
+        "partial": 5,
+        "incorrect": 4
+      },
+      "PageIndex": {
+        "n": 20,
+        "correct": 18,
+        "partial": 0,
+        "incorrect": 2
+      }
+    },
+    "cross_doc_disambiguation": {
+      "Normal": {
+        "n": 14,
+        "correct": 3,
+        "partial": 5,
+        "incorrect": 6
+      },
+      "Graph": {
+        "n": 14,
+        "correct": 2,
+        "partial": 5,
+        "incorrect": 7
+      },
+      "PageIndex": {
+        "n": 14,
+        "correct": 9,
+        "partial": 5,
+        "incorrect": 0
+      }
+    },
+    "negation_scope": {
+      "Normal": {
+        "n": 10,
+        "correct": 8,
+        "partial": 1,
+        "incorrect": 1
+      },
+      "Graph": {
+        "n": 10,
+        "correct": 4,
+        "partial": 2,
+        "incorrect": 4
+      },
+      "PageIndex": {
+        "n": 10,
+        "correct": 10,
+        "partial": 0,
+        "incorrect": 0
+      }
+    },
+    "definitional": {
+      "Normal": {
+        "n": 7,
+        "correct": 4,
+        "partial": 0,
+        "incorrect": 3
+      },
+      "Graph": {
+        "n": 7,
+        "correct": 2,
+        "partial": 1,
+        "incorrect": 4
+      },
+      "PageIndex": {
+        "n": 7,
+        "correct": 6,
+        "partial": 0,
+        "incorrect": 1
+      }
+    },
+    "unanswerable": {
+      "Normal": {
+        "n": 10,
+        "correct": 7,
+        "partial": 0,
+        "incorrect": 3
+      },
+      "Graph": {
+        "n": 10,
+        "correct": 8,
+        "partial": 0,
+        "incorrect": 2
+      },
+      "PageIndex": {
+        "n": 10,
+        "correct": 5,
+        "partial": 0,
+        "incorrect": 5
+      }
+    }
+  },
+  "graph_phase_c": {
+    "local_fact": {
+      "n": 23,
+      "correct": 17,
+      "partial": 1,
+      "incorrect": 5
+    },
+    "relational": {
+      "n": 17,
+      "correct": 16,
+      "partial": 0,
+      "incorrect": 1
+    },
+    "multi_hop_synthesis": {
+      "n": 20,
+      "correct": 11,
+      "partial": 3,
+      "incorrect": 6
+    },
+    "cross_doc_disambiguation": {
+      "n": 14,
+      "correct": 2,
+      "partial": 4,
+      "incorrect": 8
+    },
+    "negation_scope": {
+      "n": 10,
+      "correct": 7,
+      "partial": 1,
+      "incorrect": 2
+    },
+    "definitional": {
+      "n": 7,
+      "correct": 6,
+      "partial": 0,
+      "incorrect": 1
+    },
+    "unanswerable": {
+      "n": 9,
+      "correct": 9,
+      "partial": 0,
+      "incorrect": 0
+    }
+  }
+}

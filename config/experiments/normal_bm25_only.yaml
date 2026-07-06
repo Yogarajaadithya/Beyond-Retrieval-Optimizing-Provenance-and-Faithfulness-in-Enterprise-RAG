@@ -1,0 +1,43 @@
+experiment:
+  id: normal_bm25_only
+  name: "Normal RAG — BM25-only (sparse-only baseline)"
+  description: |
+    Pure BM25 sparse retrieval — dense Qdrant search is disabled entirely.
+    Isolates the standalone contribution of keyword-based retrieval with no
+    semantic embedding component. Useful for measuring what BM25 alone achieves
+    before any dense or fusion component is added.
+
+mode: normal
+
+normal_rag:
+  use_dense: false
+  use_bm25: true
+  use_fusion: false
+  use_reranker: false
+  chunk_strategy: hierarchical
+  candidate_k: 10
+  final_top_k: 5
+
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - citation_precision
+    - citation_recall
+    - green_rate
+    - yellow_rate
+    - red_rate
+    - continuous_faithfulness_mean
+    - latency_ms
+    - tokens_prompt
+    - tokens_completion
+    - abstention_rate
+
+notes: |
+  Pairs with normal_dense_only.yaml to answer: which retrieval signal is
+  stronger in isolation — semantic similarity or keyword matching?
+  Predicted: BM25-only outperforms dense-only on acronym/policy-number
+  queries (e.g. "SPG 601.33"), but underperforms on paraphrase/semantic
+  queries where the exact keywords are absent from relevant chunks.
+  Together, dense-only vs BM25-only vs their combination (normal_dense_bm25)
+  isolates each retriever's marginal contribution.

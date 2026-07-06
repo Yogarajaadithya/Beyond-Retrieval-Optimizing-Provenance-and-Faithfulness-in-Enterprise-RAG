@@ -1,0 +1,44 @@
+experiment:
+  id: graph_entity_bm25_only
+  name: "Graph RAG — entity BM25 only (Channel 1, no PPR, no chunk channels)"
+  description: |
+    Incremental Graph RAG baseline: only the entity-mediated BM25 channel is
+    active. Query keywords are matched against Entity.name via the Lucene
+    fulltext index; matched entities' mention chunks are surfaced as sources.
+    No Personalized PageRank, no direct chunk BM25, no chunk-in-PPR.
+    This is the pre-Phase-A entity-only path — the Graph RAG lower bound.
+
+mode: graph
+
+graph_rag:
+  use_entity: true                # Channel 1 ON — entity name BM25 search
+  use_ppr: false                  # Channel 1 PPR OFF
+  use_chunk_direct: false         # Channel 2 OFF — no direct chunk BM25
+  use_chunk_ppr: false            # Channel 3 OFF — no chunk-in-PPR
+  use_acronym_keywords: true      # Pillar 1.5 — keep acronym extraction (low cost)
+  ppr_seed_count: 5
+  rrf_k: 60
+  top_k: 5
+
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - citation_precision
+    - citation_recall
+    - green_rate
+    - yellow_rate
+    - red_rate
+    - continuous_faithfulness_mean
+    - latency_ms
+    - tokens_prompt
+    - tokens_completion
+    - abstention_rate
+
+notes: |
+  Ablation point 1 of 4 for Graph RAG (professor Rec 3).
+  Isolates the entity BM25 signal before any graph structure or chunk-level
+  search is added. Expected score ~48/100 — the pre-Phase-A baseline.
+  Predicted failures: factual attribute queries where the answer is in chunk
+  prose not anchored to an entity name; cross-doc queries where IDF does not
+  separate docs. These weaknesses are exactly what the later channels fix.

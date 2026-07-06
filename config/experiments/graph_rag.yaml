@@ -13,13 +13,14 @@ experiment:
 mode: graph
 
 graph_rag:
-  use_bm25: true                  # Pillar 1
-  use_acronym_keywords: true      # Pillar 1.5
-  use_ppr: true                   # Pillar 4
+  use_entity: true                # Channel 1 — entity-mediated BM25 (renamed from use_bm25)
+  use_ppr: true                   # Channel 1 — Personalized PageRank seeded on BM25 top-K
+  use_chunk_direct: true          # Channel 2 — always-on BM25 on chunk text + floor guarantee
+  use_chunk_ppr: true             # Channel 3 — chunk-in-PPR structural recall (Phase A)
+  use_acronym_keywords: true      # Pillar 1.5 — acronym-aware keyword extraction
   ppr_seed_count: 5               # top-N BM25 entities used as PPR seeds
   ppr_damping_factor: 0.85
   ppr_max_iterations: 20
-  use_chunk_direct: true          # Pillar 5.3
   rrf_k: 60                       # BM25 + PPR rank fusion constant
   diversify_max_per_doc_pct: 0.6  # count-based per-doc cap (Pillar 2 reverted)
   top_k: 5

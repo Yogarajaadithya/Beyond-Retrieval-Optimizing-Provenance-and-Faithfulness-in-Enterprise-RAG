@@ -1,0 +1,42 @@
+experiment:
+  id: pageindex_shallow
+  name: "PageIndex — shallow tree (depth 1, top_k 3)"
+  description: |
+    Low retrieval-budget variant of PageIndex. The LLM sees only the top-level
+    tree nodes and one level of children (max_depth=1). top_k capped at 3.
+    Fastest and cheapest PageIndex configuration — useful for characterising
+    the accuracy-cost-latency tradeoff curve at the low-budget end.
+
+mode: pageindex
+
+pageindex:
+  multi_tree: true
+  top_k: 3
+  max_depth: 1                    # LLM sees top-level + 1 child level only
+  reasoning_model: "gpt-5.4"
+
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - citation_precision
+    - citation_recall
+    - green_rate
+    - yellow_rate
+    - red_rate
+    - continuous_faithfulness_mean
+    - latency_ms
+    - latency_select_ms
+    - latency_tree_ms
+    - tokens_prompt
+    - tokens_completion
+    - abstention_rate
+    - selected_docs_count
+
+notes: |
+  Ablation point 1 of 3 for PageIndex depth/budget axis (professor Rec 3).
+  Predicted: lower accuracy on deep-nested policy sections (e.g. SPG sub-
+  clauses buried at depth 3+) but much faster — expect ~40-60% latency
+  reduction vs the full-depth config. The accuracy drop on multi-hop and
+  cross-doc queries measures the cost of the tree-depth shortcut.
+  Compare against pageindex.yaml (full) to isolate the depth contribution.

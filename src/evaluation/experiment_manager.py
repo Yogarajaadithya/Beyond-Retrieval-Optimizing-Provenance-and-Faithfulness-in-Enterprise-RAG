@@ -31,6 +31,7 @@ Usage:
 """
 
 import argparse
+import concurrent.futures
 import csv
 import json
 import os
@@ -51,6 +52,7 @@ TEST = Path("data/test_set/test_questions.json")
 EXP_DIR = Path("config/experiments")
 RESULTS_DIR = Path("results")
 REQ_TIMEOUT = 90.0
+QUESTION_TIMEOUT = 180  # per-question wall-clock cap (seconds); protects against hung API calls
 LIVE_CHUNK_STRATEGY = "hierarchical"   # the strategy the live Qdrant collection was built with
 
 # Azure GPT pricing (same hardcoded rates as api/routes/query.py)
@@ -196,6 +198,7 @@ class ExperimentRunner:
             from src.normal_rag.pipeline import NormalRAGPipeline
             nr = config.get("normal_rag", {})
             self.pipe = NormalRAGPipeline(
+                use_dense=nr.get("use_dense", True),
                 use_bm25=nr.get("use_bm25", True),
                 use_fusion=nr.get("use_fusion", True),
                 use_reranker=nr.get("use_reranker", True),
@@ -217,8 +220,9 @@ class ExperimentRunner:
             self._closers.append(self.pipe.close)
         elif self.mode == "pageindex":
             from src.pageindex_rag.pipeline import PageIndexPipeline
-            self.pipe = PageIndexPipeline()
-            self.top_k = config.get("pageindex", {}).get("top_k", 5)
+            pi = config.get("pageindex", {})
+            self.pipe = PageIndexPipeline(max_depth=pi.get("max_depth", None))
+            self.top_k = pi.get("top_k", 5)
         elif self.mode == "full_context":
             self.fc_ctx = self._load_full_context(config.get("full_context", {}))
         else:
@@ -316,12 +320,23 @@ def run_experiment(config, questions, llm, dep, limit=None):
     runner = ExperimentRunner(config)
     per_q = []
     try:
+        _executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
         for i, q in enumerate(qs, 1):
             qid, cat = q["id"], q["category"]
             is_unans = (cat == "unanswerable")
             t0 = time.time()
             try:
-                ctx, vs, pages = runner.retrieve(q["question"])
+                fut = _executor.submit(runner.retrieve, q["question"])
+                try:
+                    ctx, vs, pages = fut.result(timeout=QUESTION_TIMEOUT)
+                except concurrent.futures.TimeoutError:
+                    dt = time.time() - t0
+                    per_q.append({"id": qid, "category": cat, "correctness": "INCORRECT",
+                                  "abstained": False, "citation_grades": [], "latency_s": round(dt, 1),
+                                  "prompt_tokens": 0, "completion_tokens": 0, "hit_rank": None,
+                                  "error": f"TIMEOUT after {dt:.0f}s"})
+                    print(f"  [{i}/{len(qs)}] {qid} ({cat}) -> TIMEOUT after {dt:.0f}s — skipping")
+                    continue
                 ans, pt, ct = generate(llm, dep, q["question"], ctx)
                 dt = time.time() - t0
                 abst = detect_abstain(ans)
@@ -344,6 +359,7 @@ def run_experiment(config, questions, llm, dep, limit=None):
                 per_q.append({"id": qid, "category": cat, "correctness": "INCORRECT",
                               "error": f"{type(e).__name__}: {str(e)[:160]}"})
                 print(f"  [{i}/{len(qs)}] {qid} -> ERROR {type(e).__name__}: {str(e)[:120]}")
+        _executor.shutdown(wait=False)
     finally:
         runner.close()
 
@@ -457,12 +473,27 @@ def main():
     else:
         config_paths = [Path(args.config)]
 
-    results = []
+    # Load any previously-written results so --config single runs merge rather than overwrite.
+    results_path = RESULTS_DIR / "ablation_results.json"
+    existing_ids = set()
+    if results_path.exists():
+        try:
+            existing = json.loads(results_path.read_text(encoding="utf-8"))
+            results = existing if isinstance(existing, list) else []
+            existing_ids = {r.get("experiment_id") for r in results}
+        except Exception:
+            results = []
+    else:
+        results = []
+
     for p in config_paths:
         config = yaml.safe_load(p.read_text(encoding="utf-8"))
         if "experiment" not in config or "mode" not in config:
             print(f"  skip {p.name}: not an experiment config")
             continue
+        eid = config.get("experiment", {}).get("id", p.stem)
+        # Remove stale entry for this experiment so we replace it cleanly.
+        results = [r for r in results if r.get("experiment_id") != eid]
         results.append(run_experiment(config, questions, llm, dep, limit=args.limit))
         write_outputs(results)  # incremental save (crash-resume of the batch)
 

@@ -1550,3 +1550,101 @@ Findings: mdfiles/03-findings/2026-06-02_phaseC-abstention-and-retrieval-metrics
 ---
 
 **End of plan. Last reviewed:** 2026-06-03.
+
+---
+
+### 2026-06-17 — Professor recommendations received + Point 4 (per-type breakdown) completed
+
+Received 7 recommendations from Prof. Dr. Iftikhar Ahmed after sharing the two-page project summary. Recommendations logged in full at [`docs/professor_improvement.md`](docs/professor_improvement.md).
+
+**Immediate status of each recommendation:**
+- Rec 4 (question-type breakdown) — completed today (details below)
+- Rec 7 (benchmark naming confusion) — already fixed in `docs/brief_summary_for_supervisor.md`
+- Rec 3 (ablation studies) — 9 of 12 YAML configs written; runner not built yet
+- Rec 6 (cost analysis) — data exists; Pareto plot + written discussion pending
+- Rec 5 (statistical significance) — depends on Rec 3 runs
+- Rec 2 (human validation) — annotation not started
+- Rec 1 (second corpus) — corpus choice not decided yet
+
+**Point 4 — v1 per-type breakdown completed** ([`_v1_per_type_breakdown.py`](_v1_per_type_breakdown.py)):
+
+Discovered that v1 questions already carry an `archetype` field that maps directly to 7 of the 9 v2 category names (only rename: `negation_scope_sensitive` -> `negation_scope`). No GPT re-labeling needed. Missing from v1: `procedural_obligation` and `numeric_enumeration` (not in original design). Script joins v1 questions with `_full_100_results.json` (baseline) and `_graph_phaseC_results.json` (Phase A+C), produces two tables. Output: `data/test_set/_v1_per_type_breakdown.json`.
+
+**Table 1 (v1 baseline, all 3 modes):** PageIndex wins 6 of 7 types; Graph RAG lowest in every type except unanswerable. Cross-doc: Normal 3/14, Graph 2/14, PageIndex 9/14. Consistent with v2 pattern.
+
+**Table 2 (Graph RAG improvement arc):** Phase A+C added +21 total (47->68). Gains concentrated in: relational +7, local_fact +6, definitional +4, negation_scope +3. **Zero improvement on multi_hop_synthesis (11/20 both) and cross_doc_disambiguation (2/14 both).** This is the per-type confirmation of "retrieval != synthesis" — for synthesis-heavy types, retrieval was already near-ceiling; the bottleneck is generation/synthesis.
+
+Finding: [[2026-06-17_v1-per-type-breakdown]].
+
+**End of plan. Last reviewed:** 2026-06-17.
+
+---
+
+### 2026-06-17 (same session) — Recommendation 6: Cost analysis completed
+
+Built `_cost_analysis.py` — computes router projection from per-type winner table, produces 3 plots + machine-readable JSON. No pipeline changes; pure analysis on existing `_routing_eval_v2_results.json`.
+
+**Key numbers:**
+- Normal 77/100 @ $0.0069/q / 4.1s
+- Graph  78/100 @ $0.0066/q / 3.4s
+- PageIndex 91/100 @ $0.0237/q / 15.4s (worst-case 126s)
+- Type-aware Router 95/100 @ $0.0168/q / 11.4s
+
+**Router vs always-PageIndex: +4pp accuracy, -29% cost, -26% latency.** Router is the Pareto-optimal point.
+
+**Per-type verdict:** PageIndex justified for cross_doc (10/10 vs 1/10 Normal), multi_hop, definitional. Not justified for relational, numeric, negation, unanswerable (Normal/Graph match or beat it). Marginal for procedural/local_fact.
+
+**Plots:** `results/cost_accuracy_pareto.png`, `results/cost_latency_pareto.png`, `results/cost_per_type.png`.
+**Numbers:** `results/cost_analysis_numbers.json`.
+**Written discussion:** `docs/professor_improvement.md` Recommendation 6 section.
+
+**Status: Recs 4, 6, 7 all done. Next: Rec 3 (ablation runner).**
+
+---
+
+### 2026-07-06 — Recommendation 3 (ablation) + Recommendation 5 (significance) both completed
+
+**Rec 3 — full ablation run (with a data-loss recovery).**
+- **Problem found**: starting Rec 5 (which needs per-question records) revealed that `results/ablation_results.json` held full `per_question` arrays for only 1 of 14 "done" configs. A single-config overwrite bug in an earlier run had wiped the other 13; `results/comparison_table.csv` had been manually reconstructed from console output, which masked the loss. `results/` is gitignored → no git recovery path.
+- **Fix**: re-ran `python -m src.evaluation.experiment_manager --all` (unbuffered). The two bugs already fixed in code from the prior session held (per-question 180s ThreadPoolExecutor timeout; merge-on-write instead of overwrite). `pageindex_shallow` — which had hung on Azure previously and was left `incomplete` — completed cleanly at 83/100.
+- **Result**: all 15 configs now on disk with genuine per-question data (verified `len(per_question)==100` each, not trusting the CSV). ~$50-55 spend.
+- **Authoritative numbers (this run):** pageindex 91 / pageindex_medium 88 / pageindex_shallow 83 / normal_dense_only 73 / normal_hierarchical_chunk 73 / normal_dense_bm25 73 / normal_dense_bm25_fusion_reranker 71 / normal_dense_bm25_fusion 70 / graph_rag 69 / graph_entity_chunk_bm25_ppr 67 / graph_entity_chunk_bm25 67 / full_context_stuffing 56 / graph_entity_bm25_only 27 / normal_bm25_only 12. `normal_semantic_chunk` still BLOCKED (needs re-ingested Qdrant collection).
+- ⚠️ GPT-5.4 nondeterminism shifted a few numbers vs 2026-06-17 (pageindex 87→91, full_context 59→56). This single-batch run is authoritative because every config shares one noise profile.
+
+**Rec 5 — statistical significance (`_significance_tests.py`).**
+- Paired by question id throughout: McNemar's exact test (correctness), paired Wilcoxon signed-rank (latency, citation green-rate), 10,000-resample paired bootstrap 95% CIs. Outputs `results/significance_tests.json` + `results/significance_tests_summary.md`.
+- **Cross-paradigm (v2)**: PageIndex sig > Normal (p=0.004) and > Graph (p=0.007); **Normal vs Graph not distinguishable (p=1.0)**; PageIndex sig slower than both.
+- **Normal ladder**: only BM25-only→dense-only is significant (p<0.001, −61pp). +BM25, +RRF fusion, +reranker, chunking strategy — all n.s. (the "full pipeline" is not proven better than dense-only at n=100).
+- **Graph ladder**: entity-only→+chunk-direct is the one significant pillar (+40pp, p<0.001). +PPR and +floor n.s. on overall accuracy.
+- **PageIndex depth**: 83<88<91 trend but neither step significant at n=100; latency per depth step highly significant.
+- **Full-context vs best-of-each-mode**: significantly worse than Normal (p=0.003), Graph (p=0.035), PageIndex (p<0.001) — kills "just use a long context window."
+
+**Docs**: findings [[2026-07-06_full-ablation-run-and-significance-tests]]; `docs/professor_improvement.md` Rec 3 + Rec 5 sections written + priority table updated.
+
+**Status: Recs 3, 4, 5, 6, 7 done. Remaining: Rec 2 (human validation — correctness half done, below) + Rec 1 (second corpus).**
+
+---
+
+### 2026-07-06 (same session) — Recommendation 2 (human validation): correctness judge validated at 94.3%
+
+Built a **5-stage blind human-annotation pipeline** to answer *"how do you validate the validator?"* An LLM cannot stand in for the human here (it would just stack a second judge on the first), so this is genuine human grading, blind to the LLM's own grade.
+
+- **Stage 0** ([`_build_human_annotation_sample.py`](_build_human_annotation_sample.py)): regenerated the full 100-Q v1 set × 3 pipelines = **300 answers** capturing question + answer + full cited source text + the system's own grades (grades sent to a *hidden* answer-key, never shown during grading). ~$4-5.
+- **Stage 1+2** ([`_verify_citations_independently.py`](_verify_citations_independently.py)): all **882 claims** independently re-verified — evidence retrieved for the *claim text itself* via the Normal RAG pipeline (full 12-doc search, independent of the answer's origin), then GPT-5.4 GREEN/YELLOW/RED verdict ×3 self-consistency, majority wins. Distribution **746 GREEN / 104 YELLOW / 31 RED**, 38 ensemble disagreements (4.3%), 22 no-excerpt, 1 transient 502 (excluded). ~$30-40.
+- **Stage 3** ([`_build_review_queues.py`](_build_review_queues.py)): built blind correctness (300) + citation (881) queues, pre-shuffled.
+- **Stage 4** ([`_annotate.py`](_annotate.py)): resumable CLI grader, `--annotator` flag, saves every grade immediately.
+- **Stage 5** ([`_compute_annotation_agreement.py`](_compute_annotation_agreement.py)): per-class P/R/F1 vs the judge + Cohen's Kappa on annotator overlap.
+
+**Correctness result (300/300, 1 annotator): 94.3% agreement.** Per-class F1: CORRECT 0.972, INCORRECT 0.954, **PARTIAL 0.429** (the weak boundary class — expected; judge caught only 6 of 18 human "partial" calls). Human distribution 235 C / 55 I / 10 P.
+
+**Mid-way methodology correction**: first pass marked *all* refusals INCORRECT; corrected rule = refusal on *unanswerable* question is CORRECT (honest abstention), refusal on *answerable* is INCORRECT. Of 78 refusal items, 26 were unanswerable (20 mis-marked). Full 300 re-graded; first pass backed up at `human_annotations_correctness.json.bak_before_redo`.
+
+**Citation G/Y/R result (same session, 135 stratified items, 1 annotator)**: built a stratified subset ([`_build_citation_subset.py`](_build_citation_subset.py); all 31 RED + 38 ensemble-disagreements + 57 YELLOW + 47 GREEN; full 881 backed up at `_review_queue_citations.full881.json`) so per-class F1 is reliable. Raw agreement on this deliberately-hard sample = 64.4%, but reweighted by true class prevalence → **88.9% population-adjusted**. Per-class: GREEN 97.9% / RED 83.9% / **YELLOW 26.3%**. Human called 18 YELLOW vs the verifier's 57 — **humans collapse the ambiguous middle into decisive GREEN/RED**, same boundary-class divergence as correctness PARTIAL (F1 0.43). Caveat: human graded the *independent verifier's* evidence, so this validates that verifier; the "original citation_validator vs human" 50.4% is confounded (different evidence + stratified-on-verifier) and NOT reported.
+
+**Remaining for Rec 2**: only a 2nd annotator for Cohen's Kappa (someone else's ~20 min on ~50-100 overlapping items). Single-annotator agreement (correctness 94.3%, citation 88.9%) already defensible.
+
+**Docs**: finding [[2026-07-06_human-annotation-judge-validation]]; report `results/human_annotation_agreement.json`.
+
+**Status: Recs 3, 4, 5, 6, 7 done; Rec 2 both judges validated (2nd-annotator Kappa optional). Remaining: Rec 1 (second corpus).**
+
+**End of plan. Last reviewed:** 2026-07-06.

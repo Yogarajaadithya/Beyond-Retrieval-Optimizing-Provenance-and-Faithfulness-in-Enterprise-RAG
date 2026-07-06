@@ -47,6 +47,11 @@
 
 ## High Priority (needed before evaluation)
 
+- [ ] **Second corpus** (Prof Rec 1) — the last open professor recommendation; needed so the work isn't seen as a single case study
+  - Find ≥10 text-extractable public PDFs from ONE enterprise (governance/compliance/ESG docs). Research prompt drafted; corpus not yet chosen.
+  - Big lift: needs its own LlamaParse pre-processing → re-ingest across all 3 stores (fix `vector_store.upsert` random-UUID dup bug first) → **its own verified test set** (the dominant cost) → repeat/extend the eval.
+  - Scope-control idea: enterprise-but-different-org + similar genre (so taxonomy + Graph tuning transfer), smaller but equally rigorous test set (~40-50 Q).
+
 - [ ] **ENABLE_RAGAS switch** — add `ENABLE_RAGAS=true/false` to `.env`, read in `api/routes/query.py` to skip RAGAS evaluation when off. Reduces latency from ~100s to ~40s for Normal RAG.
 
 - [x] ~~**Fix output structure**~~ — Done 2026-04-14
@@ -56,8 +61,12 @@
 - [x] ~~**Build test dataset** — 100+ categorized questions~~ ✅ **DONE 2026-06-01** — 100 verified questions in `data/test_set/test_questions.json` (30 factual / 30 relational / 20 multi-hop / 10 unanswerable / 10 ambiguous; every answerable anchor verified in-source, every unanswerable verified absent). First correctness eval run: PageIndex 86 / Normal 74 / Graph 48 out of 100. See [[2026-06-01_full_100q_evaluation_report]].
   - **Remaining**: human spot-check ~15 graded answers; paired McNemar's significance tests; the "categories-as-hypotheses" framing is now empirically validated (and the 'Graph wins relational' hypothesis falsified).
 
-- [ ] **Human annotations** — 50-100 manually labeled G/Y/R pairs for validating the citation validator
-  - File: `data/test_set/human_annotations.json`
+- [~] **Human annotations** (Prof Rec 2) — ⏳ **BOTH JUDGES VALIDATED 2026-07-06**; only 2nd annotator (Kappa) left
+  - 5-stage blind pipeline built (`_build_human_annotation_sample.py` → `_verify_citations_independently.py` → `_build_review_queues.py` → `_annotate.py` → `_compute_annotation_agreement.py`)
+  - **Correctness: 300/300 → 94.3% agreement** (F1 CORRECT 0.972 / INCORRECT 0.954 / PARTIAL 0.429)
+  - **Citation G/Y/R: 135 stratified (`_build_citation_subset.py`) → 88.9% population-adjusted** (GREEN 97.9% / RED 83.9% / YELLOW 26.3%). Both judges weak on the PARTIAL/YELLOW boundary — humans collapse the middle into decisive calls.
+  - Report: `results/human_annotation_agreement.json`
+  - **Remaining**: recruit a 2nd annotator for Cohen's Kappa (~50-100 overlapping items; tooling ready via `--annotator`). See [[2026-07-06_human-annotation-judge-validation]]
 
 - [ ] **Cross-doc conflict detection** (Decision B from [upgrade.md §6](upgrade.md)) — ~3 hrs
   - Extra LLM call after generation: when sources span ≥2 docs, detect contradictions and surface in answer
@@ -73,25 +82,14 @@
 
 ## Medium Priority (evaluation & thesis)
 
-- [ ] **Run ablation experiments** — 12 configs in `config/experiments/`
-  1. Normal RAG — dense only
-  2. Normal RAG — dense + BM25
-  3. Normal RAG — dense + BM25 + fusion
-  4. Normal RAG — full pipeline (dense + BM25 + RRF + reranker)
-  5. Normal RAG — semantic chunking
-  6. Normal RAG — hierarchical chunking
-  7. Graph RAG
-  8. PageIndex
-  9. Full context stuffing baseline
-  10. Hybrid: Normal + Graph
-  11. Hybrid: Normal + PageIndex
-  12. Agentic routing (bonus)
+- [x] ~~**Run ablation experiments**~~ ✅ **DONE 2026-07-06** (Prof Rec 3) — all 15 configs run to full n=100 via `experiment_manager.py --all`. Results in `results/ablation_results.json` + `comparison_table.csv`. Only `normal_semantic_chunk` BLOCKED (needs re-ingested Qdrant collection). Hybrid + agentic configs deferred. Authoritative accuracy: pageindex 91 / medium 88 / shallow 83 / normal_dense 73 / graph_rag 69 / full_context 56 / graph_entity_only 27 / normal_bm25_only 12. See [[2026-07-06_full-ablation-run-and-significance-tests]]
+  - **+ Statistical significance ✅ DONE 2026-07-06** (Prof Rec 5) — paired McNemar/Wilcoxon + 10k bootstrap CIs (`_significance_tests.py`). PageIndex sig > Normal/Graph; Normal vs Graph n.s.; only BM25→dense sig in Normal ladder; chunk-direct the one sig Graph pillar; full-context sig worse than all three.
 
-- [ ] **Collect evaluation metrics per experiment**
-  - Faithfulness, answer relevancy (RAGAS)
-  - Green/Yellow/Red rates
-  - Latency (ms), token count, API cost
-  - Hit Rate @k, MRR, NDCG @k
+- [~] **Collect evaluation metrics per experiment** — ⏳ mostly done
+  - Green/Yellow/Red rates ✅ (in ablation_results.json per config)
+  - Latency, token count, API cost ✅ (in comparison_table.csv)
+  - Hit Rate @k, MRR ✅ (deterministic retrieval@k per config)
+  - RAGAS faithfulness/relevancy — not wired into the ablation runner (UI-only metric)
 
 - [ ] **Continuous faithfulness score** — `src/validation/continuous_scorer.py` — 0-1 score alongside G/Y/R, show correlation between the two
 

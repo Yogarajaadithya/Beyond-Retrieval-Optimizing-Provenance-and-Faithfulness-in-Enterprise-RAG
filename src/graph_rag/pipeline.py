@@ -63,8 +63,24 @@ class GraphRAGResult:
 class GraphRAGPipeline:
     """End-to-end Graph RAG pipeline: retrieve from Neo4j → generate with GPT-5.4."""
 
-    def __init__(self, top_k: int = 5) -> None:
-        self.retriever = GraphRetriever(top_k=top_k)
+    def __init__(
+        self,
+        top_k: int = 5,
+        *,
+        use_entity: bool = True,
+        use_ppr: bool = True,
+        use_chunk_direct: bool = True,
+        use_chunk_ppr: bool = True,
+        ppr_seed_count: int = 5,
+    ) -> None:
+        self.retriever = GraphRetriever(
+            top_k=top_k,
+            use_entity=use_entity,
+            use_ppr=use_ppr,
+            use_chunk_direct=use_chunk_direct,
+            use_chunk_ppr=use_chunk_ppr,
+            ppr_seed_count=ppr_seed_count,
+        )
 
     def query(self, question: str) -> GraphRAGResult:
         """

@@ -82,9 +82,6 @@ export default function App() {
       }}>
         <div style={{ fontWeight: 700, fontSize: "14px", color: colors.textPrimary, marginRight: "28px", letterSpacing: "-0.01em" }}>
           Multi-Mode RAG System
-          <span style={{ fontWeight: 400, fontSize: "11px", color: colors.textFaint, marginLeft: "8px" }}>
-            Master's Thesis Demo
-          </span>
         </div>
 
         {/* Tabs */}

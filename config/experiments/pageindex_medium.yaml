@@ -1,0 +1,43 @@
+experiment:
+  id: pageindex_medium
+  name: "PageIndex — medium tree (depth 3, top_k 4)"
+  description: |
+    Mid-range retrieval-budget variant of PageIndex. The LLM sees up to
+    3 levels of the tree hierarchy (max_depth=3). top_k = 4. Intended to
+    sit between the shallow and full configs on the accuracy-cost-latency
+    curve, identifying where diminishing returns on tree depth kick in.
+
+mode: pageindex
+
+pageindex:
+  multi_tree: true
+  top_k: 4
+  max_depth: 3                    # LLM sees up to 3 levels of children
+  reasoning_model: "gpt-5.4"
+
+evaluation:
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - citation_precision
+    - citation_recall
+    - green_rate
+    - yellow_rate
+    - red_rate
+    - continuous_faithfulness_mean
+    - latency_ms
+    - latency_select_ms
+    - latency_tree_ms
+    - tokens_prompt
+    - tokens_completion
+    - abstention_rate
+    - selected_docs_count
+
+notes: |
+  Ablation point 2 of 3 for PageIndex depth/budget axis (professor Rec 3).
+  The Faculty Handbook tree has 185 top-level nodes with several levels of
+  sub-sections. Depth 3 covers most policy clauses without exposing the LLM
+  to the full 51+ tool cliff that drives worst-case latency (126s observed
+  on cross-doc disambiguation at unlimited depth).
+  Key question: does accuracy stabilise at depth 3, or is the full depth
+  still needed? The answer shapes the cost-justified default for deployment.

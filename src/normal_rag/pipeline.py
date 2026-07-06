@@ -70,6 +70,7 @@ class NormalRAGPipeline:
     Full Normal RAG retrieval pipeline.
 
     Args:
+        use_dense:    Include dense (Qdrant) retrieval (default True)
         use_bm25:     Include BM25 sparse retrieval (default True)
         use_fusion:   Apply RRF to merge dense + BM25 (default True)
         use_reranker: Apply neural reranker as final step (default True)
@@ -78,11 +79,13 @@ class NormalRAGPipeline:
         rrf_k:        RRF constant (default 60)
 
     Setting use_bm25=False, use_fusion=False, use_reranker=False gives
-    dense-only retrieval — useful for ablation experiments.
+    dense-only retrieval. Setting use_dense=False, use_bm25=True gives
+    BM25-only retrieval — both useful for ablation experiments.
     """
 
     def __init__(
         self,
+        use_dense: bool = True,
         use_bm25: bool = True,
         use_fusion: bool = True,
         use_reranker: bool = True,
@@ -90,6 +93,7 @@ class NormalRAGPipeline:
         final_top_k: int = 5,
         rrf_k: int = 60,
     ) -> None:
+        self.use_dense = use_dense
         self.use_bm25 = use_bm25
         self.use_fusion = use_fusion
         self.use_reranker = use_reranker
@@ -98,8 +102,12 @@ class NormalRAGPipeline:
 
         print("Initializing Normal RAG Pipeline...")
 
-        self.embedder = Embedder()
-        self.vector_store = VectorStore()
+        if use_dense:
+            self.embedder = Embedder()
+            self.vector_store = VectorStore()
+        else:
+            self.embedder = None
+            self.vector_store = None
 
         if use_bm25:
             self.bm25 = SparseRetriever()
@@ -134,18 +142,25 @@ class NormalRAGPipeline:
         t_start = time.time()
 
         # ------------------------------------------------------------------
-        # Step 1: Embed query
+        # Step 1: Embed query (skipped in BM25-only mode)
         # ------------------------------------------------------------------
-        t0 = time.time()
-        query_vector = self.embedder.embed_query(query)
-        latency_embed = (time.time() - t0) * 1000
+        latency_embed = 0.0
+        if self.use_dense and self.embedder:
+            t0 = time.time()
+            query_vector = self.embedder.embed_query(query)
+            latency_embed = (time.time() - t0) * 1000
+        else:
+            query_vector = None
 
         # ------------------------------------------------------------------
-        # Step 2: Dense retrieval (Qdrant)
+        # Step 2: Dense retrieval (Qdrant) — skipped in BM25-only mode
         # ------------------------------------------------------------------
-        t0 = time.time()
-        dense_results = self.vector_store.search(query_vector, top_k=self.candidate_k)
-        latency_dense = (time.time() - t0) * 1000
+        latency_dense = 0.0
+        dense_results = []
+        if self.use_dense and self.vector_store and query_vector is not None:
+            t0 = time.time()
+            dense_results = self.vector_store.search(query_vector, top_k=self.candidate_k)
+            latency_dense = (time.time() - t0) * 1000
 
         # ------------------------------------------------------------------
         # Step 3: BM25 sparse retrieval (optional)
@@ -158,15 +173,17 @@ class NormalRAGPipeline:
             latency_bm25 = (time.time() - t0) * 1000
 
         # ------------------------------------------------------------------
-        # Step 4: RRF fusion (optional)
+        # Step 4: RRF fusion (optional; only meaningful when both retrievers ran)
         # ------------------------------------------------------------------
         latency_fusion = 0.0
-        if self.use_fusion and self.fusion and bm25_results:
+        if self.use_fusion and self.fusion and dense_results and bm25_results:
             t0 = time.time()
             candidates = self.fusion.fuse(
                 dense_results, bm25_results, top_k=self.candidate_k
             )
             latency_fusion = (time.time() - t0) * 1000
+        elif bm25_results and not dense_results:
+            candidates = bm25_results  # BM25-only mode
         else:
             candidates = dense_results
 

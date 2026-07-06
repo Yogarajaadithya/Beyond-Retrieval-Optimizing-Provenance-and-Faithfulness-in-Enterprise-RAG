@@ -73,11 +73,13 @@ class PageIndexPipeline:
         self,
         pdf_path: str | None = None,
         force_rebuild: bool = False,
+        max_depth: int | None = None,
     ) -> None:
         self.trees: dict[str, dict] = {}          # doc_name → tree (list of nodes)
         self.pdf_paths: dict[str, str] = {}       # doc_name → original PDF path
         self._doc_descriptions: dict[str, str] = {}  # doc_name → routing sentence
         self._select_client: AzureOpenAI | None = None
+        self.max_depth: int | None = max_depth     # tree depth limit for ablation
 
         builder = TreeBuilder()
 
@@ -141,6 +143,7 @@ class PageIndexPipeline:
                 tree=tree,
                 pdf_path=pdf_path,
                 top_k=per_doc_k,
+                max_depth=self.max_depth,
             )
             raw_results.extend(per_doc)
         tree_ms = (time.time() - t_tree_start) * 1000
