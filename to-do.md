@@ -47,9 +47,12 @@
 
 ## High Priority (needed before evaluation)
 
-- [~] **Second corpus** (Prof Rec 1) — ⏳ **INGESTED 2026-07-06** (Phases 0–2 done); test set + eval remain
-  - Corpus 2 = **Nestlé, 11 corporate governance/compliance PDFs** (`data/document2/`). Ingested + isolated across all 3 stores: Normal `nestle_corpus2` (376 pts) · Graph `corpus2` DB (2,461 entities) · PageIndex 11 trees in `data/pageindex_corpus2/`. Smoke test (5 Q × 3 modes) PASS. Orchestrator `_ingest_corpus2.py`; 3 bug fixes landed (upsert dedup, payload-index auto-create, vendored `page_index.py` offset crash).
-  - **Remaining**: (3) verified ~50-Q Nestlé test set — the dominant cost; (4) 3-mode eval + significance; (5) generalization analysis vs corpus 1. Also: thread `tree_dir`/`docs_root` into `experiment_manager.py` PageIndex branch before eval. See [[2026-07-06_corpus2-nestle-ingestion]].
+- [x] ~~**Second corpus** (Prof Rec 1)~~ ✅ **DONE END-TO-END 2026-07-07**
+  - Corpus 2 = **Nestlé, 11 docs** ingested + isolated across all 3 stores (Normal `nestle_corpus2` · Graph `corpus2` DB · PageIndex `data/pageindex_corpus2/`). Orchestrator `_ingest_corpus2.py`.
+  - **Verified 62-Q test set** (`test_questions_corpus2.json`, 11/11 docs, 9 categories; `_build_corpus2_testset.py` + `_topup_corpus2.py`).
+  - **Eval** (`_run_corpus2_eval.py`): **PageIndex 73% · Normal 71% · Graph 58%** (`results/corpus2_eval.json`).
+  - **Generalization**: PageIndex wins overall on both corpora; Graph = trustworthy-refusal profile; unanswerable solved by all; BUT PageIndex's cross-doc/multi-hop dominance collapses (lead 14pp→2pp, partly test-set-confounded). See [[2026-07-07_corpus2-generalization-eval]].
+  - **Optional follow-ups**: corpus-2 significance run; a harder hand-curated corpus-2 synthesis subset to de-confound the collapse.
 
 - [ ] **ENABLE_RAGAS switch** — add `ENABLE_RAGAS=true/false` to `.env`, read in `api/routes/query.py` to skip RAGAS evaluation when off. Reduces latency from ~100s to ~40s for Normal RAG.
 

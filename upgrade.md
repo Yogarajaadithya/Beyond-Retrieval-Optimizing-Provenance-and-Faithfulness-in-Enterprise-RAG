@@ -1673,4 +1673,21 @@ Answering the last open professor recommendation (*"add another corpus or the wo
 
 **Status: Recs 3,4,5,6,7 done; Rec 2 both judges validated (2nd-annotator Kappa optional); Rec 1 corpus-2 ingested (test set + eval remain).**
 
-**End of plan. Last reviewed:** 2026-07-06.
+---
+
+### 2026-07-07 — Recommendation 1 COMPLETE: corpus-2 test set + evaluation + generalization analysis
+
+**Phase 3 — verified test set** (`_build_corpus2_testset.py` + `_topup_corpus2.py`): GPT mined **247 facts** from the 11 Nestlé docs (with a mine-time verification gate keeping only facts whose quote is an exact substring) → GPT authored candidates across the 9 v2 categories → **deterministic verification** (same `canon`/`find_verbatim`/`verify_absence` logic as corpus 1). Final **`data/test_set/test_questions_corpus2.json` = 62 verified questions, 11/11 docs, all 9 categories**; every answerable quote an exact in-doc substring, every unanswerable confirmed absent. (A top-up pass covered the 3 docs initially missed by the trim-to-target.)
+
+**Phase 4 — eval** (`_run_corpus2_eval.py`, 62 Q × 3 modes, fair prompt/grading, reuses `experiment_manager` helpers; corpus-2 stores via env + PageIndex `tree_dir`/`docs_root`): **PageIndex 45/62 (73%) · Normal 44 (71%) · Graph 36 (58%)**. Abstain 19/24/39%; GREEN 89/86/92%; Hit@5 74/84/76%; latency 7.6/2.8/1.4s (PageIndex max 12.8s — no cliff); cost $1.20 / $0.36 / $0.36. Results: `results/corpus2_eval.json`.
+
+**Phase 5 — generalization vs corpus 1** (per-type table in the finding):
+- **Generalizes**: PageIndex wins overall on both corpora; Graph = high-GREEN/high-abstain trustworthy-refusal profile; unanswerable solved by all 3 (5/5); Graph strong on numeric (100%); cost/latency ordering stable.
+- **Does NOT generalize**: PageIndex's cross-doc (100→0/5) + multi-hop (92→2/6) synthesis dominance collapses; overall lead 14pp→2pp; Graph drops to clear last.
+- **Honest caveat**: corpus-2 synthesis questions were auto-authored (looser anchoring than corpus-1's hand-built v2), so the synthesis collapse is partly test-set-confounded — the clean generalization claims are the single-source types + overall ranking. No 100s latency cliff on corpus 2 (small docs → no 185-node tree).
+
+**Headline**: the paradigm ranking is **corpus-dependent for synthesis, stable for single-source retrieval** — which is itself the answer to the "case study" critique. Finding: [[2026-07-07_corpus2-generalization-eval]].
+
+**Status: ALL 7 professor recommendations addressed.** Rec 1 (corpus 2) done end-to-end; Rec 2 both judges validated (only optional 2nd-annotator Kappa left); Recs 3–7 done. Remaining thesis work is writing + optional polish (2nd annotator, corpus-2 significance run, harder corpus-2 synthesis subset).
+
+**End of plan. Last reviewed:** 2026-07-07.

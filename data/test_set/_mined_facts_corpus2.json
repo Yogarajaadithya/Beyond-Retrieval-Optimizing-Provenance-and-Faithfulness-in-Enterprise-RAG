@@ -1,0 +1,1786 @@
+{
+  "D1": {
+    "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+    "facts": [
+      {
+        "page_number": 2,
+        "quote": "Issuing department\nGroup Legal and Compliance",
+        "fact": "The issuing department for the Code is Group Legal and Compliance.",
+        "kind": "relation",
+        "verified_item": "Issuing department Group Legal and Compliance"
+      },
+      {
+        "page_number": 2,
+        "quote": "Target audience\nAll employees",
+        "fact": "The Code's target audience is all employees.",
+        "kind": "relation",
+        "verified_item": "Target audience All employees"
+      },
+      {
+        "page_number": 2,
+        "quote": "Date of approval\nApril, 2025",
+        "fact": "The Code was approved in April 2025.",
+        "kind": "number",
+        "verified_item": "Date of approval April, 2025"
+      },
+      {
+        "page_number": 4,
+        "quote": "you must speak up",
+        "fact": "Employees are required to speak up if they observe or suspect a breach of the Code or the law.",
+        "kind": "obligation",
+        "verified_item": "If you observe or suspect behavior that is in breach of our Code or the law, you must speak up. Rest assured that if you raise honest concerns about misconduct at Nestlé, you will be heard."
+      },
+      {
+        "page_number": 5,
+        "quote": "To unlock the power of food to enhance quality of life for everyone, today and for generations to come.",
+        "fact": "Nestlé's stated purpose is to unlock the power of food to enhance quality of life for everyone now and in the future.",
+        "kind": "definition",
+        "verified_item": "To unlock the power of food to enhance quality of life for everyone, today and for generations to come."
+      },
+      {
+        "page_number": 5,
+        "quote": "It sets out the required behaviors for everyone who works at Nestlé",
+        "fact": "The Code defines required behaviors for everyone working at Nestlé.",
+        "kind": "definition",
+        "verified_item": "Our Code of Business Conduct underpins our compliance program. It sets out the required behaviors for everyone who works at Nestlé and guides us in how to conduct ourselves, the Nestlé way."
+      },
+      {
+        "page_number": 8,
+        "quote": "Compliance with the Code is mandatory for all Nestlé employees",
+        "fact": "Following the Code is mandatory for all Nestlé employees.",
+        "kind": "obligation",
+        "verified_item": "Compliance with the Code is mandatory for all Nestlé employees, including our Executive Board, senior leaders, people managers, employees and those who are temporary agency workers. It also applies to our Board of Directors and to all employees of Nestlé Group subsidiary companies."
+      },
+      {
+        "page_number": 8,
+        "quote": "It also applies to our Board of Directors and to all employees of Nestlé Group subsidiary companies.",
+        "fact": "The Code also applies to the Board of Directors and employees of Nestlé Group subsidiary companies.",
+        "kind": "relation",
+        "verified_item": "Compliance with the Code is mandatory for all Nestlé employees, including our Executive Board, senior leaders, people managers, employees and those who are temporary agency workers. It also applies to our Board of Directors and to all employees of Nestlé Group subsidiary companies."
+      },
+      {
+        "page_number": 8,
+        "quote": "Our suppliers and business partners are expected to follow equivalent standards of ethical practice",
+        "fact": "Suppliers and business partners are expected to follow equivalent ethical standards.",
+        "kind": "obligation",
+        "verified_item": "Our suppliers and business partners are expected to follow equivalent standards of ethical practice as set out in the Nestlé Responsible Sourcing Core Requirements and our Corporate Business Principles."
+      },
+      {
+        "page_number": 9,
+        "quote": "If the answer to any of these questions is “no” or “I’m unsure”, it’s probably not the right thing to do.",
+        "fact": "If a decision-making guide question is answered no or unsure, the action is probably inappropriate.",
+        "kind": "relation",
+        "verified_item": "If the answer to any of these questions is “no” or “I’m unsure”, it’s probably not the right thing to do. Stop and seek guidance from your people manager, Human Resources or local Legal & Compliance team."
+      },
+      {
+        "page_number": 10,
+        "quote": "Failure to comply with the Code, the Corporate Business Principles or company policy may result in disciplinary action, including the possibility of dismissal.",
+        "fact": "Non-compliance may lead to disciplinary action, including possible dismissal.",
+        "kind": "relation",
+        "verified_item": "Failure to comply with the Code, the Corporate Business Principles or company policy may result in disciplinary action, including the possibility of dismissal. In serious cases, there may also be civil or criminal sanctions for individuals or for Nestlé."
+      },
+      {
+        "page_number": 10,
+        "quote": "We must comply with applicable laws and regulations.",
+        "fact": "Employees must comply with applicable laws and regulations.",
+        "kind": "obligation",
+        "verified_item": "We must comply with applicable laws and regulations. In cases where local laws and regulations may conflict with the Code, or if something is unclear, consult the Legal and Compliance team for guidance."
+      },
+      {
+        "page_number": 11,
+        "quote": "It is operated by an independent third party and is available 24 hours a day, every day, from any location.",
+        "fact": "Nestlé's Speak Up system is run by an independent third party and is available continuously from any location.",
+        "kind": "number",
+        "verified_item": "Report your concern through Nestlé’s confidential Speak Up system. It is operated by an independent third party and is available 24 hours a day, every day, from any location. Reports may be submitted anonymously where permitted by law."
+      },
+      {
+        "page_number": 11,
+        "quote": "Retaliation against anyone who makes a report in good faith is strictly prohibited.",
+        "fact": "Retaliation against a person who reports in good faith is prohibited.",
+        "kind": "obligation",
+        "verified_item": "Retaliation against anyone who makes a report in good faith is strictly prohibited. Knowingly reporting false or misleading information is unacceptable and subject to disciplinary action. It may also lead to civil or criminal action."
+      },
+      {
+        "page_number": 11,
+        "quote": "Employees must cooperate in internal investigations regarding potential misconduct.",
+        "fact": "Employees are required to cooperate in internal misconduct investigations.",
+        "kind": "obligation",
+        "verified_item": "If you make a report, you may be contacted for more information. A fair and impartial investigation will follow, and you will be kept informed within the limits of confidentiality and privacy. Employees must cooperate in internal investigations regarding potential misconduct."
+      },
+      {
+        "page_number": 14,
+        "quote": "We do not target marketing communication to children under six years of age",
+        "fact": "Nestlé does not target marketing communications to children younger than six.",
+        "kind": "number",
+        "verified_item": "A. Yes. All Nestlé products are in scope of our Marketing Communication to Children Policy. We do not target marketing communication to children under six years of age, and we do not partner with influencers below 18 years of age, nor do we collect personal data from young people under 18 years of age for the purpose of serving marketing communication. Specific products must follow additional rules such as not targeting children under 16 years of age through paid media advertising."
+      },
+      {
+        "page_number": 14,
+        "quote": "we do not partner with influencers below 18 years of age",
+        "fact": "Nestlé does not partner with influencers under 18 years old.",
+        "kind": "number",
+        "verified_item": "A. Yes. All Nestlé products are in scope of our Marketing Communication to Children Policy. We do not target marketing communication to children under six years of age, and we do not partner with influencers below 18 years of age, nor do we collect personal data from young people under 18 years of age for the purpose of serving marketing communication. Specific products must follow additional rules such as not targeting children under 16 years of age through paid media advertising."
+      },
+      {
+        "page_number": 14,
+        "quote": "nor do we collect personal data from young people under 18 years of age for the purpose of serving marketing communication.",
+        "fact": "Nestlé does not collect personal data from people under 18 for serving marketing communications.",
+        "kind": "number",
+        "verified_item": "A. Yes. All Nestlé products are in scope of our Marketing Communication to Children Policy. We do not target marketing communication to children under six years of age, and we do not partner with influencers below 18 years of age, nor do we collect personal data from young people under 18 years of age for the purpose of serving marketing communication. Specific products must follow additional rules such as not targeting children under 16 years of age through paid media advertising."
+      },
+      {
+        "page_number": 16,
+        "quote": "We monitor our performance toward a ‘zero harm’ working environment",
+        "fact": "Nestlé monitors performance with the goal of a zero-harm working environment.",
+        "kind": "definition",
+        "verified_item": "Each of us is responsible for upholding our culture of safety and health, preventing work-related incidents and work-related illnesses, and protecting ourselves, our colleagues and external workers within Nestlé premises. We monitor our performance toward a ‘zero harm’ working environment and strive for continuous improvement in our practices."
+      },
+      {
+        "page_number": 17,
+        "quote": "We have zero tolerance for any form of violence, harassment or discrimination.",
+        "fact": "Nestlé states zero tolerance for violence, harassment, and discrimination.",
+        "kind": "definition",
+        "verified_item": "Respect has a special and powerful meaning at Nestlé. It profoundly influences the way we work and run our business. We celebrate the diversity of cultures and ways of thinking within Nestlé, which help us unlock the full potential of our people and our business. Our inclusive workplace is one in which everyone can thrive in a collaborative and respectful environment, feeling valued and safe. We promote the inclusion of all communities, cultures and ages in our workforce, continually working to enhance gender balance and provide equal opportunities. We have zero tolerance for any form of violence, harassment or discrimination."
+      },
+      {
+        "page_number": 17,
+        "quote": "Discrimination on the basis of any protected characteristic is prohibited",
+        "fact": "Discrimination based on protected characteristics is prohibited.",
+        "kind": "obligation",
+        "verified_item": "Discrimination on the basis of any protected characteristic is prohibited, including:"
+      },
+      {
+        "page_number": 18,
+        "quote": "We respect and promote human rights across our value chain in line with the United Nations Guiding Principles and the Ten Principles of the UN Global Compact.",
+        "fact": "Nestlé says it respects and promotes human rights across its value chain in line with UN Guiding Principles and the UN Global Compact.",
+        "kind": "relation",
+        "verified_item": "We respect and promote human rights across our value chain in line with the United Nations Guiding Principles and the Ten Principles of the UN Global Compact. We seek to maintain dialogue with stakeholders about our efforts to mitigate and remedy harms, with a focus on vulnerable groups. We expect our suppliers and business partners to uphold similar standards and manage risks throughout their value chains."
+      },
+      {
+        "page_number": 19,
+        "quote": "Our suppliers and business partners must adhere to Nestlé’s Responsible Sourcing Core Requirements to do business with us.",
+        "fact": "Suppliers and business partners must follow Nestlé's Responsible Sourcing Core Requirements to do business with Nestlé.",
+        "kind": "obligation",
+        "verified_item": "* Be mindful of how your actions at work contribute to our carbon footprint and impact the natural environment. Reduce, reuse and recycle wherever possible and take steps to mitigate negative impacts where you can. * Make sure we know with whom we are working by following our selection and tendering processes for business partners. * Act on any breach of our standards. Our suppliers and business partners must adhere to Nestlé’s Responsible Sourcing Core Requirements to do business with us."
+      },
+      {
+        "page_number": 22,
+        "quote": "Direct reporting relationship between family members, partners and close associates is not allowed.",
+        "fact": "Direct reporting relationships involving family members, partners, or close associates are not allowed.",
+        "kind": "obligation",
+        "verified_item": "Direct reporting relationship between family members, partners and close associates is not allowed. Indirect reporting lines must be declared and assessed on a case-by-case basis."
+      },
+      {
+        "page_number": 23,
+        "quote": "We discourage the exchange of gifts, entertainment and hospitality.",
+        "fact": "Nestlé discourages exchanging gifts, entertainment, and hospitality.",
+        "kind": "definition",
+        "verified_item": "* We discourage the exchange of gifts, entertainment and hospitality. * If cultural traditions or local practices warrant their exchange, use good judgment and make sure they are modest, reasonable and connected to a legitimate purpose. * Comply with your local policy and value limits and follow the rules for disclosing and registering gifts, entertainment and hospitality. If no such policy is available, our minimum requirements and the strictest local practice should be followed. * Never offer or accept any gift, entertainment or hospitality taking the form of cash, loans, **kickbacks** or other cash equivalents, regardless of their value."
+      },
+      {
+        "page_number": 23,
+        "quote": "Never offer or accept any gift, entertainment or hospitality taking the form of cash, loans, **kickbacks** or other cash equivalents, regardless of their value.",
+        "fact": "Cash, loans, kickbacks, and other cash equivalents must never be offered or accepted as gifts, entertainment, or hospitality.",
+        "kind": "obligation",
+        "verified_item": "* We discourage the exchange of gifts, entertainment and hospitality. * If cultural traditions or local practices warrant their exchange, use good judgment and make sure they are modest, reasonable and connected to a legitimate purpose. * Comply with your local policy and value limits and follow the rules for disclosing and registering gifts, entertainment and hospitality. If no such policy is available, our minimum requirements and the strictest local practice should be followed. * Never offer or accept any gift, entertainment or hospitality taking the form of cash, loans, **kickbacks** or other cash equivalents, regardless of their value."
+      },
+      {
+        "page_number": 24,
+        "quote": "Nestlé has zero tolerance for bribery and corruption.",
+        "fact": "Nestlé states zero tolerance for bribery and corruption.",
+        "kind": "definition",
+        "verified_item": "Nestlé has zero tolerance for bribery and corruption. We adhere to anti-bribery laws and our anti-corruption commitments under the UN Global Compact. We succeed based on our brand value, the quality of our products, our competitiveness and our sustainability performance, not by trying to obtain improper advantages."
+      },
+      {
+        "page_number": 24,
+        "quote": "Facilitation payments",
+        "fact": "The policy specifically identifies facilitation payments as a bribery-related issue.",
+        "kind": "definition",
+        "verified_item": "* Be aware of bribery and corruption risks in your part of the business and stay alert to interactions which could look unethical to others. * Never offer or promise any personal or improper advantage, financial or otherwise, to influence a decision from a third party, nor accept anything of value in return for an improper favor. This includes indirect kickbacks or payments to family members or other close associates. * Ensure all business and financial transactions are properly recorded, classified, and documented. This includes gifts, entertainment, hospitality, scholarships, grants, sponsorships and charitable contributions. * Be cautious when dealing with government officials or public sector employees. **Facilitation payments** to secure or ‘fast track’ routine administrative actions may also be bribes and are not acceptable."
+      },
+      {
+        "page_number": 24,
+        "quote": "may also be bribes and are not acceptable.",
+        "fact": "Facilitation payments may be considered bribes and are not acceptable.",
+        "kind": "obligation",
+        "verified_item": "* Be aware of bribery and corruption risks in your part of the business and stay alert to interactions which could look unethical to others. * Never offer or promise any personal or improper advantage, financial or otherwise, to influence a decision from a third party, nor accept anything of value in return for an improper favor. This includes indirect kickbacks or payments to family members or other close associates. * Ensure all business and financial transactions are properly recorded, classified, and documented. This includes gifts, entertainment, hospitality, scholarships, grants, sponsorships and charitable contributions. * Be cautious when dealing with government officials or public sector employees. **Facilitation payments** to secure or ‘fast track’ routine administrative actions may also be bribes and are not acceptable."
+      },
+      {
+        "page_number": 25,
+        "quote": "Nestlé prohibits such contributions, except those made by the parent company in Switzerland.",
+        "fact": "Nestlé prohibits political contributions except those made by the parent company in Switzerland.",
+        "kind": "obligation",
+        "verified_item": "A. Election laws in many jurisdictions prohibit political contributions by corporations to political parties or candidates. Nestlé prohibits such contributions, except those made by the parent company in Switzerland. Any such contributions or deviations from this policy must be approved by the CEO and the Chair."
+      }
+    ]
+  },
+  "D2": {
+    "doc_name": "Corporate Business Principles ",
+    "facts": [
+      {
+        "page_number": 2,
+        "quote": "Target audience All employees",
+        "fact": "The target audience is all employees.",
+        "kind": "relation",
+        "verified_item": "Target audience All employees"
+      },
+      {
+        "page_number": 2,
+        "quote": "Date of approval April 2020, updated January 2025",
+        "fact": "The document was approved in April 2020 and updated in January 2025.",
+        "kind": "number",
+        "verified_item": "Date of approval April 2020, updated January 2025"
+      },
+      {
+        "page_number": 3,
+        "quote": "Creating Shared Value (CSV) is fundamental to how we do business at Nestlé.",
+        "fact": "Creating Shared Value is a core part of how Nestlé conducts business.",
+        "kind": "definition",
+        "verified_item": "Creating Shared Value (CSV) is fundamental to how we do business at Nestlé. We believe that our company will be successful in the long term only by creating value for our people, communities and shareholders, as well as for society and for the environment. Our activities and products should make a positive difference to society while contributing to Nestlé’s ongoing success."
+      },
+      {
+        "page_number": 3,
+        "quote": "Where our own principles and policies are stricter than local legislation, the higher standard applies.",
+        "fact": "If Nestlé rules are stricter than local law, the stricter standard must be followed.",
+        "kind": "obligation",
+        "verified_item": "On the foundation of strong business ethics and compliance, we do business sustainably and in a way that creates shared value. We conduct business in an ethical and principles-based manner even in the absence of legal or regulatory frameworks. Where our own principles and policies are stricter than local legislation, the higher standard applies. This helps Nestlé meet societal expectations and distinguishes us in the marketplace."
+      },
+      {
+        "page_number": 3,
+        "quote": "require adherence to them from all our employees around the world.",
+        "fact": "All employees worldwide are required to adhere to these principles.",
+        "kind": "obligation",
+        "verified_item": "As the Chair and the Chief Executive Officer of Nestlé, we are committed to making sure that our entire Company is managed and acts according to these principles and require adherence to them from all our employees around the world."
+      },
+      {
+        "page_number": 4,
+        "quote": "6. Compliance",
+        "fact": "Compliance is one of the six main categories in the document structure.",
+        "kind": "relation",
+        "verified_item": "6. Compliance"
+      },
+      {
+        "page_number": 5,
+        "quote": "Our commitment is to never compromise on the safety of any product.",
+        "fact": "Nestlé states it will not compromise on product safety.",
+        "kind": "obligation",
+        "verified_item": "Our commitment is to never compromise on the safety of any product. Our Quality Policy summarizes the essential elements of our commitment, including:"
+      },
+      {
+        "page_number": 5,
+        "quote": "Maintaining high food safety standards in all countries in which we operate;",
+        "fact": "Nestlé commits to high food safety standards in every country where it operates.",
+        "kind": "obligation",
+        "verified_item": "* Developing, manufacturing and providing products and services that are trusted and preferred in order to enhance quality of life and contribute to a healthier future; * Maintaining high food safety standards in all countries in which we operate; * Challenging ourselves to continuously improve our management systems to guarantee product quality and safety aiming for zero defects; and * Inspiring ownership of product quality and safety by all employees and third parties in our value chain."
+      },
+      {
+        "page_number": 5,
+        "quote": "Science supports all of our health claims.",
+        "fact": "Nestlé says its health claims are backed by science.",
+        "kind": "local_fact",
+        "verified_item": "Our communications aim to make a positive impact on consumers' lives. We are committed to responsible, reliable consumer communication that empowers consumers to make informed choices and promotes healthier diets. We provide an accurate representation of foods in a way that does not encourage over-consumption. Science supports all of our health claims."
+      },
+      {
+        "page_number": 5,
+        "quote": "These principles apply equally, everywhere.",
+        "fact": "The infant nutrition principles are intended to apply uniformly in all locations.",
+        "kind": "relation",
+        "verified_item": "These principles apply equally, everywhere. Our infant food marketing is conducted in accordance with the World Health Organization (WHO) International Code of Marketing of Breast-milk Substitutes and subsequent World Health Assembly (WHA) resolutions, as implemented by each member state of the WHO. Additionally, we have implemented the \"FTSE4Good\" criteria. In countries classified as 'high risk' for child malnutrition and mortality, we comply with our specific rules, going beyond local legal requirements when these are less strict. In these countries, we do not promote infant formulas nor \"follow-up\" formulas for children under 12 months of age."
+      },
+      {
+        "page_number": 5,
+        "quote": "we do not promote infant formulas nor \"follow-up\" formulas for children under 12 months of age.",
+        "fact": "In high-risk countries, Nestlé does not promote infant or follow-up formulas for children under 12 months.",
+        "kind": "obligation",
+        "verified_item": "These principles apply equally, everywhere. Our infant food marketing is conducted in accordance with the World Health Organization (WHO) International Code of Marketing of Breast-milk Substitutes and subsequent World Health Assembly (WHA) resolutions, as implemented by each member state of the WHO. Additionally, we have implemented the \"FTSE4Good\" criteria. In countries classified as 'high risk' for child malnutrition and mortality, we comply with our specific rules, going beyond local legal requirements when these are less strict. In these countries, we do not promote infant formulas nor \"follow-up\" formulas for children under 12 months of age."
+      },
+      {
+        "page_number": 6,
+        "quote": "We respect and promote human rights in our operations and entire value chain",
+        "fact": "Nestlé says it respects and promotes human rights across its operations and value chain.",
+        "kind": "obligation",
+        "verified_item": "We respect and promote human rights in our operations and entire value chain, in line with the United Nations Guiding Principles and the Ten Principles of the UN Global Compact."
+      },
+      {
+        "page_number": 6,
+        "quote": "zero tolerance to child labour, forced labour and modern slavery.",
+        "fact": "Nestlé has zero tolerance for child labour, forced labour, and modern slavery.",
+        "kind": "obligation",
+        "verified_item": "In particular, we take action against any violations of human rights in our operations and value chain, with zero tolerance to child labour, forced labour and modern slavery."
+      },
+      {
+        "page_number": 6,
+        "quote": "We do not tolerate any discrimination due to origin, nationality, religion, race, gender, age, physical condition, sexual orientation,",
+        "fact": "Nestlé prohibits discrimination on listed grounds including origin, nationality, religion, race, gender, age, physical condition, and sexual orientation.",
+        "kind": "obligation",
+        "verified_item": "We do not tolerate any discrimination due to origin, nationality, religion, race, gender, age, physical condition, sexual orientation, or engage in or permit any kind of harassment based on any of the above or for any other reason."
+      },
+      {
+        "page_number": 6,
+        "quote": "Our managers must promote awareness and knowledge of safety and health",
+        "fact": "Managers are required to promote safety and health awareness and knowledge.",
+        "kind": "obligation",
+        "verified_item": "Our policy on safe and healthy lives at work establishes safety and health as an integral component of our value of respect for ourselves and for others around us. We recognize and require that everyone plays an active role in maintaining a safe and healthy working environment. Our managers must promote awareness and knowledge of safety and health to employees, contractors and anyone else related to or impacted by our business activities."
+      },
+      {
+        "page_number": 7,
+        "quote": "We expect all of our suppliers to comply with the Nestlé Responsible Sourcing Standard.",
+        "fact": "All suppliers are expected to comply with the Nestlé Responsible Sourcing Standard.",
+        "kind": "obligation",
+        "verified_item": "We expect all of our suppliers to comply with the Nestlé Responsible Sourcing Standard. We verify supplier compliance with our requirements on a regular basis."
+      },
+      {
+        "page_number": 7,
+        "quote": "We verify supplier compliance with our requirements on a regular basis.",
+        "fact": "Nestlé regularly checks whether suppliers comply with its requirements.",
+        "kind": "local_fact",
+        "verified_item": "We expect all of our suppliers to comply with the Nestlé Responsible Sourcing Standard. We verify supplier compliance with our requirements on a regular basis."
+      },
+      {
+        "page_number": 7,
+        "quote": "achieve net-zero emissions by no later than 2050",
+        "fact": "Nestlé targets net-zero emissions by 2050 at the latest.",
+        "kind": "number",
+        "verified_item": "At all stages of the product life cycle we strive to use natural resources efficiently. We favor the use of sustainably managed renewable resources and target zero waste in our operations. We are committed to reduce our greenhouse gas emissions and achieve net-zero emissions by no later than 2050, in line with the ‘Business Ambition for 1.5°C’ pledge including in our upstream value chain, where we will also support farmers and suppliers to adapt to climate change and new environmental standards, as well as regenerative agricultural initiatives."
+      },
+      {
+        "page_number": 8,
+        "quote": "Nestlé prohibits its employees, service providers and agents from engaging in bribery and corruption",
+        "fact": "Employees, service providers, and agents are prohibited from bribery and corruption.",
+        "kind": "obligation",
+        "verified_item": "* Nestlé acts legally and honestly, disclosing and resolving conflicts of interests in a fair and transparent manner. * Nestlé competes in full compliance with all applicable antitrust, competition and fair dealing laws, systematically rejecting anti-competitive activities. Within the bounds of applicable law, we support collaboration with those sharing our concerns on appropriate issues to work together towards shared solutions. * Nestlé prohibits its employees, service providers and agents from engaging in bribery and corruption, along with conduct that could give rise to the appearance or suspicion of such illicit activities. * Nestlé ensures the accuracy of financial records and alignment with Nestlé’s accounting standards to fulfill our obligations to shareholders, regulators and other stakeholders."
+      },
+      {
+        "page_number": 8,
+        "quote": "recognizes privacy as being a fundamental human right.",
+        "fact": "Nestlé recognizes privacy as a fundamental human right.",
+        "kind": "definition",
+        "verified_item": "Nestlé respects the rights of individuals in relation to their personal data and recognizes privacy as being a fundamental human right. Nestlé’s commitment to protect personal data and privacy is reflected in our Global Privacy Program. This Program ensures that privacy is embedded into our business operations and that the personal data we collect is processed lawfully and fairly, is kept secure against unauthorized processing, unlawful or accidental destruction, loss or misuse, and is deleted when it is no longer required."
+      },
+      {
+        "page_number": 9,
+        "quote": "everyone in the organization is encouraged to speak openly on any matter.",
+        "fact": "All employees are encouraged to speak openly about any issue.",
+        "kind": "obligation",
+        "verified_item": "Internal interaction and communication Internal interaction and communication We promote an inspiring, innovative, transparent and open work environment, where each employee is respected, has the liberty to engage, create and contribute, always with the ability to speak up. Therefore, everyone in the organization is encouraged to speak openly on any matter. Each employee is free to discuss any matter with his or her line manager and, in order to ensure the continuous evolution of such work environment, can approach Human Resources, Compliance or access our Integrity hotline with full confidentiality."
+      },
+      {
+        "page_number": 10,
+        "quote": "The Nestlé Corporate Business Principles are mandatory for all Nestlé employees,",
+        "fact": "The Corporate Business Principles are mandatory for every Nestlé employee.",
+        "kind": "obligation",
+        "verified_item": "The Nestlé Corporate Business Principles are mandatory for all Nestlé employees, and are supported by our Code of Business Conduct and other policies. We integrate them into our business planning, activities, operations, performance reviews and auditing. Where our own principles and policies differ from local legislation the higher standard applies."
+      },
+      {
+        "page_number": 10,
+        "quote": "We investigate all concerns raised and prohibit retaliation against any employee for such reports made in good faith.",
+        "fact": "Nestlé investigates reported concerns and forbids retaliation for good-faith reports.",
+        "kind": "obligation",
+        "verified_item": "Internal and external Nestlé grievance mechanisms are widely accessible, so that both our employees and external stakeholders can raise concerns about potential instances of non-compliance. We investigate all concerns raised and prohibit retaliation against any employee for such reports made in good faith."
+      },
+      {
+        "page_number": 10,
+        "quote": "Findings and recommendations are reported through the Board Audit Committee to the Nestlé S.A. Board of Directors.",
+        "fact": "Findings and recommendations are escalated through the Board Audit Committee to the Nestlé S.A. Board of Directors.",
+        "kind": "relation",
+        "verified_item": "Findings and recommendations are reported through the Board Audit Committee to the Nestlé S.A. Board of Directors."
+      }
+    ]
+  },
+  "D3": {
+    "doc_name": "Nestlé Human Rights Policy (June 2023)",
+    "facts": [
+      {
+        "page_number": 2,
+        "quote": "Group Legal and Compliance",
+        "fact": "The issuing department is Group Legal and Compliance.",
+        "kind": "relation",
+        "verified_item": "Issuing department Group Legal and Compliance"
+      },
+      {
+        "page_number": 2,
+        "quote": "Public; all employees",
+        "fact": "The target audience includes the public and all employees.",
+        "kind": "relation",
+        "verified_item": "Target audience Public; all employees"
+      },
+      {
+        "page_number": 2,
+        "quote": "Executive Board of Nestlé S.A.",
+        "fact": "The policy approver is the Executive Board of Nestlé S.A.",
+        "kind": "relation",
+        "verified_item": "Approver Executive Board of Nestlé S.A."
+      },
+      {
+        "page_number": 2,
+        "quote": "June 2023",
+        "fact": "The policy was approved in June 2023.",
+        "kind": "number",
+        "verified_item": "Date of approval June 2023"
+      },
+      {
+        "page_number": 3,
+        "quote": "People and respect for human rights are at the core of Nestlé’s culture and values",
+        "fact": "Nestlé states that people and respect for human rights are central to its culture and values.",
+        "kind": "local_fact",
+        "verified_item": "People and respect for human rights are at the core of Nestlé’s culture and values and one of our main Corporate Business Principles. Our commitment to respecting and promoting human rights is critical to our business strategy and a key part of our ambition to enable a just transition to a regenerative food system at scale. Our vision of a regenerative food system has people at the center. Along with sustainable, nutritious, and affordable food for the global population, a regenerative food system needs to provide resilient, fair livelihoods and dignified work for people across the world to support themselves and their families."
+      },
+      {
+        "page_number": 3,
+        "quote": "We respect and promote human rights in our operations and entire value chain",
+        "fact": "Nestlé says it respects and promotes human rights in its operations and across its entire value chain.",
+        "kind": "local_fact",
+        "verified_item": "We respect and promote human rights in our operations and entire value chain, in line with the United Nations Guiding Principles on Business and Human Rights (UNGPs) and the Ten Principles of the UN Global Compact. We are committed to the International Bill of Human Rights and the principles concerning fundamental rights set out in the International Labor Organization’s Declaration on the Fundamental Principles and Rights at Work. We are committed to the ILO Tripartite Declaration of Principles concerning Multinational Enterprises and Social Policy, and the OECD Guidelines for Multinational Enterprises. We respect and promote the rights of environmental, land and human rights defenders (HRDs) as defined by the UN Declaration on HRDs<sup>1</sup>. We acknowledge their important role in the civic space, and we have no tolerance for violence, threats or attacks, or intimidation on them or their families. We are committed to not interfere with the work of human rights defenders nor to tolerate retaliation against them."
+      },
+      {
+        "page_number": 3,
+        "quote": "in line with the United Nations Guiding Principles on Business and Human Rights (UNGPs)",
+        "fact": "Nestlé aligns its human rights approach with the UN Guiding Principles on Business and Human Rights.",
+        "kind": "relation",
+        "verified_item": "We respect and promote human rights in our operations and entire value chain, in line with the United Nations Guiding Principles on Business and Human Rights (UNGPs) and the Ten Principles of the UN Global Compact. We are committed to the International Bill of Human Rights and the principles concerning fundamental rights set out in the International Labor Organization’s Declaration on the Fundamental Principles and Rights at Work. We are committed to the ILO Tripartite Declaration of Principles concerning Multinational Enterprises and Social Policy, and the OECD Guidelines for Multinational Enterprises. We respect and promote the rights of environmental, land and human rights defenders (HRDs) as defined by the UN Declaration on HRDs<sup>1</sup>. We acknowledge their important role in the civic space, and we have no tolerance for violence, threats or attacks, or intimidation on them or their families. We are committed to not interfere with the work of human rights defenders nor to tolerate retaliation against them."
+      },
+      {
+        "page_number": 3,
+        "quote": "We are committed to the International Bill of Human Rights",
+        "fact": "Nestlé commits to the International Bill of Human Rights.",
+        "kind": "relation",
+        "verified_item": "We respect and promote human rights in our operations and entire value chain, in line with the United Nations Guiding Principles on Business and Human Rights (UNGPs) and the Ten Principles of the UN Global Compact. We are committed to the International Bill of Human Rights and the principles concerning fundamental rights set out in the International Labor Organization’s Declaration on the Fundamental Principles and Rights at Work. We are committed to the ILO Tripartite Declaration of Principles concerning Multinational Enterprises and Social Policy, and the OECD Guidelines for Multinational Enterprises. We respect and promote the rights of environmental, land and human rights defenders (HRDs) as defined by the UN Declaration on HRDs<sup>1</sup>. We acknowledge their important role in the civic space, and we have no tolerance for violence, threats or attacks, or intimidation on them or their families. We are committed to not interfere with the work of human rights defenders nor to tolerate retaliation against them."
+      },
+      {
+        "page_number": 3,
+        "quote": "We respect and promote the rights of environmental, land and human rights defenders (HRDs)",
+        "fact": "Nestlé says it respects and promotes the rights of environmental, land, and human rights defenders.",
+        "kind": "local_fact",
+        "verified_item": "We respect and promote human rights in our operations and entire value chain, in line with the United Nations Guiding Principles on Business and Human Rights (UNGPs) and the Ten Principles of the UN Global Compact. We are committed to the International Bill of Human Rights and the principles concerning fundamental rights set out in the International Labor Organization’s Declaration on the Fundamental Principles and Rights at Work. We are committed to the ILO Tripartite Declaration of Principles concerning Multinational Enterprises and Social Policy, and the OECD Guidelines for Multinational Enterprises. We respect and promote the rights of environmental, land and human rights defenders (HRDs) as defined by the UN Declaration on HRDs<sup>1</sup>. We acknowledge their important role in the civic space, and we have no tolerance for violence, threats or attacks, or intimidation on them or their families. We are committed to not interfere with the work of human rights defenders nor to tolerate retaliation against them."
+      },
+      {
+        "page_number": 3,
+        "quote": "we have no tolerance for violence, threats or attacks, or intimidation on them or their families.",
+        "fact": "Nestlé states it does not tolerate violence, threats, attacks, or intimidation against human rights defenders or their families.",
+        "kind": "obligation",
+        "verified_item": "We respect and promote human rights in our operations and entire value chain, in line with the United Nations Guiding Principles on Business and Human Rights (UNGPs) and the Ten Principles of the UN Global Compact. We are committed to the International Bill of Human Rights and the principles concerning fundamental rights set out in the International Labor Organization’s Declaration on the Fundamental Principles and Rights at Work. We are committed to the ILO Tripartite Declaration of Principles concerning Multinational Enterprises and Social Policy, and the OECD Guidelines for Multinational Enterprises. We respect and promote the rights of environmental, land and human rights defenders (HRDs) as defined by the UN Declaration on HRDs<sup>1</sup>. We acknowledge their important role in the civic space, and we have no tolerance for violence, threats or attacks, or intimidation on them or their families. We are committed to not interfere with the work of human rights defenders nor to tolerate retaliation against them."
+      },
+      {
+        "page_number": 3,
+        "quote": "We are committed to not interfere with the work of human rights defenders nor to tolerate retaliation against them.",
+        "fact": "Nestlé commits not to interfere with human rights defenders' work and not to tolerate retaliation against them.",
+        "kind": "obligation",
+        "verified_item": "We respect and promote human rights in our operations and entire value chain, in line with the United Nations Guiding Principles on Business and Human Rights (UNGPs) and the Ten Principles of the UN Global Compact. We are committed to the International Bill of Human Rights and the principles concerning fundamental rights set out in the International Labor Organization’s Declaration on the Fundamental Principles and Rights at Work. We are committed to the ILO Tripartite Declaration of Principles concerning Multinational Enterprises and Social Policy, and the OECD Guidelines for Multinational Enterprises. We respect and promote the rights of environmental, land and human rights defenders (HRDs) as defined by the UN Declaration on HRDs<sup>1</sup>. We acknowledge their important role in the civic space, and we have no tolerance for violence, threats or attacks, or intimidation on them or their families. We are committed to not interfere with the work of human rights defenders nor to tolerate retaliation against them."
+      },
+      {
+        "page_number": 3,
+        "quote": "Human rights defenders are individuals or groups who act to promote, protect or strive for the protection and realization of human rights",
+        "fact": "The policy defines human rights defenders as individuals or groups acting to promote or protect human rights.",
+        "kind": "definition",
+        "verified_item": "<sup>1</sup> Human rights defenders are individuals or groups who act to promote, protect or strive for the protection and realization of human rights and fundamental freedoms through peaceful means."
+      },
+      {
+        "page_number": 4,
+        "quote": "We have due diligence processes in place to assess, address and report transparently on actual and potential human rights risks across our value chain",
+        "fact": "Nestlé says it has due diligence processes to assess, address, and transparently report actual and potential human rights risks across its value chain.",
+        "kind": "local_fact",
+        "verified_item": "We have due diligence processes in place to assess, address and report transparently on actual and potential human rights risks across our value chain in line with the UNGPs. Our <u>salient issue action plans</u> articulate our strategy for assessing, addressing, monitoring and reporting on each human rights-related issue we identified as salient, defining what we need to do across our value chain, as well as what collective action can be taken."
+      },
+      {
+        "page_number": 4,
+        "quote": "We are committed to providing or supporting access to remedy",
+        "fact": "Nestlé commits to providing or supporting access to remedy.",
+        "kind": "obligation",
+        "verified_item": "We are committed to providing or supporting access to remedy when we find or become aware of adverse human rights impacts within our value chain as well as in the landscape/ jurisdictional initiatives and on-the-ground projects we support. We provide Nestlé employees and all external stakeholders with a dedicated hotline, <u>Speak Up</u>, for raising grievances and seeking remedy. This communication channel is independently operated by a third party to ensure anonymity, when requested. We investigate all concerns raised and prohibit retaliation for reports made in good faith. We expect all our suppliers to comply with our <u>Nestlé Responsible Sourcing Core Requirements</u> and verify supplier compliance with our requirements on a regular basis. We commit to the same principles in our relationships with suppliers and expect them to act accordingly with their own suppliers, including through adequate human rights due diligence systems and grievance mechanisms. We expect our suppliers to act transparently and to commit to continuous improvement in their operations. In this spirit of continuous improvement, we support the establishment of milestones to improve practices and contribute to intervention projects. Failure to continuously improve could lead to delisting."
+      },
+      {
+        "page_number": 4,
+        "quote": "This communication channel is independently operated by a third party to ensure anonymity, when requested.",
+        "fact": "The Speak Up channel is run by an independent third party to ensure anonymity when requested.",
+        "kind": "relation",
+        "verified_item": "We are committed to providing or supporting access to remedy when we find or become aware of adverse human rights impacts within our value chain as well as in the landscape/ jurisdictional initiatives and on-the-ground projects we support. We provide Nestlé employees and all external stakeholders with a dedicated hotline, <u>Speak Up</u>, for raising grievances and seeking remedy. This communication channel is independently operated by a third party to ensure anonymity, when requested. We investigate all concerns raised and prohibit retaliation for reports made in good faith. We expect all our suppliers to comply with our <u>Nestlé Responsible Sourcing Core Requirements</u> and verify supplier compliance with our requirements on a regular basis. We commit to the same principles in our relationships with suppliers and expect them to act accordingly with their own suppliers, including through adequate human rights due diligence systems and grievance mechanisms. We expect our suppliers to act transparently and to commit to continuous improvement in their operations. In this spirit of continuous improvement, we support the establishment of milestones to improve practices and contribute to intervention projects. Failure to continuously improve could lead to delisting."
+      },
+      {
+        "page_number": 4,
+        "quote": "We investigate all concerns raised and prohibit retaliation for reports made in good faith.",
+        "fact": "Nestlé says it investigates all concerns raised and prohibits retaliation for good-faith reports.",
+        "kind": "obligation",
+        "verified_item": "We are committed to providing or supporting access to remedy when we find or become aware of adverse human rights impacts within our value chain as well as in the landscape/ jurisdictional initiatives and on-the-ground projects we support. We provide Nestlé employees and all external stakeholders with a dedicated hotline, <u>Speak Up</u>, for raising grievances and seeking remedy. This communication channel is independently operated by a third party to ensure anonymity, when requested. We investigate all concerns raised and prohibit retaliation for reports made in good faith. We expect all our suppliers to comply with our <u>Nestlé Responsible Sourcing Core Requirements</u> and verify supplier compliance with our requirements on a regular basis. We commit to the same principles in our relationships with suppliers and expect them to act accordingly with their own suppliers, including through adequate human rights due diligence systems and grievance mechanisms. We expect our suppliers to act transparently and to commit to continuous improvement in their operations. In this spirit of continuous improvement, we support the establishment of milestones to improve practices and contribute to intervention projects. Failure to continuously improve could lead to delisting."
+      },
+      {
+        "page_number": 4,
+        "quote": "Failure to continuously improve could lead to delisting.",
+        "fact": "Suppliers that fail to continuously improve may be delisted.",
+        "kind": "relation",
+        "verified_item": "We are committed to providing or supporting access to remedy when we find or become aware of adverse human rights impacts within our value chain as well as in the landscape/ jurisdictional initiatives and on-the-ground projects we support. We provide Nestlé employees and all external stakeholders with a dedicated hotline, <u>Speak Up</u>, for raising grievances and seeking remedy. This communication channel is independently operated by a third party to ensure anonymity, when requested. We investigate all concerns raised and prohibit retaliation for reports made in good faith. We expect all our suppliers to comply with our <u>Nestlé Responsible Sourcing Core Requirements</u> and verify supplier compliance with our requirements on a regular basis. We commit to the same principles in our relationships with suppliers and expect them to act accordingly with their own suppliers, including through adequate human rights due diligence systems and grievance mechanisms. We expect our suppliers to act transparently and to commit to continuous improvement in their operations. In this spirit of continuous improvement, we support the establishment of milestones to improve practices and contribute to intervention projects. Failure to continuously improve could lead to delisting."
+      },
+      {
+        "page_number": 4,
+        "quote": "The Board is responsible for Nestlé’s strategy, organization and oversight including on matters related to human rights",
+        "fact": "The Board is responsible for strategy, organization, and oversight, including human rights matters.",
+        "kind": "relation",
+        "verified_item": "The Board is responsible for Nestlé’s strategy, organization and oversight including on matters related to human rights and through its Sustainability Committee monitors progress, goals and targets. The Executive Board is responsible for the execution of our approach and has set out clear roles and responsibilities within Nestlé to ensure a coordinated implementation of our Human Rights Framework and Roadmap throughout our business categories and geographies. Our Human Rights Steering Committee, which is chaired by the EVP General Counsel Corporate Governance and Compliance, oversees the implementation of our salient issue action plans and is monitoring our progress."
+      },
+      {
+        "page_number": 4,
+        "quote": "The Executive Board is responsible for the execution of our approach",
+        "fact": "The Executive Board is responsible for executing Nestlé's human rights approach.",
+        "kind": "relation",
+        "verified_item": "The Board is responsible for Nestlé’s strategy, organization and oversight including on matters related to human rights and through its Sustainability Committee monitors progress, goals and targets. The Executive Board is responsible for the execution of our approach and has set out clear roles and responsibilities within Nestlé to ensure a coordinated implementation of our Human Rights Framework and Roadmap throughout our business categories and geographies. Our Human Rights Steering Committee, which is chaired by the EVP General Counsel Corporate Governance and Compliance, oversees the implementation of our salient issue action plans and is monitoring our progress."
+      },
+      {
+        "page_number": 4,
+        "quote": "Our Human Rights Steering Committee, which is chaired by the EVP General Counsel Corporate Governance and Compliance",
+        "fact": "The Human Rights Steering Committee is chaired by the EVP General Counsel Corporate Governance and Compliance.",
+        "kind": "relation",
+        "verified_item": "The Board is responsible for Nestlé’s strategy, organization and oversight including on matters related to human rights and through its Sustainability Committee monitors progress, goals and targets. The Executive Board is responsible for the execution of our approach and has set out clear roles and responsibilities within Nestlé to ensure a coordinated implementation of our Human Rights Framework and Roadmap throughout our business categories and geographies. Our Human Rights Steering Committee, which is chaired by the EVP General Counsel Corporate Governance and Compliance, oversees the implementation of our salient issue action plans and is monitoring our progress."
+      }
+    ]
+  },
+  "D4": {
+    "doc_name": "Nestlé Responsible Sourcing Core Requirements",
+    "facts": [
+      {
+        "page_number": 4,
+        "quote": "This 2024 version replaces and supersedes the Nestlé Responsible Sourcing Standard adopted in 2018.",
+        "fact": "The 2024 version replaces the 2018 Nestlé Responsible Sourcing Standard.",
+        "kind": "relation",
+        "verified_item": "This 2024 version replaces and supersedes the Nestlé Responsible Sourcing Standard adopted in 2018."
+      },
+      {
+        "page_number": 4,
+        "quote": "These Requirements need to be complied with by all actors forming, directly or indirectly, part of our supply chain",
+        "fact": "All actors directly or indirectly forming part of Nestlé's supply chain must comply with the Requirements.",
+        "kind": "obligation",
+        "verified_item": "These Requirements need to be complied with by all actors forming, directly or indirectly, part of our supply chain as further described in Chapter 2. They constitute an integral part of our contracts with our Direct Suppliers."
+      },
+      {
+        "page_number": 4,
+        "quote": "They constitute an integral part of our contracts with our Direct Suppliers.",
+        "fact": "The Requirements are part of Nestlé's contracts with Direct Suppliers.",
+        "kind": "relation",
+        "verified_item": "These Requirements need to be complied with by all actors forming, directly or indirectly, part of our supply chain as further described in Chapter 2. They constitute an integral part of our contracts with our Direct Suppliers."
+      },
+      {
+        "page_number": 4,
+        "quote": "Where Direct Suppliers are also entities or individuals in Origins, the requirements for Origins apply.",
+        "fact": "If a Direct Supplier is also in Origins, the Origins requirements apply to that supplier.",
+        "kind": "relation",
+        "verified_item": "The Requirements, set out under Chapter IV, apply to Direct Suppliers and Origins, as relevant. Where Direct Suppliers are also entities or individuals in Origins, the requirements for Origins apply."
+      },
+      {
+        "page_number": 4,
+        "quote": "Co-manufacturers are considered Direct Suppliers.",
+        "fact": "Co-manufacturers are classified as Direct Suppliers.",
+        "kind": "definition",
+        "verified_item": "Direct Supplier(s) are entities or individuals having a direct business relationship with Nestlé (e.g. through a contract or because they invoice Nestlé), including their employees, agents, and subcontractors. Co-manufacturers are considered Direct Suppliers. Where Direct Suppliers are not entities or individuals in Origins, it is the responsibility of Direct Suppliers to cascade down the Requirements to the next tiers of the supply chain, all the way to the Origin(s)."
+      },
+      {
+        "page_number": 4,
+        "quote": "it is the responsibility of Direct Suppliers to cascade down the Requirements to the next tiers of the supply chain, all the way to the Origin(s).",
+        "fact": "Direct Suppliers are responsible for cascading the Requirements through lower supply chain tiers to the Origins.",
+        "kind": "obligation",
+        "verified_item": "Direct Supplier(s) are entities or individuals having a direct business relationship with Nestlé (e.g. through a contract or because they invoice Nestlé), including their employees, agents, and subcontractors. Co-manufacturers are considered Direct Suppliers. Where Direct Suppliers are not entities or individuals in Origins, it is the responsibility of Direct Suppliers to cascade down the Requirements to the next tiers of the supply chain, all the way to the Origin(s)."
+      },
+      {
+        "page_number": 4,
+        "quote": "Academic institutions and research centers that we collaborate with fall outside the scope of these Requirements.",
+        "fact": "Academic institutions and research centers collaborating with Nestlé are outside the scope of the Requirements.",
+        "kind": "relation",
+        "verified_item": "Academic institutions and research centers that we collaborate with fall outside the scope of these Requirements."
+      },
+      {
+        "page_number": 5,
+        "quote": "These include self-declaration, desk-based assessments and second or third-party site audits or assessments.",
+        "fact": "Nestlé uses self-declarations, desk-based assessments, and second- or third-party site audits or assessments for verification.",
+        "kind": "relation",
+        "verified_item": "We verify alignment to and compliance with these Requirements using different methods at different tiers of the supply chain. These include self-declaration, desk-based assessments and second or third-party site audits or assessments. The tools used to assess compliance depend, at Nestlé’s discretion, on the supply chain tier and the level of risk. Risk is assessed taking into consideration different criteria, such as the country(ies) of operation and of origin (for materials and ingredients), the level of spending, and the type of goods or service supplied to Nestlé."
+      },
+      {
+        "page_number": 5,
+        "quote": "Non-compliances identified through the verification mechanisms outlined above, or in any other manner, must be addressed by the relevant entity through a time-bound action plan agreed with Nestlé",
+        "fact": "Identified non-compliances must be addressed through a time-bound action plan agreed with Nestlé.",
+        "kind": "obligation",
+        "verified_item": "Non-compliances identified through the verification mechanisms outlined above, or in any other manner, must be addressed by the relevant entity through a time-bound action plan agreed with Nestlé, which will include prevention, mitigation and remediation actions, as appropriate. Nestlé may decide, as its own discretion and without any responsibility, to suspend the relationship with the Direct Supplier or require suspension of the Direct Supplier’s non-compliant site(s), sub-contractor(s) or sub-tier supplier(s) until an action plan is agreed, or during the execution of the action plan, should the timelines or actions be delayed or not executed as agreed. In case of suspension, the Direct Supplier, site(s), subcontractor(s) or sub-tier supplier(s) may be allowed to re-enter Nestlé’s supply chain if there is clear evidence, as required by Nestlé, that practices have improved to the required level."
+      },
+      {
+        "page_number": 5,
+        "quote": "hreddnotifications@nestle.com",
+        "fact": "Severe adverse impacts must be notified to hreddnotifications@nestle.com.",
+        "kind": "definition",
+        "verified_item": "<hreddnotifications@nestle.com>"
+      },
+      {
+        "page_number": 5,
+        "quote": "Direct Suppliers must retain all supporting documents and evidence",
+        "fact": "Direct Suppliers must keep supporting documents and evidence related to due diligence and grievances.",
+        "kind": "obligation",
+        "verified_item": "Direct Suppliers must retain all supporting documents and evidence in order to maintain an adequate record of all due diligence processes, grievances submitted by affected stakeholders, including records related to investigations undertaken, and grant access to Nestlé to review such records upon demand. Upon Nestlé’s first demand, the supplier must send a report to Nestlé with detailed information on what has been achieved, a detailed progress plan and, if requested, undergo a verification process of compliance."
+      },
+      {
+        "page_number": 6,
+        "quote": "1.1.1 Direct Suppliers have policies or commitments covering all requirements laid out in these Requirements.",
+        "fact": "Direct Suppliers must have policies or commitments covering all stated requirements.",
+        "kind": "obligation",
+        "verified_item": "1.1.1 Direct Suppliers have policies or commitments covering all requirements laid out in these Requirements."
+      },
+      {
+        "page_number": 6,
+        "quote": "1.6.2 Direct Suppliers conduct an annual review of their HREDD management systems",
+        "fact": "Direct Suppliers must review their HREDD management systems annually.",
+        "kind": "obligation",
+        "verified_item": "1.6.2 Direct Suppliers conduct an annual review of their HREDD management systems and use learnings to drive continuous improvement."
+      },
+      {
+        "page_number": 6,
+        "quote": "1.7.1 Direct Suppliers publicly report on the actual and potential risks in their own operations, suppliers, and sourcing regions",
+        "fact": "Direct Suppliers must publicly report on actual and potential risks in their operations, suppliers, and sourcing regions.",
+        "kind": "obligation",
+        "verified_item": "1.7.1 Direct Suppliers publicly report on the actual and potential risks in their own operations, suppliers, and sourcing regions, as well as on the actions being taken to address those risks."
+      },
+      {
+        "page_number": 7,
+        "quote": "must be complied with.",
+        "fact": "Applicable laws and regulations in countries of operation must be complied with.",
+        "kind": "obligation",
+        "verified_item": "2.1 All international, national, federal, state or local laws and regulations in the countries of operation and any other applicable laws, including those relating to international trade (such as those relating to sanctions, export controls and reporting obligations), anti-bribery, human rights, environment, no <u>deforestation</u>, data protection, confidentiality and privacy, intellectual property as well as anti-trust and competition laws, must be complied with."
+      },
+      {
+        "page_number": 7,
+        "quote": "Any conflict of interest, involving a Nestlé employee or not, must be duly reported.",
+        "fact": "Any conflict of interest must be properly reported, whether or not a Nestlé employee is involved.",
+        "kind": "obligation",
+        "verified_item": "2.5 Any conflict of interest, involving a Nestlé employee or not, must be duly reported."
+      },
+      {
+        "page_number": 8,
+        "quote": "No child aged 15 or below is employed.",
+        "fact": "Children aged 15 or younger must not be employed.",
+        "kind": "number",
+        "verified_item": "3.4.1 No child aged 15 or below is employed.<sup>2</sup>"
+      },
+      {
+        "page_number": 9,
+        "quote": "Workers are entitled to at least 24 consecutive hours of rest in every seven-day period",
+        "fact": "Workers must receive at least 24 consecutive hours of rest every seven days.",
+        "kind": "number",
+        "verified_item": "3.7.3 Workers are entitled to at least 24 consecutive hours of rest in every seven-day period, and to take legally required annual leave. If workers are required to work on a rest day due to a genuine need for continuity of production or service, workers must receive an equivalent period of compensatory rest immediately following so as to ensure a minimum of two days' rest in every 14 days."
+      }
+    ]
+  },
+  "D5": {
+    "doc_name": "Nestlé Employee Relations Policy (Sept 2010)",
+    "facts": [
+      {
+        "page_number": 3,
+        "quote": "The Employee Relations policy not only requires strict compliance with the law, but it guides our actions even if the law is more lenient",
+        "fact": "The policy applies even where local law is less strict.",
+        "kind": "obligation",
+        "verified_item": "The Employee Relations policy not only requires strict compliance with the law, but it guides our actions even if the law is more lenient or where there is no applicable law at all."
+      },
+      {
+        "page_number": 3,
+        "quote": "The present Policy replaces the Nestlé Industrial Relations Policy issued in 2000.",
+        "fact": "This policy supersedes the Nestlé Industrial Relations Policy from 2000.",
+        "kind": "relation",
+        "verified_item": "The present Policy replaces the Nestlé Industrial Relations Policy issued in 2000."
+      },
+      {
+        "page_number": 3,
+        "quote": "The Company complies with the laws applicable in the countries in which it operates",
+        "fact": "Nestlé says it complies with applicable laws in each country where it operates.",
+        "kind": "obligation",
+        "verified_item": "The Company complies with the laws applicable in the countries in which it operates and adheres to the eight fundamental Conventions of the International Labour Organization (ILO), the Organisation for Economic Co-operation and Development (OECD) Guidelines for Multinational Enterprises, the United Nations Global Compact and the ILO Declaration on Multinational Enterprises and Social Policy."
+      },
+      {
+        "page_number": 3,
+        "quote": "adheres to the eight fundamental Conventions of the International Labour Organization (ILO)",
+        "fact": "The company adheres to the eight fundamental ILO Conventions.",
+        "kind": "number",
+        "verified_item": "The Company complies with the laws applicable in the countries in which it operates and adheres to the eight fundamental Conventions of the International Labour Organization (ILO), the Organisation for Economic Co-operation and Development (OECD) Guidelines for Multinational Enterprises, the United Nations Global Compact and the ILO Declaration on Multinational Enterprises and Social Policy."
+      },
+      {
+        "page_number": 4,
+        "quote": "The implementation of the Policy is a joint effort on two levels: at Corporate level",
+        "fact": "Policy implementation is shared between Corporate and local levels.",
+        "kind": "relation",
+        "verified_item": "The implementation of the Policy is a joint effort on two levels: at Corporate level to set direction and to give guidance to local operations to live up to this framework; and at local level to take all necessary actions to implement the Policy."
+      },
+      {
+        "page_number": 4,
+        "quote": "Local management must ensure collaboration and consistency between all Nestlé Businesses in the country",
+        "fact": "Local management is required to ensure collaboration and consistency across Nestlé businesses in the country.",
+        "kind": "obligation",
+        "verified_item": "Local management must ensure collaboration and consistency between all Nestlé Businesses in the country as well as to enforce Nestlé group principles, policies and standards."
+      },
+      {
+        "page_number": 4,
+        "quote": "Employee relations remain a clear responsibility of the local management.",
+        "fact": "Local management is responsible for employee relations.",
+        "kind": "relation",
+        "verified_item": "Employee relations remain a clear responsibility of the local management. Therefore, they will be handled at the appropriate level: first at site level (factories, warehouse, etc.) and subsequently at national level, according to law and practices."
+      },
+      {
+        "page_number": 4,
+        "quote": "Worldwide our Corporate Business Principles are available in the local language of each location in which we operate",
+        "fact": "Corporate Business Principles are made available in the local language at each operating location.",
+        "kind": "relation",
+        "verified_item": "Worldwide our Corporate Business Principles are available in the local language of each location in which we operate and are explained to employees as efficiently as possible."
+      },
+      {
+        "page_number": 5,
+        "quote": "Respect the right of our employees to establish and join organizations of their own choosing",
+        "fact": "Employees have the right to form and join organizations of their choice.",
+        "kind": "obligation",
+        "verified_item": "* Respect the right of our employees to establish and join organizations of their own choosing and engage in constructive negotiations. * Offer competitive wages and benefits that allow our employees to cover their needs according to local standards of living. * Respect Corporate guidelines regarding “temporary employees” based on which temporary staff shall only be used in circumstances where it is justified by the temporary nature of the job and will not result in unjustifiable differences in employment conditions. * Respect Corporate guidelines regarding “outsourced activities” which indicate that only those activities which are non-core to the business may be outsourced and that the people performing them will be treated fairly at all times. * Implement the Corporate guidelines regarding working time for our employees to assure a safe and healthy workplace and a working environment respectful of their family lives. * Treat every employee with dignity and without any tolerance for discrimination, harassment or abuse."
+      },
+      {
+        "page_number": 5,
+        "quote": "temporary staff shall only be used in circumstances where it is justified by the temporary nature of the job",
+        "fact": "Temporary staff may only be used when the job is temporary in nature.",
+        "kind": "obligation",
+        "verified_item": "* Respect the right of our employees to establish and join organizations of their own choosing and engage in constructive negotiations. * Offer competitive wages and benefits that allow our employees to cover their needs according to local standards of living. * Respect Corporate guidelines regarding “temporary employees” based on which temporary staff shall only be used in circumstances where it is justified by the temporary nature of the job and will not result in unjustifiable differences in employment conditions. * Respect Corporate guidelines regarding “outsourced activities” which indicate that only those activities which are non-core to the business may be outsourced and that the people performing them will be treated fairly at all times. * Implement the Corporate guidelines regarding working time for our employees to assure a safe and healthy workplace and a working environment respectful of their family lives. * Treat every employee with dignity and without any tolerance for discrimination, harassment or abuse."
+      },
+      {
+        "page_number": 5,
+        "quote": "only those activities which are non-core to the business may be outsourced",
+        "fact": "Only non-core business activities may be outsourced.",
+        "kind": "obligation",
+        "verified_item": "* Respect the right of our employees to establish and join organizations of their own choosing and engage in constructive negotiations. * Offer competitive wages and benefits that allow our employees to cover their needs according to local standards of living. * Respect Corporate guidelines regarding “temporary employees” based on which temporary staff shall only be used in circumstances where it is justified by the temporary nature of the job and will not result in unjustifiable differences in employment conditions. * Respect Corporate guidelines regarding “outsourced activities” which indicate that only those activities which are non-core to the business may be outsourced and that the people performing them will be treated fairly at all times. * Implement the Corporate guidelines regarding working time for our employees to assure a safe and healthy workplace and a working environment respectful of their family lives. * Treat every employee with dignity and without any tolerance for discrimination, harassment or abuse."
+      },
+      {
+        "page_number": 5,
+        "quote": "Treat every employee with dignity and without any tolerance for discrimination, harassment or abuse.",
+        "fact": "The policy requires dignified treatment of employees and prohibits discrimination, harassment, and abuse.",
+        "kind": "obligation",
+        "verified_item": "* Respect the right of our employees to establish and join organizations of their own choosing and engage in constructive negotiations. * Offer competitive wages and benefits that allow our employees to cover their needs according to local standards of living. * Respect Corporate guidelines regarding “temporary employees” based on which temporary staff shall only be used in circumstances where it is justified by the temporary nature of the job and will not result in unjustifiable differences in employment conditions. * Respect Corporate guidelines regarding “outsourced activities” which indicate that only those activities which are non-core to the business may be outsourced and that the people performing them will be treated fairly at all times. * Implement the Corporate guidelines regarding working time for our employees to assure a safe and healthy workplace and a working environment respectful of their family lives. * Treat every employee with dignity and without any tolerance for discrimination, harassment or abuse."
+      },
+      {
+        "page_number": 5,
+        "quote": "all employees shall report cases of non-compliance with the Code",
+        "fact": "Employees are required to report Code non-compliance cases.",
+        "kind": "obligation",
+        "verified_item": "According to the Nestlé Code of Business Conduct, all employees shall report cases of non-compliance with the Code, which have to be properly investigated. Local management shall provide the procedures and establish mechanisms to manage the complaints that may be made, where appropriate, on a confidential basis."
+      },
+      {
+        "page_number": 5,
+        "quote": "Local management shall provide the procedures and establish mechanisms to manage the complaints",
+        "fact": "Local management must set up procedures and mechanisms to handle complaints.",
+        "kind": "obligation",
+        "verified_item": "According to the Nestlé Code of Business Conduct, all employees shall report cases of non-compliance with the Code, which have to be properly investigated. Local management shall provide the procedures and establish mechanisms to manage the complaints that may be made, where appropriate, on a confidential basis."
+      },
+      {
+        "page_number": 5,
+        "quote": "Nestlé prohibits retaliation against any employee or employee representatives for the exercise of the right to complain",
+        "fact": "Retaliation for exercising the right to complain is prohibited.",
+        "kind": "obligation",
+        "verified_item": "Nestlé prohibits retaliation against any employee or employee representatives for the exercise of the right to complain within the respective national or local legal framework."
+      },
+      {
+        "page_number": 6,
+        "quote": "employees and their representatives shall be informed within a reasonable timeframe",
+        "fact": "In closure or alienation cases, employees and representatives must be informed within a reasonable timeframe.",
+        "kind": "obligation",
+        "verified_item": "Nestlé favours a policy of long-term employment. In the case that the closure or alienation of a Nestlé operation is necessary, it will be handled with full respect to applicable legislation and our Corporate Business Principles. In such cases, employees and their representatives shall be informed within a reasonable timeframe and a social plan will be elaborated, taking into account the legitimate rights and interests of all concerned."
+      },
+      {
+        "page_number": 6,
+        "quote": "a social plan will be elaborated",
+        "fact": "A social plan must be developed in closure or alienation situations.",
+        "kind": "obligation",
+        "verified_item": "Nestlé favours a policy of long-term employment. In the case that the closure or alienation of a Nestlé operation is necessary, it will be handled with full respect to applicable legislation and our Corporate Business Principles. In such cases, employees and their representatives shall be informed within a reasonable timeframe and a social plan will be elaborated, taking into account the legitimate rights and interests of all concerned."
+      },
+      {
+        "page_number": 6,
+        "quote": "Nestlé upholds the freedom of association of its employees and the effective recognition of the right to collectively bargain.",
+        "fact": "Nestlé supports freedom of association and recognizes the right to collective bargaining.",
+        "kind": "relation",
+        "verified_item": "Nestlé upholds the freedom of association of its employees and the effective recognition of the right to collectively bargain."
+      },
+      {
+        "page_number": 6,
+        "quote": "be fair and constructive, based on the principle of good faith and an open exchange of information;",
+        "fact": "Collective negotiations are expected to be fair, constructive, and conducted in good faith with open information exchange.",
+        "kind": "obligation",
+        "verified_item": "* be established within the legal framework of each country; * be fair and constructive, based on the principle of good faith and an open exchange of information; * relate to relevant working conditions such as wages, benefits and the exercise of union activities; * focus on meeting common interests to improve further our competitive advantage such as the workplace environment."
+      },
+      {
+        "page_number": 7,
+        "quote": "there should be a sustained effort to reach out to external experts such as the local ILO office, OECD National Contact Point",
+        "fact": "At local level, the company should make sustained efforts to engage external labour-related experts.",
+        "kind": "obligation",
+        "verified_item": "At local level there should be a sustained effort to reach out to external experts such as the local ILO office, OECD National Contact Point, employer organizations, business associations, etc., in order to be informed about relevant market trends and exchange views on labour-related issues."
+      }
+    ]
+  },
+  "D6": {
+    "doc_name": "The Nestlé Human Resources Policy (Sept 2012)",
+    "facts": [
+      {
+        "page_number": 2,
+        "quote": "Issuing departement\nHuman Resources",
+        "fact": "The issuing department for the policy is Human Resources.",
+        "kind": "relation",
+        "verified_item": "Issuing departement Human Resources"
+      },
+      {
+        "page_number": 2,
+        "quote": "Target audience\nAll employees",
+        "fact": "The policy applies to all employees as its target audience.",
+        "kind": "local_fact",
+        "verified_item": "Target audience All employees"
+      },
+      {
+        "page_number": 2,
+        "quote": "Approver\nExecutive Board, Nestlé S.A.",
+        "fact": "The Executive Board of Nestlé S.A. approved the policy.",
+        "kind": "relation",
+        "verified_item": "Approver Executive Board, Nestlé S.A."
+      },
+      {
+        "page_number": 3,
+        "quote": "our employees are the key to our success",
+        "fact": "Nestlé states that employees are central to the company's success.",
+        "kind": "local_fact",
+        "verified_item": "At Nestlé, we recognize that our employees are the key to our success and nothing can be achieved without their engagement."
+      },
+      {
+        "page_number": 3,
+        "quote": "At Nestlé we put people at the centre of everything we do.",
+        "fact": "The policy's core principle is to put people at the center of all actions.",
+        "kind": "local_fact",
+        "verified_item": "The implementation of this policy will be inspired by sound judgement, compliance with local market laws and common sense, taking into account the specific context. Its spirit should be respected under all circumstances and could be summarised in one sentence: At Nestlé we put people at the centre of everything we do."
+      },
+      {
+        "page_number": 4,
+        "quote": "Line managers have the prime responsibility for building and sustaining an environment",
+        "fact": "Line managers have primary responsibility for creating and maintaining the work environment.",
+        "kind": "obligation",
+        "verified_item": "Line managers have the prime responsibility for building and sustaining an environment where people have a sense of personal commitment to their work and give their best to ensure our Company’s success. They care for and develop the leaders of tomorrow."
+      },
+      {
+        "page_number": 4,
+        "quote": "Line managers decide on all people matters under their influence",
+        "fact": "Line managers make final decisions on people matters within their scope.",
+        "kind": "relation",
+        "verified_item": "Line managers decide on all people matters under their influence, within the boundaries set by the policies and principles, acting as the final decision makers."
+      },
+      {
+        "page_number": 4,
+        "quote": "the mission of HR managers and their teams is to provide professional guidance to line managers",
+        "fact": "HR managers and teams are tasked with guiding line managers professionally.",
+        "kind": "definition",
+        "verified_item": "Therefore, the mission of HR managers and their teams is to provide professional guidance to line managers aiming to deliver superior business results by optimising the performance of our people, while ensuring exemplary working conditions."
+      },
+      {
+        "page_number": 4,
+        "quote": "Our structure is based on three dedicated areas",
+        "fact": "The HR structure is organized into three dedicated areas.",
+        "kind": "number",
+        "verified_item": "With a ‘Nestlé in the Market’ (NiM) approach, HR has adopted a streamlined approach to ensuring functional leadership and the highest level of focus, clarity, and efficiency. Our structure is based on three dedicated areas which provide specialized services (Centres of Expertise), deploy HR strategies within a specific business (Business Partners) and perform transactional activities (Employee Services)."
+      },
+      {
+        "page_number": 4,
+        "quote": "This is a primary responsibility of all managers.",
+        "fact": "Attracting, retaining, and developing employees is a primary responsibility of all managers.",
+        "kind": "obligation",
+        "verified_item": "The long-term success of the Company depends on its capacity to attract, retain and develop employees able to ensure ongoing and sustainable growth. This is a primary responsibility of all managers."
+      },
+      {
+        "page_number": 4,
+        "quote": "Only relevant skills and experience and adherence to the Nestlé principles will be considered",
+        "fact": "Hiring decisions must consider only relevant skills, experience, and adherence to Nestlé principles.",
+        "kind": "obligation",
+        "verified_item": "Only relevant skills and experience and adherence to the Nestlé principles will be considered in employing a person. No consideration will be given to a candidate’s origin, nationality, religion, race, gender, disability, sexual orientation or age."
+      },
+      {
+        "page_number": 4,
+        "quote": "No consideration will be given to a candidate’s origin, nationality, religion, race, gender, disability, sexual orientation or age.",
+        "fact": "Hiring must not take into account origin, nationality, religion, race, gender, disability, sexual orientation, or age.",
+        "kind": "obligation",
+        "verified_item": "Only relevant skills and experience and adherence to the Nestlé principles will be considered in employing a person. No consideration will be given to a candidate’s origin, nationality, religion, race, gender, disability, sexual orientation or age."
+      },
+      {
+        "page_number": 5,
+        "quote": "We do not tolerate any form of harassment or discrimination.",
+        "fact": "Nestlé prohibits harassment and discrimination.",
+        "kind": "obligation",
+        "verified_item": "We believe that it is essential to build a relationship based on trust and respect of employees at all levels. We do not tolerate any form of harassment or discrimination."
+      },
+      {
+        "page_number": 5,
+        "quote": "Those with line management responsibilities are required to take personal ownership of safety and health",
+        "fact": "Line managers are required to personally own safety and health in their area.",
+        "kind": "obligation",
+        "verified_item": "We are committed to providing our employees all over the world with good working conditions, a safe and healthy work environment, and flexible employment possibilities that support a better balance of private and professional life consistent with our ambition as a leading Nutrition, Health and Wellness Company. As such, we provide flexible working conditions whenever possible and encourage our employees to have outside interests especially community involvement. Those with line management responsibilities are required to take personal ownership of safety and health within their area of responsibility and are encouraged to develop their capability in this area. Nestlé’s commitment however goes beyond its own employees. We care about all people working inside or outside our premises under contractual obligations with service providers and we insist that they also take steps so that adequate working conditions are made available to them."
+      },
+      {
+        "page_number": 5,
+        "quote": "HR ensures that a respectful dialogue is present and the voice of the employees is heard.",
+        "fact": "HR is responsible for maintaining respectful dialogue and ensuring employees are heard.",
+        "kind": "relation",
+        "verified_item": "Therefore, managers are committed to build and sustain, with their teams, an environment of mutual trust. HR ensures that a respectful dialogue is present and the voice of the employees is heard."
+      },
+      {
+        "page_number": 5,
+        "quote": "Nestlé Total Rewards programmes must be established within the social and legal framework of each country",
+        "fact": "Total Rewards programs must comply with each country's social and legal framework.",
+        "kind": "obligation",
+        "verified_item": "Attracting new hires and keeping current employees engaged is not only about remuneration and benefits based on solid performance. It is also about the hard earned value and trust that our name brings to those who work with us; the relationships with our line managers and fellow workers; recognition and experiences enjoyed while working for a diverse global company; and possibilities to learn and grow. These are as a whole, the Total Rewards we receive. Nestlé Total Rewards programmes must be established within the social and legal framework of each country, and with respect to applicable collective agreements."
+      },
+      {
+        "page_number": 6,
+        "quote": "Learning is part of the Company culture.",
+        "fact": "The policy defines learning as part of Nestlé's company culture.",
+        "kind": "definition",
+        "verified_item": "Learning is part of the Company culture. Employees at all levels are systematically encouraged to consider how they upgrade their knowledge and skills. teams are encouraged to acquire additional skills, enrich job content and widen accountability."
+      },
+      {
+        "page_number": 6,
+        "quote": "The responsibility for turning these into actions is shared between employees, line managers and the Human Resources.",
+        "fact": "Employees, line managers, and HR share responsibility for implementing training and development priorities.",
+        "kind": "relation",
+        "verified_item": "The Company determines training and development priorities. The responsibility for turning these into actions is shared between employees, line managers and the Human Resources."
+      },
+      {
+        "page_number": 6,
+        "quote": "Attending a programme should never be considered as a reward",
+        "fact": "Training attendance should not be treated as a reward.",
+        "kind": "obligation",
+        "verified_item": "Nestlé also offers a comprehensive range of training activities and methodologies to support everyone’s learning and growth. Attending a programme should never be considered as a reward but as a component of on-going development."
+      },
+      {
+        "page_number": 6,
+        "quote": "Experience and on-the-job training are the primary source of learning.",
+        "fact": "The main source of learning is experience and on-the-job training.",
+        "kind": "definition",
+        "verified_item": "Experience and on-the-job training are the primary source of learning. Managers are responsible for guiding and coaching employees to succeed in their current positions."
+      },
+      {
+        "page_number": 6,
+        "quote": "promotions are based on sustained performance from a results and behaviour standpoint, as well as future potential.",
+        "fact": "Promotions depend on sustained results, behavior, and future potential.",
+        "kind": "relation",
+        "verified_item": "At Nestlé, promotions are based on sustained performance from a results and behaviour standpoint, as well as future potential. The Company undertakes an active and rigorous succession planning process at all levels of the organisation to ensure that there is a strong pipeline of successors ready to meet future needs."
+      },
+      {
+        "page_number": 6,
+        "quote": "Each employee, supported by the line manager, is in charge of her or his own professional development",
+        "fact": "Each employee is responsible for their own professional development with line manager support.",
+        "kind": "relation",
+        "verified_item": "Each employee, supported by the line manager, is in charge of her or his own professional development, whereby the employee is encouraged to express career objectives and expectations in an open dialogue. We aim to retain and motivate employees by offering attractive but realistic career moves allowing them to develop their skills in the long-term."
+      },
+      {
+        "page_number": 7,
+        "quote": "Nestlé not only upholds the freedom of association of its employees and the effective recognition of the right to collective bargaining",
+        "fact": "Nestlé supports employees' freedom of association and recognizes the right to collective bargaining.",
+        "kind": "obligation",
+        "verified_item": "Nestlé not only upholds the freedom of association of its employees and the effective recognition of the right to collective bargaining, but also ensures that direct and frequent communication is established in the workplace. While dialogue with trade unions is essential, it does not replace the close relationship that our management maintains with all employees. The Company and employee representatives are expected to make all necessary efforts to develop fair and constructive dialogues, overcome the difficulties that they might encounter, reach sustainable agreements and implement them."
+      },
+      {
+        "page_number": 7,
+        "quote": "The Company and employee representatives are expected to make all necessary efforts to develop fair and constructive dialogues",
+        "fact": "The company and employee representatives are expected to work toward fair and constructive dialogue.",
+        "kind": "obligation",
+        "verified_item": "Nestlé not only upholds the freedom of association of its employees and the effective recognition of the right to collective bargaining, but also ensures that direct and frequent communication is established in the workplace. While dialogue with trade unions is essential, it does not replace the close relationship that our management maintains with all employees. The Company and employee representatives are expected to make all necessary efforts to develop fair and constructive dialogues, overcome the difficulties that they might encounter, reach sustainable agreements and implement them."
+      }
+    ]
+  },
+  "D7": {
+    "doc_name": "Nestlé Policy on Safety and Health at Work (Aug 2010)",
+    "facts": [
+      {
+        "page_number": 2,
+        "quote": "Target audience\nPublic, all employees",
+        "fact": "The policy targets the public and all employees.",
+        "kind": "relation",
+        "verified_item": "Target audience Public, all employees"
+      },
+      {
+        "page_number": 2,
+        "quote": "The content of this document may not be reproduced, distributed\nor disclosed to third parties without proper authorization.",
+        "fact": "The document cannot be reproduced, distributed, or disclosed to third parties without proper authorization.",
+        "kind": "obligation",
+        "verified_item": "The content of this document may not be reproduced, distributed or disclosed to third parties without proper authorization. All rights belong to Nestec Ltd., Vevey, Switzerland."
+      },
+      {
+        "page_number": 2,
+        "quote": "All rights\nbelong to Nestec Ltd., Vevey, Switzerland.",
+        "fact": "All rights to the document belong to Nestec Ltd., Vevey, Switzerland.",
+        "kind": "relation",
+        "verified_item": "The content of this document may not be reproduced, distributed or disclosed to third parties without proper authorization. All rights belong to Nestec Ltd., Vevey, Switzerland."
+      },
+      {
+        "page_number": 3,
+        "quote": "This Policy on Safety and Health at Work is based on the Nestlé Corporate Business Principles and the Nestlé Management and Leadership Principles,",
+        "fact": "The policy is based on Nestlé Corporate Business Principles and Nestlé Management and Leadership Principles.",
+        "kind": "relation",
+        "verified_item": "This Policy on Safety and Health at Work is based on the Nestlé Corporate Business Principles and the Nestlé Management and Leadership Principles, which are binding for the whole Nestlé Group."
+      },
+      {
+        "page_number": 3,
+        "quote": "which are binding for the whole Nestlé Group.",
+        "fact": "The underlying principles are binding across the entire Nestlé Group.",
+        "kind": "obligation",
+        "verified_item": "This Policy on Safety and Health at Work is based on the Nestlé Corporate Business Principles and the Nestlé Management and Leadership Principles, which are binding for the whole Nestlé Group."
+      },
+      {
+        "page_number": 3,
+        "quote": "we devote all the necessary energy and attention to protect employees, contractors and any other people involved with the company along the value chain,",
+        "fact": "Nestlé commits to protecting employees, contractors, and other people involved along the value chain.",
+        "kind": "obligation",
+        "verified_item": "Therefore, we devote all the necessary energy and attention to protect employees, contractors and any other people involved with the company along the value chain, including suppliers, customers and the public."
+      },
+      {
+        "page_number": 3,
+        "quote": "we implement in all our sites the mandatory Nestlé Occupational Safety and Health Management System,",
+        "fact": "Nestlé requires implementation of its Occupational Safety and Health Management System at all sites.",
+        "kind": "obligation",
+        "verified_item": "To be at the forefront of accident prevention in the industry, we implement in all our sites the mandatory Nestlé Occupational Safety and Health Management System, which meets or exceeds the requirements of the health and safety laws applicable in the countries in which we operate."
+      },
+      {
+        "page_number": 3,
+        "quote": "which meets or exceeds the requirements of the health and safety laws applicable in the countries in which we operate.",
+        "fact": "The management system is designed to meet or exceed applicable country health and safety laws.",
+        "kind": "relation",
+        "verified_item": "To be at the forefront of accident prevention in the industry, we implement in all our sites the mandatory Nestlé Occupational Safety and Health Management System, which meets or exceeds the requirements of the health and safety laws applicable in the countries in which we operate."
+      },
+      {
+        "page_number": 3,
+        "quote": "Nestlé believes that accidents are preventable and therefore “one accident is one too many”.",
+        "fact": "Nestlé states that accidents are preventable and that even one accident is unacceptable.",
+        "kind": "definition",
+        "verified_item": "Nestlé believes that accidents are preventable and therefore “one accident is one too many”."
+      },
+      {
+        "page_number": 3,
+        "quote": "We commit to perform systematic identification of hazards and to manage them with appropriate risk assessments and subsequent actions to minimise danger.",
+        "fact": "Nestlé commits to systematically identify hazards and manage them through risk assessments and follow-up actions.",
+        "kind": "obligation",
+        "verified_item": "We commit to perform systematic identification of hazards and to manage them with appropriate risk assessments and subsequent actions to minimise danger."
+      },
+      {
+        "page_number": 3,
+        "quote": "We establish emergency and contingency plans to deal with residual risks.",
+        "fact": "Nestlé establishes emergency and contingency plans for residual risks.",
+        "kind": "obligation",
+        "verified_item": "We establish emergency and contingency plans to deal with residual risks. This approach also minimises threats to the business, protecting our shareholders’ interests."
+      },
+      {
+        "page_number": 4,
+        "quote": "Our Occupational Safety and Health management system is based on the concept of continuous improvement.",
+        "fact": "The Occupational Safety and Health management system is based on continuous improvement.",
+        "kind": "definition",
+        "verified_item": "Our Occupational Safety and Health management system is based on the concept of continuous improvement. We improve constantly our performance by designing and adapting processes, work practices and systems in the direction of better ergonomics and greater safety."
+      },
+      {
+        "page_number": 4,
+        "quote": "Nestlé recognises the critical role of senior management to ensure a safe and healthy work environment.",
+        "fact": "Senior management has a critical role in ensuring a safe and healthy work environment.",
+        "kind": "relation",
+        "verified_item": "Nestlé recognises the critical role of senior management to ensure a safe and healthy work environment."
+      },
+      {
+        "page_number": 4,
+        "quote": "employee involvement is indispensable to establish and maintain safety and health in the workplace.",
+        "fact": "Employee involvement is considered indispensable for workplace safety and health.",
+        "kind": "relation",
+        "verified_item": "At the same time, Nestlé judges that employee involvement is indispensable to establish and maintain safety and health in the workplace."
+      },
+      {
+        "page_number": 4,
+        "quote": "Nestlé managers – at all levels – are accountable for managing workplace health and safety with strong leadership and credibility.",
+        "fact": "Managers at all levels are accountable for workplace health and safety management.",
+        "kind": "obligation",
+        "verified_item": "As an integral part of managing the business, Nestlé managers – at all levels – are accountable for managing workplace health and safety with strong leadership and credibility. Their annual objectives include a contribution to the safety culture and performance."
+      },
+      {
+        "page_number": 4,
+        "quote": "Their annual objectives include a contribution to the safety culture and performance.",
+        "fact": "Managers' annual objectives include contributing to safety culture and performance.",
+        "kind": "relation",
+        "verified_item": "As an integral part of managing the business, Nestlé managers – at all levels – are accountable for managing workplace health and safety with strong leadership and credibility. Their annual objectives include a contribution to the safety culture and performance."
+      },
+      {
+        "page_number": 4,
+        "quote": "Respect of safety principles, standards and procedures is a condition of employment.",
+        "fact": "Following safety principles, standards, and procedures is required as a condition of employment.",
+        "kind": "obligation",
+        "verified_item": "Respect of safety principles, standards and procedures is a condition of employment. Conversely, employees are empowered to:"
+      },
+      {
+        "page_number": 4,
+        "quote": "– put a task on hold if they judge that safety is not adequate, until a competent person takes appropriate risk control measures.",
+        "fact": "Employees may stop a task when safety is inadequate until a competent person applies proper risk controls.",
+        "kind": "obligation",
+        "verified_item": "– put a task on hold if they judge that safety is not adequate, until a competent person takes appropriate risk control measures."
+      },
+      {
+        "page_number": 4,
+        "quote": "Employees are responsible for working in a safe manner to prevent injury to themselves, fellow workers and other persons.",
+        "fact": "Employees are responsible for working safely to prevent injury to themselves and others.",
+        "kind": "obligation",
+        "verified_item": "Employees are responsible for working in a safe manner to prevent injury to themselves, fellow workers and other persons. They are asked to become actively involved in programmes to improve health and safety performance in the workplace."
+      },
+      {
+        "page_number": 5,
+        "quote": "Nestlé attributes the highest importance to people’s behaviours as the main factor for the prevention of accidents.",
+        "fact": "Nestlé considers people's behavior the main factor in preventing accidents.",
+        "kind": "relation",
+        "verified_item": "Nestlé attributes the highest importance to people’s behaviours as the main factor for the prevention of accidents."
+      },
+      {
+        "page_number": 6,
+        "quote": "Nestlé submits all its manufacturing sites to OHSAS 18001 certification by independent accredited bodies.",
+        "fact": "All manufacturing sites are submitted to OHSAS 18001 certification by independent accredited bodies.",
+        "kind": "obligation",
+        "verified_item": "To ensure a consistent and coherent implementation worldwide, Nestlé submits all its manufacturing sites to OHSAS 18001 certification by independent accredited bodies."
+      },
+      {
+        "page_number": 6,
+        "quote": "Local management is accountable for its implementation.",
+        "fact": "Local management is accountable for implementing the policy.",
+        "kind": "obligation",
+        "verified_item": "Local management is accountable for its implementation."
+      }
+    ]
+  },
+  "D8": {
+    "doc_name": "The Nestlé Policy on Environmental Sustainability",
+    "facts": [
+      {
+        "page_number": 2,
+        "quote": "This policy is also registered as GI-14.000.",
+        "fact": "The policy is registered under identifier GI-14.000.",
+        "kind": "number",
+        "verified_item": "This policy is also registered as GI-14.000."
+      },
+      {
+        "page_number": 3,
+        "quote": "We call this Creating Shared Value (CSV).",
+        "fact": "Nestlé refers to creating value for shareholders and society as Creating Shared Value.",
+        "kind": "definition",
+        "verified_item": "At Nestlé, the recognised world’s leading Nutrition, Health and Wellness company, we believe that to be successful over the long-term we need to create value for our shareholders and for society as a whole. We call this Creating Shared Value (CSV). As an essential prerequisite for CSV we not only have to comply with all applicable legal requirements and The Nestlé Corporate Business Principles but also ensure that the principle of sustainable development is embedded in our activities, brands and products."
+      },
+      {
+        "page_number": 3,
+        "quote": "Nestlé is therefore committed to:",
+        "fact": "The document states formal environmental commitments by Nestlé.",
+        "kind": "obligation",
+        "verified_item": "This means protecting the future by making the right choices in an environment where water is increasingly scarce, natural resources are constrained and biodiversity is declining. All of these elements are vital for feeding a growing world population and for the development of Nestlé. Moreover, climate change may exacerbate our Planet’s environmental challenges. Nestlé is therefore committed to:"
+      },
+      {
+        "page_number": 3,
+        "quote": "full compliance with all applicable legal environmental requirements",
+        "fact": "Nestlé commits to comply fully with applicable environmental legal requirements.",
+        "kind": "obligation",
+        "verified_item": "* full compliance with all applicable legal environmental requirements and our internal requirements where specific environmental legislation is non-existent or insufficient; * the continual improvement of the environmental performance of our activities, products and services and prevention of pollution through the Nestlé Environmental Management System (NEMS) which complies with the international ISO 14001 standard; * the systematic assessment and optimisation of environmental impacts in the design of new and renovated products; * the responsible sourcing of ingredients, packaging materials and other goods and services from suppliers who comply with the *Nestlé Supplier Code* and demonstrate continual improvement of their environmental performance;"
+      },
+      {
+        "page_number": 3,
+        "quote": "the continual improvement of the environmental performance of our activities, products and services",
+        "fact": "Nestlé commits to continually improve the environmental performance of its activities, products, and services.",
+        "kind": "obligation",
+        "verified_item": "* full compliance with all applicable legal environmental requirements and our internal requirements where specific environmental legislation is non-existent or insufficient; * the continual improvement of the environmental performance of our activities, products and services and prevention of pollution through the Nestlé Environmental Management System (NEMS) which complies with the international ISO 14001 standard; * the systematic assessment and optimisation of environmental impacts in the design of new and renovated products; * the responsible sourcing of ingredients, packaging materials and other goods and services from suppliers who comply with the *Nestlé Supplier Code* and demonstrate continual improvement of their environmental performance;"
+      },
+      {
+        "page_number": 3,
+        "quote": "prevention of pollution through the Nestlé Environmental Management System (NEMS)",
+        "fact": "Nestlé uses NEMS to prevent pollution.",
+        "kind": "relation",
+        "verified_item": "* full compliance with all applicable legal environmental requirements and our internal requirements where specific environmental legislation is non-existent or insufficient; * the continual improvement of the environmental performance of our activities, products and services and prevention of pollution through the Nestlé Environmental Management System (NEMS) which complies with the international ISO 14001 standard; * the systematic assessment and optimisation of environmental impacts in the design of new and renovated products; * the responsible sourcing of ingredients, packaging materials and other goods and services from suppliers who comply with the *Nestlé Supplier Code* and demonstrate continual improvement of their environmental performance;"
+      },
+      {
+        "page_number": 3,
+        "quote": "complies with the international ISO 14001 standard",
+        "fact": "NEMS is stated to comply with ISO 14001.",
+        "kind": "relation",
+        "verified_item": "* full compliance with all applicable legal environmental requirements and our internal requirements where specific environmental legislation is non-existent or insufficient; * the continual improvement of the environmental performance of our activities, products and services and prevention of pollution through the Nestlé Environmental Management System (NEMS) which complies with the international ISO 14001 standard; * the systematic assessment and optimisation of environmental impacts in the design of new and renovated products; * the responsible sourcing of ingredients, packaging materials and other goods and services from suppliers who comply with the *Nestlé Supplier Code* and demonstrate continual improvement of their environmental performance;"
+      },
+      {
+        "page_number": 3,
+        "quote": "the systematic assessment and optimisation of environmental impacts in the design of new and renovated products;",
+        "fact": "Nestlé commits to systematically assess and optimize environmental impacts when designing new and renovated products.",
+        "kind": "obligation",
+        "verified_item": "* full compliance with all applicable legal environmental requirements and our internal requirements where specific environmental legislation is non-existent or insufficient; * the continual improvement of the environmental performance of our activities, products and services and prevention of pollution through the Nestlé Environmental Management System (NEMS) which complies with the international ISO 14001 standard; * the systematic assessment and optimisation of environmental impacts in the design of new and renovated products; * the responsible sourcing of ingredients, packaging materials and other goods and services from suppliers who comply with the *Nestlé Supplier Code* and demonstrate continual improvement of their environmental performance;"
+      },
+      {
+        "page_number": 3,
+        "quote": "meaningful and accurate environmental information and dialogue based on scientific evidence",
+        "fact": "Nestlé commits to provide environmental information and dialogue grounded in scientific evidence.",
+        "kind": "obligation",
+        "verified_item": "* meaningful and accurate environmental information and dialogue based on scientific evidence about our products, activities and services at corporate, market and product brand level; * independent environmental auditing, verification and certification of our practices and along our supply chain; * environmental awareness training and education for our employees, alongside effective communication with employees and recognition of their initiatives and achievements towards environmental improvement; * proactive long-term engagement and partnerships with stakeholders, including regulators, scientists, customers, business partners, civil society organisations and the community, in order to define, implement and evaluate solutions to the complex environmental challenges we are facing."
+      },
+      {
+        "page_number": 3,
+        "quote": "independent environmental auditing, verification and certification of our practices and along our supply chain;",
+        "fact": "Nestlé commits to independent auditing, verification, and certification of its practices and supply chain.",
+        "kind": "obligation",
+        "verified_item": "* meaningful and accurate environmental information and dialogue based on scientific evidence about our products, activities and services at corporate, market and product brand level; * independent environmental auditing, verification and certification of our practices and along our supply chain; * environmental awareness training and education for our employees, alongside effective communication with employees and recognition of their initiatives and achievements towards environmental improvement; * proactive long-term engagement and partnerships with stakeholders, including regulators, scientists, customers, business partners, civil society organisations and the community, in order to define, implement and evaluate solutions to the complex environmental challenges we are facing."
+      },
+      {
+        "page_number": 4,
+        "quote": "We apply a product life cycle approach involving our partners from farm to consumer and beyond.",
+        "fact": "Nestlé applies a product life cycle approach spanning from farm to consumer and beyond.",
+        "kind": "relation",
+        "verified_item": "We apply a product life cycle approach involving our partners from farm to consumer and beyond. Specific to our food and beverage business we focus on water preservation, natural resources efficiency, biodiversity conservation, air emissions reduction, climate change adaptation, and zero waste."
+      },
+      {
+        "page_number": 4,
+        "quote": "we focus on water preservation, natural resources efficiency, biodiversity conservation, air emissions reduction, climate change adaptation, and zero waste.",
+        "fact": "The policy identifies six environmental focus areas for the food and beverage business.",
+        "kind": "number",
+        "verified_item": "We apply a product life cycle approach involving our partners from farm to consumer and beyond. Specific to our food and beverage business we focus on water preservation, natural resources efficiency, biodiversity conservation, air emissions reduction, climate change adaptation, and zero waste."
+      },
+      {
+        "page_number": 4,
+        "quote": "Nestlé Research and Development centres have two primary objectives:",
+        "fact": "Nestlé states that its R&D centres have two primary objectives.",
+        "kind": "number",
+        "verified_item": "Nestlé Research and Development centres have two primary objectives: to create new products and processes and to improve those that already exist."
+      },
+      {
+        "page_number": 4,
+        "quote": "The packaging of our products is crucial to prevent food waste, guarantee our high quality standards and inform our consumers.",
+        "fact": "Nestlé says packaging serves to prevent food waste, maintain quality standards, and inform consumers.",
+        "kind": "relation",
+        "verified_item": "The packaging of our products is crucial to prevent food waste, guarantee our high quality standards and inform our consumers. We:"
+      },
+      {
+        "page_number": 5,
+        "quote": "progressively phase out HFCs appliances.",
+        "fact": "Nestlé commits to progressively phase out HFC appliances.",
+        "kind": "obligation",
+        "verified_item": "* optimise distribution networks and route planning across all our operations; * explore opportunities to improve transportation, e.g. use sea and rail instead of road; * expand driver training both from a safety and environmental efficiency perspective, use telematics and latest technology on our vehicles where practical, and recommend the same to our suppliers; * support the development and use of safe and efficient natural refrigerant solutions for commercial applications and progressively phase out HFCs appliances."
+      },
+      {
+        "page_number": 5,
+        "quote": "train all employees on this policy;",
+        "fact": "Nestlé commits to training all employees on the policy.",
+        "kind": "obligation",
+        "verified_item": "* train all employees on this policy; * create conducive workplace conditions that help all employees take personal responsibility for protecting the environment by promoting application of this policy to day-to-day activities at the workplace as well as at home; * ensure environmental sustainability is covered as part of relevant training, workshops and meetings to raise commitment of our employees, suppliers, business partners and the community at large; * promote corporate and personal responsible behaviour towards the environment through publishing success stories and recognising positive initiatives to embed these practices within Nestlé and the local community."
+      },
+      {
+        "page_number": 5,
+        "quote": "oppose discriminatory measures;",
+        "fact": "Nestlé states that it opposes discriminatory measures in regulation.",
+        "kind": "obligation",
+        "verified_item": "* engage with regulators and other relevant stakeholders to foster environmentally efficient and effective laws and regulations; * support internationally recognised standards and voluntary initiatives designed to protect the environment; * oppose discriminatory measures; * favour the harmonisation of environmental laws, regulations and standards in order to develop trade and help consumers’ understanding."
+      },
+      {
+        "page_number": 6,
+        "quote": "The Board of Directors (BoD) is the ultimate governing body of the Company.",
+        "fact": "The Board of Directors is the company's ultimate governing body.",
+        "kind": "definition",
+        "verified_item": "The Board of Directors (BoD) is the ultimate governing body of the Company. The BoD delegates to the CEO the power to manage the Company in line with its Articles of Association stating that Nestlé shall, in pursuing its business purpose, aim for long-term, sustainable value creation. The CEO chairs the Executive Board (EB) and delegates to its members individually the powers necessary for carrying out their responsibilities. The BoD and the EB are assisted by a number of governance bodies covering environmental sustainability, including the BoD Audit Committee as well as, at executive level, the Operations Sustainability Council, R&D Council for Sustainability and Nutrition, Brands & CSV Advisory Team, Issues Round Table and Group Compliance Committee."
+      },
+      {
+        "page_number": 6,
+        "quote": "The CSV Alignment Board, chaired by the CEO, oversees the strategic implementation of CSV across all Nestlé businesses.",
+        "fact": "The CSV Alignment Board, chaired by the CEO, oversees CSV implementation across Nestlé businesses.",
+        "kind": "relation",
+        "verified_item": "The CSV Alignment Board, chaired by the CEO, oversees the strategic implementation of CSV across all Nestlé businesses. It leads the development and evolution of Nestlé’s CSV and environmental sustainability objectives and strategies, while reverting to the EB for input and confirmation. It also liaises and ensures coherence with our CSV Advisory Board composed of internationally recognised experts in corporate strategy, nutrition, water and rural development who give independent input to our activities."
+      },
+      {
+        "page_number": 6,
+        "quote": "Management is accountable for NEMS implementation within their area of responsibility.",
+        "fact": "Management is accountable for implementing NEMS in their respective areas.",
+        "kind": "obligation",
+        "verified_item": "This policy is implemented through the NEMS. Management is accountable for NEMS implementation within their area of responsibility. NEMS is based on a continual improvement management cycle and is depicted in the following spiral:"
+      },
+      {
+        "page_number": 6,
+        "quote": "Nestlé submits all its manufacturing sites to ISO 14001 certification by independent accredited bodies",
+        "fact": "Nestlé requires all manufacturing sites to undergo ISO 14001 certification by independent accredited bodies.",
+        "kind": "obligation",
+        "verified_item": "To ensure a consistent and coherent implementation worldwide, Nestlé submits all its manufacturing sites to ISO 14001 certification by independent accredited bodies and is expanding this programme to all its units."
+      }
+    ]
+  },
+  "D9": {
+    "doc_name": "Guidance on Nestlé's Commitment against Bribery and Corruption (Feb 2015)",
+    "facts": [
+      {
+        "page_number": 1,
+        "quote": "It applies in every market, even if local law is more lenient.",
+        "fact": "The guidance applies in all markets, including where local law is less strict.",
+        "kind": "local_fact",
+        "verified_item": "This document provides additional and complementary guidance on the two sections of the Code of Business Conduct which form the cornerstone of Nestlé’s commitment against bribery and corruption: “Bribery and corruption” (Section 10) and “Gifts, meals, entertainment” (Section 11). It applies in every market, even if local law is more lenient. More stringent local laws or procedures always take precedence and local market and/or business rules may be introduced in order to detail specific local limits and procedures."
+      },
+      {
+        "page_number": 1,
+        "quote": "More stringent local laws or procedures always take precedence",
+        "fact": "Stricter local laws or procedures override this guidance.",
+        "kind": "relation",
+        "verified_item": "This document provides additional and complementary guidance on the two sections of the Code of Business Conduct which form the cornerstone of Nestlé’s commitment against bribery and corruption: “Bribery and corruption” (Section 10) and “Gifts, meals, entertainment” (Section 11). It applies in every market, even if local law is more lenient. More stringent local laws or procedures always take precedence and local market and/or business rules may be introduced in order to detail specific local limits and procedures."
+      },
+      {
+        "page_number": 1,
+        "quote": "Gifts offered to third parties (such as customers, distributors, vendors, service providers, government officials, doctors or other professionals) must be reasonable, modest and appropriate under the circumstances",
+        "fact": "Gifts to third parties must be reasonable, modest, and appropriate to the circumstances.",
+        "kind": "obligation",
+        "verified_item": "Gifts offered to third parties (such as customers, distributors, vendors, service providers, government officials, doctors or other professionals) must be reasonable, modest and appropriate under the circumstances and must not create the appearance of improper influence or illegitimate advantage. Gifts should normally be offered only on customary business and cultural occasions and shall never include cash or cash equivalents."
+      },
+      {
+        "page_number": 1,
+        "quote": "must not create the appearance of improper influence or illegitimate advantage.",
+        "fact": "Gifts must not appear to improperly influence someone or create an illegitimate advantage.",
+        "kind": "obligation",
+        "verified_item": "Gifts offered to third parties (such as customers, distributors, vendors, service providers, government officials, doctors or other professionals) must be reasonable, modest and appropriate under the circumstances and must not create the appearance of improper influence or illegitimate advantage. Gifts should normally be offered only on customary business and cultural occasions and shall never include cash or cash equivalents."
+      },
+      {
+        "page_number": 1,
+        "quote": "Gifts should normally be offered only on customary business and cultural occasions",
+        "fact": "Gifts should generally be given only on customary business or cultural occasions.",
+        "kind": "obligation",
+        "verified_item": "Gifts offered to third parties (such as customers, distributors, vendors, service providers, government officials, doctors or other professionals) must be reasonable, modest and appropriate under the circumstances and must not create the appearance of improper influence or illegitimate advantage. Gifts should normally be offered only on customary business and cultural occasions and shall never include cash or cash equivalents."
+      },
+      {
+        "page_number": 1,
+        "quote": "shall never include cash or cash equivalents.",
+        "fact": "Gifts are prohibited from including cash or cash equivalents.",
+        "kind": "obligation",
+        "verified_item": "Gifts offered to third parties (such as customers, distributors, vendors, service providers, government officials, doctors or other professionals) must be reasonable, modest and appropriate under the circumstances and must not create the appearance of improper influence or illegitimate advantage. Gifts should normally be offered only on customary business and cultural occasions and shall never include cash or cash equivalents."
+      },
+      {
+        "page_number": 1,
+        "quote": "gifts to government officials of non-Nestlé products must also be approved in advance by the Market Head or another designated senior leader.",
+        "fact": "Non-Nestlé gifts to government officials require prior approval from the Market Head or another designated senior leader.",
+        "kind": "obligation",
+        "verified_item": "In addition to satisfying the above-noted general criteria, gifts to government officials of non-Nestlé products must also be approved in advance by the Market Head or another designated senior leader. No gifts of any nature should be offered in the context of a decision affecting Nestlé by the relevant authority or government official which is pending or imminent."
+      },
+      {
+        "page_number": 1,
+        "quote": "No gifts of any nature should be offered in the context of a decision affecting Nestlé by the relevant authority or government official which is pending or imminent.",
+        "fact": "No gifts should be offered when a government decision affecting Nestlé is pending or imminent.",
+        "kind": "obligation",
+        "verified_item": "In addition to satisfying the above-noted general criteria, gifts to government officials of non-Nestlé products must also be approved in advance by the Market Head or another designated senior leader. No gifts of any nature should be offered in the context of a decision affecting Nestlé by the relevant authority or government official which is pending or imminent."
+      },
+      {
+        "page_number": 1,
+        "quote": "Nestlé may offer reasonable and appropriate meals and hotel accommodation to third parties who attend business meetings, conferences or events",
+        "fact": "Nestlé may provide reasonable meals and hotel accommodation to third parties attending business meetings, conferences, or events.",
+        "kind": "local_fact",
+        "verified_item": "Nestlé may offer reasonable and appropriate meals and hotel accommodation to third parties who attend business meetings, conferences or events which are hosted, supported or sponsored by Nestlé provided they are conducive and proportionate to the legitimate underlying purpose."
+      },
+      {
+        "page_number": 1,
+        "quote": "provided they are conducive and proportionate to the legitimate underlying purpose.",
+        "fact": "Meals and hotel accommodation must be conducive and proportionate to a legitimate purpose.",
+        "kind": "obligation",
+        "verified_item": "Nestlé may offer reasonable and appropriate meals and hotel accommodation to third parties who attend business meetings, conferences or events which are hosted, supported or sponsored by Nestlé provided they are conducive and proportionate to the legitimate underlying purpose."
+      },
+      {
+        "page_number": 1,
+        "quote": "Bribery is defined as an offer or receipt of any gift, loan, fee, reward or other advantage to or from any person as an inducement to do something which is dishonest, illegal or a breach of trust",
+        "fact": "Bribery means offering or receiving an advantage to induce dishonest, illegal, or trust-breaching conduct.",
+        "kind": "definition",
+        "verified_item": "Nestlé is committed to a strong work ethic and strictly prohibits its employees, service providers and agents from engaging in bribery and corruption, as well as any conduct which could give rise to the appearance or suspicion of such illicit activities. Bribery is defined as an offer or receipt of any gift, loan, fee, reward or other advantage to or from any person as an inducement to do something which is dishonest, illegal or a breach of trust in the conduct of the enterprise’s business."
+      },
+      {
+        "page_number": 1,
+        "quote": "They may never be provided on a stand-alone basis.",
+        "fact": "Entertainment and similar activities cannot be provided by themselves without a related legitimate business event.",
+        "kind": "obligation",
+        "verified_item": "Reasonable and appropriate entertainment, local tours, cultural and sporting events and the like may be offered to third parties only in conjunction with legitimate business meetings, conferences or events hosted, supported or sponsored by Nestlé. They may never be provided on a stand-alone basis."
+      },
+      {
+        "page_number": 2,
+        "quote": "Nestlé employees must never pay or use third parties to pay an unofficial gratuity to government officials or employees",
+        "fact": "Employees are prohibited from paying, or using third parties to pay, unofficial gratuities to government officials or employees.",
+        "kind": "obligation",
+        "verified_item": "Nestlé employees must never pay or use third parties to pay an unofficial gratuity to government officials or employees in order to secure or expedite routine administrative actions, such as customs clearances, visas, permits or licenses."
+      },
+      {
+        "page_number": 2,
+        "quote": "They must never be made to procure an improper advantage to Nestlé",
+        "fact": "Scholarships, grants, charitable contributions, and non-commercial sponsorships must not be used to obtain an improper advantage for Nestlé.",
+        "kind": "obligation",
+        "verified_item": "Nestlé may offer scholarships, grants, charitable contributions or non-commercial sponsorships to support the advancement of knowledge in science, nutrition, healthcare, or to support other socially beneficial purposes. They must never be made to procure an improper advantage to Nestlé nor be made conditional upon an individual’s or organization’s agreement to recommend or promote Nestlé products."
+      },
+      {
+        "page_number": 2,
+        "quote": "nor be made conditional upon an individual’s or organization’s agreement to recommend or promote Nestlé products.",
+        "fact": "Such support cannot be conditioned on someone agreeing to recommend or promote Nestlé products.",
+        "kind": "obligation",
+        "verified_item": "Nestlé may offer scholarships, grants, charitable contributions or non-commercial sponsorships to support the advancement of knowledge in science, nutrition, healthcare, or to support other socially beneficial purposes. They must never be made to procure an improper advantage to Nestlé nor be made conditional upon an individual’s or organization’s agreement to recommend or promote Nestlé products."
+      },
+      {
+        "page_number": 2,
+        "quote": "Corporate Affairs must be involved in the review and selection process.",
+        "fact": "Corporate Affairs is required to participate in reviewing and selecting recipients.",
+        "kind": "obligation",
+        "verified_item": "Corporate Affairs must be involved in the review and selection process. All material scholarships, grants, charitable contributions and non-commercial sponsorships must be approved by the Market Head or another designated senior leader and documented in writing."
+      },
+      {
+        "page_number": 2,
+        "quote": "All material scholarships, grants, charitable contributions and non-commercial sponsorships must be approved by the Market Head or another designated senior leader and documented in writing.",
+        "fact": "Material scholarships, grants, charitable contributions, and non-commercial sponsorships need senior approval and written documentation.",
+        "kind": "obligation",
+        "verified_item": "Corporate Affairs must be involved in the review and selection process. All material scholarships, grants, charitable contributions and non-commercial sponsorships must be approved by the Market Head or another designated senior leader and documented in writing."
+      },
+      {
+        "page_number": 2,
+        "quote": "Nestlé has adopted a general policy prohibiting Nestlé affiliates from making political contributions to political parties or candidates.",
+        "fact": "Nestlé affiliates are generally prohibited from making political contributions to parties or candidates.",
+        "kind": "local_fact",
+        "verified_item": "Nestlé has adopted a general policy prohibiting Nestlé affiliates from making political contributions to political parties or candidates. Any deviations from this general policy must be approved by the Group CEO and the Group Chairman, in accordance with applicable laws and pursuant to principles of good corporate governance."
+      },
+      {
+        "page_number": 2,
+        "quote": "Any deviations from this general policy must be approved by the Group CEO and the Group Chairman",
+        "fact": "Exceptions to the political contributions policy require approval from both the Group CEO and the Group Chairman.",
+        "kind": "obligation",
+        "verified_item": "Nestlé has adopted a general policy prohibiting Nestlé affiliates from making political contributions to political parties or candidates. Any deviations from this general policy must be approved by the Group CEO and the Group Chairman, in accordance with applicable laws and pursuant to principles of good corporate governance."
+      },
+      {
+        "page_number": 2,
+        "quote": "Nestlé requires its suppliers, service providers, distributors and third parties acting on its behalf to act with integrity and to comply with anti-bribery laws.",
+        "fact": "Suppliers, service providers, distributors, and other third parties acting for Nestlé must act with integrity and follow anti-bribery laws.",
+        "kind": "obligation",
+        "verified_item": "Nestlé takes care in its dealings with third parties and will never use them to pay bribes or engage in corrupt practices. Nestlé requires its suppliers, service providers, distributors and third parties acting on its behalf to act with integrity and to comply with anti-bribery laws."
+      },
+      {
+        "page_number": 2,
+        "quote": "must follow an appropriate due diligence process which is consistent with Corporate Guidelines.",
+        "fact": "Selecting suppliers, service providers, agents, or distributors must follow due diligence consistent with Corporate Guidelines.",
+        "kind": "obligation",
+        "verified_item": "The decision to purchase from a certain supplier, to engage a service provider, or to appoint a commercial agent or distributor, must follow an appropriate due diligence process which is consistent with Corporate Guidelines. If it becomes clear or appears likely during the course of the relationship that a third party is engaging in inappropriate or illicit practices, then the Legal and/or Compliance Functions must be immediately consulted for guidance."
+      },
+      {
+        "page_number": 2,
+        "quote": "the Legal and/or Compliance Functions must be immediately consulted for guidance.",
+        "fact": "Legal and/or Compliance must be consulted immediately if a third party appears likely to be engaging in improper or illicit practices.",
+        "kind": "obligation",
+        "verified_item": "The decision to purchase from a certain supplier, to engage a service provider, or to appoint a commercial agent or distributor, must follow an appropriate due diligence process which is consistent with Corporate Guidelines. If it becomes clear or appears likely during the course of the relationship that a third party is engaging in inappropriate or illicit practices, then the Legal and/or Compliance Functions must be immediately consulted for guidance."
+      },
+      {
+        "page_number": 2,
+        "quote": "all business transactions and financial flows be properly recorded, classified and documented",
+        "fact": "All business transactions and financial flows must be properly recorded, classified, and documented.",
+        "kind": "obligation",
+        "verified_item": "As part of its internal controls against corruption, Nestlé requires that all business transactions and financial flows be properly recorded, classified and documented, including those concerning the company’s provision of gifts, hospitality, travel, entertainment, scholarships, grants and charitable contributions."
+      }
+    ]
+  },
+  "D10": {
+    "doc_name": "Nestlé Quality Policy (March 2017)",
+    "facts": [
+      {
+        "page_number": 2,
+        "quote": "Corporate Quality Management",
+        "fact": "The issuing department is Corporate Quality Management.",
+        "kind": "relation",
+        "verified_item": "Issuing department Corporate Quality Management"
+      },
+      {
+        "page_number": 2,
+        "quote": "All employees",
+        "fact": "The target audience is all employees.",
+        "kind": "relation",
+        "verified_item": "Target audience All employees"
+      },
+      {
+        "page_number": 2,
+        "quote": "Executive Board, Nestlé S.A.",
+        "fact": "The approver is the Executive Board of Nestlé S.A.",
+        "kind": "relation",
+        "verified_item": "Approver Executive Board, Nestlé S.A."
+      },
+      {
+        "page_number": 2,
+        "quote": "June 2026",
+        "fact": "The policy approval date is June 2026.",
+        "kind": "number",
+        "verified_item": "Date of approval June 2026"
+      },
+      {
+        "page_number": 2,
+        "quote": "All Nestlé Principles and Policies, Standards and Guidelines",
+        "fact": "The repository includes all Nestlé principles, policies, standards, and guidelines.",
+        "kind": "relation",
+        "verified_item": "Repository All Nestlé Principles and Policies, Standards and Guidelines can be found in <u>NestleDocs</u>, on the Nest"
+      },
+      {
+        "page_number": 2,
+        "quote": "All rights belong to Société des Produits Nestlé S.A., Vevey, Switzerland.",
+        "fact": "All rights belong to Société des Produits Nestlé S.A. in Vevey, Switzerland.",
+        "kind": "relation",
+        "verified_item": "All rights belong to Société des Produits Nestlé S.A., Vevey, Switzerland."
+      },
+      {
+        "page_number": 2,
+        "quote": "© 2026, Société des Produits Nestlé S.A.",
+        "fact": "The copyright year shown is 2026.",
+        "kind": "number",
+        "verified_item": "© 2026, Société des Produits Nestlé S.A."
+      },
+      {
+        "page_number": 3,
+        "quote": "Food Safety and Compliance are Non-Negotiable",
+        "fact": "The policy states that food safety and compliance are non-negotiable.",
+        "kind": "definition",
+        "verified_item": "Food Safety and Compliance are Non-Negotiable"
+      },
+      {
+        "page_number": 3,
+        "quote": "We never compromise on food safety and compliance.",
+        "fact": "Nestlé says it does not compromise on food safety and compliance.",
+        "kind": "obligation",
+        "verified_item": "We never compromise on food safety and compliance. We adhere to internationally recognized food safety management systems and comply with legal, regulatory, and internal requirements. Our commitment is unwavering: to deliver safe and nutritious products that strengthen trust in our brands and our company - every day, in every market."
+      },
+      {
+        "page_number": 3,
+        "quote": "We adhere to internationally recognized food safety management systems",
+        "fact": "Nestlé follows internationally recognized food safety management systems.",
+        "kind": "obligation",
+        "verified_item": "We never compromise on food safety and compliance. We adhere to internationally recognized food safety management systems and comply with legal, regulatory, and internal requirements. Our commitment is unwavering: to deliver safe and nutritious products that strengthen trust in our brands and our company - every day, in every market."
+      },
+      {
+        "page_number": 3,
+        "quote": "comply with legal, regulatory, and internal requirements.",
+        "fact": "Nestlé complies with legal, regulatory, and internal requirements.",
+        "kind": "obligation",
+        "verified_item": "We never compromise on food safety and compliance. We adhere to internationally recognized food safety management systems and comply with legal, regulatory, and internal requirements. Our commitment is unwavering: to deliver safe and nutritious products that strengthen trust in our brands and our company - every day, in every market."
+      },
+      {
+        "page_number": 3,
+        "quote": "to deliver safe and nutritious products",
+        "fact": "Nestlé commits to delivering safe and nutritious products.",
+        "kind": "obligation",
+        "verified_item": "We never compromise on food safety and compliance. We adhere to internationally recognized food safety management systems and comply with legal, regulatory, and internal requirements. Our commitment is unwavering: to deliver safe and nutritious products that strengthen trust in our brands and our company - every day, in every market."
+      },
+      {
+        "page_number": 3,
+        "quote": "every day, in every market.",
+        "fact": "The commitment applies every day and in every market.",
+        "kind": "relation",
+        "verified_item": "We never compromise on food safety and compliance. We adhere to internationally recognized food safety management systems and comply with legal, regulatory, and internal requirements. Our commitment is unwavering: to deliver safe and nutritious products that strengthen trust in our brands and our company - every day, in every market."
+      },
+      {
+        "page_number": 3,
+        "quote": "Quality enables Unrivaled Product Superiority",
+        "fact": "The policy links quality with achieving unrivaled product superiority.",
+        "kind": "relation",
+        "verified_item": "Quality enables Unrivaled Product Superiority"
+      },
+      {
+        "page_number": 3,
+        "quote": "quality is the cornerstone of our ambition to achieve unrivaled product superiority.",
+        "fact": "Quality is described as the cornerstone for achieving unrivaled product superiority.",
+        "kind": "definition",
+        "verified_item": "Powered by Nestlé’s long history of expertise and robust science and technology capabilities, quality is the cornerstone of our ambition to achieve unrivaled product superiority. We take ownership, make deliberate choices, and aim to deliver the best consumer and customer experience, making sure that the quality we design is the quality we deliver."
+      },
+      {
+        "page_number": 3,
+        "quote": "we design is the quality we deliver.",
+        "fact": "Nestlé aims to deliver the same quality that it designs.",
+        "kind": "obligation",
+        "verified_item": "Powered by Nestlé’s long history of expertise and robust science and technology capabilities, quality is the cornerstone of our ambition to achieve unrivaled product superiority. We take ownership, make deliberate choices, and aim to deliver the best consumer and customer experience, making sure that the quality we design is the quality we deliver."
+      },
+      {
+        "page_number": 3,
+        "quote": "Quality is End-to-End",
+        "fact": "The policy defines quality as end-to-end.",
+        "kind": "definition",
+        "verified_item": "Quality is End-to-End"
+      },
+      {
+        "page_number": 3,
+        "quote": "Quality is embedded across the entire value chain",
+        "fact": "Quality is embedded throughout the entire value chain.",
+        "kind": "relation",
+        "verified_item": "Quality is embedded across the entire value chain, from ideation to responsibly sourced ingredients, manufacturing, packaging, and delivery to the point of consumption. At every phase, we ensure excellence in execution."
+      },
+      {
+        "page_number": 3,
+        "quote": "from ideation to responsibly sourced ingredients, manufacturing, packaging, and delivery to the point of consumption.",
+        "fact": "The value chain scope runs from ideation through sourcing, manufacturing, packaging, and delivery to consumption.",
+        "kind": "relation",
+        "verified_item": "Quality is embedded across the entire value chain, from ideation to responsibly sourced ingredients, manufacturing, packaging, and delivery to the point of consumption. At every phase, we ensure excellence in execution."
+      },
+      {
+        "page_number": 3,
+        "quote": "At every phase, we ensure excellence in execution.",
+        "fact": "Nestlé says it ensures excellence in execution at every phase.",
+        "kind": "obligation",
+        "verified_item": "Quality is embedded across the entire value chain, from ideation to responsibly sourced ingredients, manufacturing, packaging, and delivery to the point of consumption. At every phase, we ensure excellence in execution."
+      },
+      {
+        "page_number": 3,
+        "quote": "Food Safety and Quality are Everyone’s Responsibility",
+        "fact": "The policy states that food safety and quality are everyone's responsibility.",
+        "kind": "definition",
+        "verified_item": "Food Safety and Quality are Everyone’s Responsibility"
+      },
+      {
+        "page_number": 3,
+        "quote": "Each of us plays a vital role in delivering our promise of food safety and quality",
+        "fact": "Every individual has a vital role in delivering food safety and quality.",
+        "kind": "relation",
+        "verified_item": "Each of us plays a vital role in delivering our promise of food safety and quality in the products we make. We foster a culture where every individual is empowered and expected to act, speak up, drive continuous improvement - and is recognized for their contributions."
+      },
+      {
+        "page_number": 3,
+        "quote": "every individual is empowered and expected to act, speak up, drive continuous improvement",
+        "fact": "Individuals are empowered and expected to act, speak up, and drive continuous improvement.",
+        "kind": "obligation",
+        "verified_item": "Each of us plays a vital role in delivering our promise of food safety and quality in the products we make. We foster a culture where every individual is empowered and expected to act, speak up, drive continuous improvement - and is recognized for their contributions."
+      },
+      {
+        "page_number": 3,
+        "quote": "We all share the responsibility to take action, raise the bar, execute with discipline",
+        "fact": "Everyone shares responsibility to take action, raise standards, and execute with discipline.",
+        "kind": "obligation",
+        "verified_item": "With these commitments, we protect our consumers, safeguard our brands, and build trust. We all share the responsibility to take action, raise the bar, execute with discipline to guarantee food safety and quality in everything we do."
+      }
+    ]
+  },
+  "D11": {
+    "doc_name": "Appendix to the Nestlé Supplier Code (Responsible Use of Agricultural Materials)",
+    "facts": [
+      {
+        "page_number": 1,
+        "quote": "The following mandatory requirements complement the Nestlé Supplier Code and are applicable to all stages of the upstream value chain back to the primary production level.",
+        "fact": "The mandatory requirements supplement the Nestlé Supplier Code and apply across the upstream value chain down to primary production.",
+        "kind": "relation",
+        "verified_item": "The following mandatory requirements complement the Nestlé Supplier Code and are applicable to all stages of the upstream value chain back to the primary production level."
+      },
+      {
+        "page_number": 1,
+        "quote": "This Commitment comprises three sections:",
+        "fact": "The commitment is organized into three sections.",
+        "kind": "number",
+        "verified_item": "This Commitment comprises three sections:"
+      },
+      {
+        "page_number": 1,
+        "quote": "The aim of the Commitment is to guide Nestlé’s suppliers to improve their practices",
+        "fact": "The commitment is intended to help suppliers improve their practices.",
+        "kind": "relation",
+        "verified_item": "The aim of the Commitment is to guide Nestlé’s suppliers to improve their practices in the implementation of international standards and Nestlé own policies and commitments relating to responsible sourcing:"
+      },
+      {
+        "page_number": 2,
+        "quote": "All Nestlé suppliers are expected to engage in a process of continuous improvement",
+        "fact": "Nestlé expects all suppliers to participate in continuous improvement.",
+        "kind": "obligation",
+        "verified_item": "Nestlé is committed to continuously increasing the share of raw and packaging material sourced in compliance with these requirements. All Nestlé suppliers are expected to engage in a process of continuous improvement and to verify their processes and practices against these requirements."
+      },
+      {
+        "page_number": 2,
+        "quote": "Suppliers provide accurate information on all aspects covered by these requirements.",
+        "fact": "Suppliers must provide accurate information on all covered topics.",
+        "kind": "obligation",
+        "verified_item": "Nestlé expects its suppliers to conduct their business with Nestlé in an open and transparent way, which includes providing transparency of material flows throughout the entire upstream value chain providing evidence of product identity and that no adulteration has happened, with the overall objective to ensure the supply of responsibly produced products. Suppliers provide accurate information on all aspects covered by these requirements."
+      },
+      {
+        "page_number": 2,
+        "quote": "The rights of workers to freedom of association and collective bargaining are respected",
+        "fact": "Workers' rights to freedom of association and collective bargaining must be respected.",
+        "kind": "obligation",
+        "verified_item": "i. The rights of workers to freedom of association and collective bargaining are respected, consistent with applicable ILO Conventions 87 and 98 and those identified by the United Nations Universal Declaration of Human Rights."
+      },
+      {
+        "page_number": 2,
+        "quote": "There is no use of forced or compulsory labour as per ILO Conventions 29 and 105.",
+        "fact": "Forced or compulsory labour is prohibited.",
+        "kind": "obligation",
+        "verified_item": "i. There is no use of forced or compulsory labour as per ILO Conventions 29 and 105."
+      },
+      {
+        "page_number": 2,
+        "quote": "There is no use of child labour.",
+        "fact": "Child labour is prohibited.",
+        "kind": "obligation",
+        "verified_item": "ii. There is no use of child labour. Child labour refers to work that is mentally, physically, socially, morally dangerous or harmful to children or that improperly interferes with schooling needs as per Nestlé Supplier Code and ILO Conventions 138 and 182."
+      },
+      {
+        "page_number": 2,
+        "quote": "Child labour refers to work that is mentally, physically, socially, morally dangerous or harmful to children",
+        "fact": "Child labour is defined as work that is dangerous or harmful to children in multiple ways.",
+        "kind": "definition",
+        "verified_item": "ii. There is no use of child labour. Child labour refers to work that is mentally, physically, socially, morally dangerous or harmful to children or that improperly interferes with schooling needs as per Nestlé Supplier Code and ILO Conventions 138 and 182."
+      },
+      {
+        "page_number": 2,
+        "quote": "Workers are provided with a safe and healthy workplace, including, as applicable, safe housing conditions.",
+        "fact": "Workers must be provided a safe and healthy workplace, and safe housing where applicable.",
+        "kind": "obligation",
+        "verified_item": "i. Workers are provided with a safe and healthy workplace, including, as applicable, safe housing conditions. As a minimum, potable drinking water, adequate sanitation, emergency exits, essential safety equipment and access to emergency medical care are provided."
+      },
+      {
+        "page_number": 2,
+        "quote": "As a minimum, potable drinking water, adequate sanitation, emergency exits, essential safety equipment and access to emergency medical care are provided.",
+        "fact": "Minimum workplace provisions include drinking water, sanitation, emergency exits, safety equipment, and emergency medical care.",
+        "kind": "obligation",
+        "verified_item": "i. Workers are provided with a safe and healthy workplace, including, as applicable, safe housing conditions. As a minimum, potable drinking water, adequate sanitation, emergency exits, essential safety equipment and access to emergency medical care are provided."
+      },
+      {
+        "page_number": 2,
+        "quote": "The term “supplier” includes all sub- suppliers back to the primary production stage.",
+        "fact": "Supplier is defined to include all sub-suppliers down to primary production.",
+        "kind": "definition",
+        "verified_item": "<sup>1</sup> The term “supplier” includes all sub- suppliers back to the primary production stage."
+      },
+      {
+        "page_number": 3,
+        "quote": "Products are sourced from land that has not been converted from natural forest to other land use.",
+        "fact": "Products must come from land not converted from natural forest to another land use.",
+        "kind": "obligation",
+        "verified_item": "* i. Products are sourced from land that has not been converted from natural forest to other land use."
+      },
+      {
+        "page_number": 3,
+        "quote": "Suppliers will not source products from IUCN protected areas categories I-IV, UNESCO World Heritage Sites and wetlands on the Ramsar List.",
+        "fact": "Suppliers are prohibited from sourcing from specified protected areas and Ramsar wetlands.",
+        "kind": "obligation",
+        "verified_item": "* i. Products are sourced in a manner that maintains or enhances high conservation values in the surrounding landscape. * ii. High carbon stocks (including above ground carbon values and soils that provide important carbon and water storage functions) are included as a high conservation value and Nestlé will develop appropriate criteria. * iii. Suppliers will pay particular attention to high conservation values needed to preserve water stewardship, livelihoods, and species that require large contiguous habitats. * iv. Suppliers will not source products from IUCN protected areas categories I-IV, UNESCO World Heritage Sites and wetlands on the Ramsar List. * v. HCV areas have management plans that ensure the maintenance and/or enhancement of these areas and maximize connectivity of natural habitats within the landscape."
+      },
+      {
+        "page_number": 3,
+        "quote": "Water withdrawal from the environment is minimized and water pollution is prevented.",
+        "fact": "Suppliers are expected to minimize water withdrawal and prevent water pollution.",
+        "kind": "obligation",
+        "verified_item": "* i. Water withdrawal from the environment is minimized and water pollution is prevented. * ii. Suppliers have carried out impact assessments that include water resource assessments, and are implementing management plans that include water management. Water management takes into account the human right to water as well as environmental flows and water quality. * iii. Suppliers in water-stressed areas undertake additional measures with the objective of mitigation impacts of water consumption."
+      },
+      {
+        "page_number": 3,
+        "quote": "Growers comply with best practices relating to use of chemicals.",
+        "fact": "Growers must follow best practices for chemical use.",
+        "kind": "obligation",
+        "verified_item": "* i. Growers comply with best practices relating to use of chemicals. * ii. Pest and disease management is based onIntegrated Pest Management programs that reduce the need for agrochemicals and provide appropriate safeguards for workers and high conservation value areas when agrochemicals are applied."
+      },
+      {
+        "page_number": 3,
+        "quote": "Waste is prevented, reused, recycled, recovered and/or disposed of in an environmentally sustainable way",
+        "fact": "Waste must be prevented or managed in environmentally sustainable ways.",
+        "kind": "obligation",
+        "verified_item": "* i. Waste is prevented, reused, recycled, recovered and/or disposed of in an environmentally sustainable way * ii. Biodiversity is maintained and/or enhanced * iii. Greenhouse gas emissions are reduced * iv. Air emissions from processing plants are reduced * v. Energy is used efficiently"
+      },
+      {
+        "page_number": 4,
+        "quote": "Food waste and post-harvest losses are minimized.",
+        "fact": "Food waste and post-harvest losses must be minimized.",
+        "kind": "obligation",
+        "verified_item": "5. Food waste and Post-Harvest Losses Food waste and post-harvest losses are minimized."
+      },
+      {
+        "page_number": 4,
+        "quote": "Suppliers can demonstrate legal entitlement to land ownership or other pertinent land use rights.",
+        "fact": "Suppliers must be able to show legal ownership or other relevant land use rights.",
+        "kind": "obligation",
+        "verified_item": "a. Suppliers can demonstrate legal entitlement to land ownership or other pertinent land use rights."
+      },
+      {
+        "page_number": 4,
+        "quote": "Land rights, including legal title and customary land, of local communities are respected.",
+        "fact": "Local communities' legal and customary land rights must be respected.",
+        "kind": "obligation",
+        "verified_item": "i. Land rights, including legal title and customary land, of local communities are respected."
+      },
+      {
+        "page_number": 4,
+        "quote": "Material specific requirements exist for 12 categories:",
+        "fact": "There are material-specific requirements for 12 categories.",
+        "kind": "number",
+        "verified_item": "Material Specific Requirements Material specific requirements exist for 12 categories:"
+      }
+    ]
+  }
+}

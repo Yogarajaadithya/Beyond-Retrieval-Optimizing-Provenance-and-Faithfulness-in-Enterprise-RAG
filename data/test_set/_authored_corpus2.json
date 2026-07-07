@@ -1,0 +1,949 @@
+[
+  {
+    "category": "local_fact",
+    "question": "What is the issuing department for the Nestlé Code of Business Conduct (EN, 2025)?",
+    "expected_answer": "Group Legal and Compliance",
+    "doc_id": "D1",
+    "page": 2,
+    "substring": "Group Legal and Compliance",
+    "difficulty": "easy",
+    "rationale": "This asks for a single named department stated directly in one place in the document."
+  },
+  {
+    "category": "local_fact",
+    "question": "According to the Corporate Business Principles, what is fundamental to how Nestlé does business?",
+    "expected_answer": "Creating Shared Value (CSV)",
+    "doc_id": "D2",
+    "page": 3,
+    "substring": "Creating Shared Value (CSV) is fundamental to how we do business at Nestlé.",
+    "difficulty": "easy",
+    "rationale": "The answer is a directly stated concept identified in one sentence."
+  },
+  {
+    "category": "local_fact",
+    "question": "Who approved the Nestlé Human Rights Policy (June 2023)?",
+    "expected_answer": "Executive Board of Nestlé S.A.",
+    "doc_id": "D3",
+    "page": 2,
+    "substring": "Executive Board of Nestlé S.A.",
+    "difficulty": "easy",
+    "rationale": "This is a straightforward approver lookup from one document header."
+  },
+  {
+    "category": "local_fact",
+    "question": "In the Nestlé Responsible Sourcing Core Requirements, how are co-manufacturers classified?",
+    "expected_answer": "Co-manufacturers are considered Direct Suppliers.",
+    "doc_id": "D4",
+    "page": 4,
+    "substring": "Co-manufacturers are considered Direct Suppliers.",
+    "difficulty": "medium",
+    "rationale": "This asks for a specific classification definition stated in one clause."
+  },
+  {
+    "category": "local_fact",
+    "question": "How many fundamental Conventions of the International Labour Organization (ILO) does the Nestlé Employee Relations Policy say the company adheres to?",
+    "expected_answer": "Eight",
+    "doc_id": "D5",
+    "page": 3,
+    "substring": "adheres to the eight fundamental Conventions of the International Labour Organization (ILO)",
+    "difficulty": "easy",
+    "rationale": "The answer is a single numeric fact explicitly stated in one sentence."
+  },
+  {
+    "category": "local_fact",
+    "question": "What is the issuing department for The Nestlé Human Resources Policy (Sept 2012)?",
+    "expected_answer": "Human Resources",
+    "doc_id": "D6",
+    "page": 2,
+    "substring": "Human Resources",
+    "difficulty": "easy",
+    "rationale": "This is a direct document-metadata fact from one location."
+  },
+  {
+    "category": "local_fact",
+    "question": "To whom do all rights belong for the Nestlé Policy on Safety and Health at Work (Aug 2010)?",
+    "expected_answer": "Nestec Ltd., Vevey, Switzerland.",
+    "doc_id": "D7",
+    "page": 2,
+    "substring": "All rights\nbelong to Nestec Ltd., Vevey, Switzerland.",
+    "difficulty": "medium",
+    "rationale": "This asks for a specific rights-holder named in the document header."
+  },
+  {
+    "category": "local_fact",
+    "question": "What identifier is the Nestlé Policy on Environmental Sustainability registered under?",
+    "expected_answer": "GI-14.000",
+    "doc_id": "D8",
+    "page": 2,
+    "substring": "This policy is also registered as GI-14.000.",
+    "difficulty": "easy",
+    "rationale": "The answer is a single registration identifier stated verbatim."
+  },
+  {
+    "category": "local_fact",
+    "question": "In the Appendix to the Nestlé Supplier Code (Responsible Use of Agricultural Materials), how many material categories have specific requirements?",
+    "expected_answer": "12 categories",
+    "doc_id": "D11",
+    "page": 4,
+    "substring": "Material specific requirements exist for 12 categories:",
+    "difficulty": "medium",
+    "rationale": "This is a single numerical fact found in one line of the appendix."
+  },
+  {
+    "category": "definitional",
+    "question": "According to the Nestlé Code of Business Conduct, what is Nestlé's stated purpose?",
+    "expected_answer": "Nestlé's stated purpose is to unlock the power of food to enhance quality of life for everyone, today and for generations to come.",
+    "doc_id": "D1",
+    "page": 5,
+    "substring": "To unlock the power of food to enhance quality of life for everyone, today and for generations to come.",
+    "difficulty": "easy",
+    "rationale": "This asks for the definition of Nestlé's stated purpose, which is explicitly stated in one sentence in the Code of Business Conduct."
+  },
+  {
+    "category": "definitional",
+    "question": "In the Corporate Business Principles, what does Nestlé say about Creating Shared Value (CSV)?",
+    "expected_answer": "Nestlé says that Creating Shared Value (CSV) is fundamental to how it does business at Nestlé.",
+    "doc_id": "D2",
+    "page": 3,
+    "substring": "Creating Shared Value (CSV) is fundamental to how we do business at Nestlé.",
+    "difficulty": "easy",
+    "rationale": "This is definitional because it asks what CSV means in the document, and the answer is directly given in a single quoted statement."
+  },
+  {
+    "category": "definitional",
+    "question": "How does the Nestlé Human Rights Policy define human rights defenders?",
+    "expected_answer": "Human rights defenders are individuals or groups who act to promote, protect or strive for the protection and realization of human rights.",
+    "doc_id": "D3",
+    "page": 3,
+    "substring": "Human rights defenders are individuals or groups who act to promote, protect or strive for the protection and realization of human rights",
+    "difficulty": "easy",
+    "rationale": "The policy provides a direct definition of the term 'human rights defenders' in one sentence."
+  },
+  {
+    "category": "definitional",
+    "question": "Under the Nestlé Responsible Sourcing Core Requirements, how are co-manufacturers classified?",
+    "expected_answer": "Co-manufacturers are considered Direct Suppliers.",
+    "doc_id": "D4",
+    "page": 4,
+    "substring": "Co-manufacturers are considered Direct Suppliers.",
+    "difficulty": "easy",
+    "rationale": "This asks for the document's definition/classification of co-manufacturers, which is explicitly stated."
+  },
+  {
+    "category": "definitional",
+    "question": "In the Nestlé Human Resources Policy, what is described as part of the Company culture?",
+    "expected_answer": "Learning is part of the Company culture.",
+    "doc_id": "D6",
+    "page": 6,
+    "substring": "Learning is part of the Company culture.",
+    "difficulty": "easy",
+    "rationale": "This is a straightforward definitional question because the policy directly states what is part of the company culture."
+  },
+  {
+    "category": "definitional",
+    "question": "According to the Nestlé Policy on Safety and Health at Work, what is Nestlé's view on accidents?",
+    "expected_answer": "Nestlé believes that accidents are preventable and therefore one accident is one too many.",
+    "doc_id": "D7",
+    "page": 3,
+    "substring": "Nestlé believes that accidents are preventable and therefore “one accident is one too many”.",
+    "difficulty": "medium",
+    "rationale": "This asks for the policy's stated definition or framing of accidents and safety, expressed in a distinctive sentence."
+  },
+  {
+    "category": "definitional",
+    "question": "In the Nestlé Policy on Environmental Sustainability, what does Nestlé call Creating Shared Value?",
+    "expected_answer": "Nestlé calls it Creating Shared Value (CSV).",
+    "doc_id": "D8",
+    "page": 3,
+    "substring": "We call this Creating Shared Value (CSV).",
+    "difficulty": "easy",
+    "rationale": "This is definitional because it asks for the term Nestlé uses for the concept described in the policy."
+  },
+  {
+    "category": "definitional",
+    "question": "How does the Guidance on Nestlé's Commitment against Bribery and Corruption define bribery?",
+    "expected_answer": "Bribery is defined as an offer or receipt of any gift, loan, fee, reward or other advantage to or from any person as an inducement to do something which is dishonest, illegal or a breach of trust.",
+    "doc_id": "D9",
+    "page": 1,
+    "substring": "Bribery is defined as an offer or receipt of any gift, loan, fee, reward or other advantage to or from any person as an inducement to do something which is dishonest, illegal or a breach of trust",
+    "difficulty": "medium",
+    "rationale": "This is a classic definitional question because the document explicitly defines the term 'bribery' in one sentence."
+  },
+  {
+    "category": "definitional",
+    "question": "In the Appendix to the Nestlé Supplier Code on Responsible Use of Agricultural Materials, how is child labour defined?",
+    "expected_answer": "Child labour refers to work that is mentally, physically, socially, morally dangerous or harmful to children.",
+    "doc_id": "D11",
+    "page": 2,
+    "substring": "Child labour refers to work that is mentally, physically, socially, morally dangerous or harmful to children",
+    "difficulty": "medium",
+    "rationale": "This asks for the document's explicit definition of 'child labour,' which is stated directly in the appendix."
+  },
+  {
+    "category": "relational",
+    "question": "Which department issued the Nestlé Code of Business Conduct (EN, 2025)?",
+    "expected_answer": "Group Legal and Compliance",
+    "doc_id": "D1",
+    "page": 2,
+    "substring": "Issuing department\nGroup Legal and Compliance",
+    "difficulty": "easy",
+    "rationale": "This asks for the relationship between the Code of Business Conduct and its issuing department."
+  },
+  {
+    "category": "relational",
+    "question": "To whom are findings and recommendations reported under the Corporate Business Principles?",
+    "expected_answer": "They are reported through the Board Audit Committee to the Nestlé S.A. Board of Directors.",
+    "doc_id": "D2",
+    "page": 10,
+    "substring": "Findings and recommendations are reported through the Board Audit Committee to the Nestlé S.A. Board of Directors.",
+    "difficulty": "medium",
+    "rationale": "This tests the reporting relationship for findings and recommendations in the Corporate Business Principles."
+  },
+  {
+    "category": "relational",
+    "question": "Who is responsible for Nestlé’s strategy, organization and oversight including on matters related to human rights under the Nestlé Human Rights Policy?",
+    "expected_answer": "The Board",
+    "doc_id": "D3",
+    "page": 4,
+    "substring": "The Board is responsible for Nestlé’s strategy, organization and oversight including on matters related to human rights",
+    "difficulty": "medium",
+    "rationale": "This asks for the entity responsible for oversight of human rights matters."
+  },
+  {
+    "category": "relational",
+    "question": "Under the Nestlé Human Rights Policy, who is responsible for the execution of Nestlé's human rights approach?",
+    "expected_answer": "The Executive Board",
+    "doc_id": "D3",
+    "page": 4,
+    "substring": "The Executive Board is responsible for the execution of our approach",
+    "difficulty": "easy",
+    "rationale": "This identifies the relationship between the human rights approach and the body executing it."
+  },
+  {
+    "category": "relational",
+    "question": "Who chairs Nestlé’s Human Rights Steering Committee according to the Nestlé Human Rights Policy?",
+    "expected_answer": "The EVP General Counsel Corporate Governance and Compliance",
+    "doc_id": "D3",
+    "page": 4,
+    "substring": "Our Human Rights Steering Committee, which is chaired by the EVP General Counsel Corporate Governance and Compliance",
+    "difficulty": "medium",
+    "rationale": "This asks for the leadership relationship of the Human Rights Steering Committee."
+  },
+  {
+    "category": "relational",
+    "question": "In the Nestlé Responsible Sourcing Core Requirements, what are co-manufacturers considered to be?",
+    "expected_answer": "Direct Suppliers",
+    "doc_id": "D4",
+    "page": 4,
+    "substring": "Co-manufacturers are considered Direct Suppliers.",
+    "difficulty": "easy",
+    "rationale": "This tests a classification relationship within the sourcing requirements."
+  },
+  {
+    "category": "relational",
+    "question": "Who is responsible for employee relations under the Nestlé Employee Relations Policy?",
+    "expected_answer": "Local management",
+    "doc_id": "D5",
+    "page": 4,
+    "substring": "Employee relations remain a clear responsibility of the local management.",
+    "difficulty": "easy",
+    "rationale": "This asks for the responsible party in the employee relations governance structure."
+  },
+  {
+    "category": "relational",
+    "question": "According to The Nestlé Human Resources Policy, who must HR managers and their teams provide professional guidance to?",
+    "expected_answer": "Line managers",
+    "doc_id": "D6",
+    "page": 4,
+    "substring": "the mission of HR managers and their teams is to provide professional guidance to line managers",
+    "difficulty": "medium",
+    "rationale": "This tests the advisory relationship between HR managers and line managers."
+  },
+  {
+    "category": "relational",
+    "question": "Who oversees the strategic implementation of Creating Shared Value (CSV) across all Nestlé businesses under the Nestlé Policy on Environmental Sustainability?",
+    "expected_answer": "The CSV Alignment Board, chaired by the CEO",
+    "doc_id": "D8",
+    "page": 6,
+    "substring": "The CSV Alignment Board, chaired by the CEO, oversees the strategic implementation of CSV across all Nestlé businesses.",
+    "difficulty": "hard",
+    "rationale": "This asks for the governance body overseeing CSV implementation across the company."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "According to Nestlé's Code of Business Conduct, what must an employee do if they observe or suspect a breach of the Code or the law?",
+    "expected_answer": "The employee must speak up.",
+    "doc_id": "D1",
+    "page": 4,
+    "substring": "you must speak up",
+    "difficulty": "easy",
+    "rationale": "The quoted text states the required action employees must take when they observe or suspect misconduct."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "Under the Nestlé Code of Business Conduct, what must employees do during internal investigations regarding potential misconduct?",
+    "expected_answer": "They must cooperate in internal investigations regarding potential misconduct.",
+    "doc_id": "D1",
+    "page": 11,
+    "substring": "Employees must cooperate in internal investigations regarding potential misconduct.",
+    "difficulty": "easy",
+    "rationale": "This is a direct procedural obligation describing required employee conduct during investigations."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "What must Nestlé suppliers and business partners adhere to in order to do business with Nestlé under the Code of Business Conduct?",
+    "expected_answer": "They must adhere to Nestlé’s Responsible Sourcing Core Requirements.",
+    "doc_id": "D1",
+    "page": 19,
+    "substring": "Our suppliers and business partners must adhere to Nestlé’s Responsible Sourcing Core Requirements to do business with us.",
+    "difficulty": "easy",
+    "rationale": "The quote explicitly states the required condition suppliers and business partners must meet to do business with Nestlé."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "Under the Nestlé Responsible Sourcing Core Requirements, what must Direct Suppliers do with the Requirements for lower tiers of the supply chain?",
+    "expected_answer": "They must cascade down the Requirements to the next tiers of the supply chain, all the way to the Origin(s).",
+    "doc_id": "D4",
+    "page": 4,
+    "substring": "it is the responsibility of Direct Suppliers to cascade down the Requirements to the next tiers of the supply chain, all the way to the Origin(s).",
+    "difficulty": "medium",
+    "rationale": "This describes a specific required procedure for Direct Suppliers in managing downstream supply chain compliance."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "If non-compliances are identified through Nestlé's verification mechanisms, what must the relevant entity do under the Responsible Sourcing Core Requirements?",
+    "expected_answer": "It must address them through a time-bound action plan agreed with Nestlé.",
+    "doc_id": "D4",
+    "page": 5,
+    "substring": "Non-compliances identified through the verification mechanisms outlined above, or in any other manner, must be addressed by the relevant entity through a time-bound action plan agreed with Nestlé",
+    "difficulty": "medium",
+    "rationale": "The quote sets out the required remediation procedure after non-compliances are identified."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "What must Direct Suppliers retain under the Nestlé Responsible Sourcing Core Requirements?",
+    "expected_answer": "They must retain all supporting documents and evidence.",
+    "doc_id": "D4",
+    "page": 5,
+    "substring": "Direct Suppliers must retain all supporting documents and evidence",
+    "difficulty": "easy",
+    "rationale": "This is a clear record-retention obligation imposed on Direct Suppliers."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "According to Nestlé's anti-bribery guidance, what must happen before non-Nestlé gifts are given to government officials?",
+    "expected_answer": "They must be approved in advance by the Market Head or another designated senior leader.",
+    "doc_id": "D9",
+    "page": 1,
+    "substring": "gifts to government officials of non-Nestlé products must also be approved in advance by the Market Head or another designated senior leader.",
+    "difficulty": "medium",
+    "rationale": "The quote specifies a required pre-approval procedure for a particular type of gift."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "Under Nestlé's anti-bribery guidance, what must be done when selecting suppliers, service providers, agents, or distributors?",
+    "expected_answer": "An appropriate due diligence process consistent with Corporate Guidelines must be followed.",
+    "doc_id": "D9",
+    "page": 2,
+    "substring": "must follow an appropriate due diligence process which is consistent with Corporate Guidelines.",
+    "difficulty": "medium",
+    "rationale": "This is a procedural requirement governing third-party selection."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "If a third party appears likely to be engaging in improper or illicit practices, what must be done according to Nestlé's anti-bribery guidance?",
+    "expected_answer": "The Legal and/or Compliance Functions must be immediately consulted for guidance.",
+    "doc_id": "D9",
+    "page": 2,
+    "substring": "the Legal and/or Compliance Functions must be immediately consulted for guidance.",
+    "difficulty": "hard",
+    "rationale": "This requires identifying the mandated escalation step when improper third-party conduct is suspected."
+  },
+  {
+    "category": "negation_scope",
+    "question": "According to the Nestlé Code of Business Conduct, what form of gift, entertainment or hospitality is never allowed regardless of value?",
+    "expected_answer": "Cash, loans, kickbacks, or other cash equivalents are never allowed.",
+    "doc_id": "D1",
+    "page": 23,
+    "substring": "Never offer or accept any gift, entertainment or hospitality taking the form of cash, loans, **kickbacks** or other cash equivalents, regardless of their value.",
+    "difficulty": "easy",
+    "rationale": "Tests prohibition scope by asking for what is explicitly never permitted, regardless of value."
+  },
+  {
+    "category": "negation_scope",
+    "question": "Under Nestlé's Code of Business Conduct, political contributions are prohibited except in what specific case?",
+    "expected_answer": "Except those made by the parent company in Switzerland.",
+    "doc_id": "D1",
+    "page": 25,
+    "substring": "Nestlé prohibits such contributions, except those made by the parent company in Switzerland.",
+    "difficulty": "easy",
+    "rationale": "Tests exception handling by requiring identification of the sole stated exception to a prohibition."
+  },
+  {
+    "category": "negation_scope",
+    "question": "In the Nestlé Responsible Sourcing Core Requirements, which collaborating organizations fall outside the scope of these Requirements?",
+    "expected_answer": "Academic institutions and research centers that Nestlé collaborates with.",
+    "doc_id": "D4",
+    "page": 4,
+    "substring": "Academic institutions and research centers that we collaborate with fall outside the scope of these Requirements.",
+    "difficulty": "medium",
+    "rationale": "Tests scope limitation by asking which entities are excluded from applicability."
+  },
+  {
+    "category": "negation_scope",
+    "question": "According to the Nestlé Employee Relations Policy, temporary staff shall only be used in what circumstance, and therefore not for permanent work?",
+    "expected_answer": "Only where it is justified by the temporary nature of the job.",
+    "doc_id": "D5",
+    "page": 5,
+    "substring": "temporary staff shall only be used in circumstances where it is justified by the temporary nature of the job",
+    "difficulty": "medium",
+    "rationale": "Tests negation through an 'only' limitation that excludes other uses."
+  },
+  {
+    "category": "negation_scope",
+    "question": "Under The Nestlé Human Resources Policy, what must not be considered when evaluating a candidate for hiring?",
+    "expected_answer": "A candidate’s origin, nationality, religion, race, gender, disability, sexual orientation, or age.",
+    "doc_id": "D6",
+    "page": 4,
+    "substring": "No consideration will be given to a candidate’s origin, nationality, religion, race, gender, disability, sexual orientation or age.",
+    "difficulty": "easy",
+    "rationale": "Tests prohibition scope by asking which factors are explicitly excluded from consideration."
+  },
+  {
+    "category": "negation_scope",
+    "question": "According to Guidance on Nestlé's Commitment against Bribery and Corruption, when should no gifts of any nature be offered to a government official or authority?",
+    "expected_answer": "When a decision affecting Nestlé by the relevant authority or government official is pending or imminent.",
+    "doc_id": "D9",
+    "page": 1,
+    "substring": "No gifts of any nature should be offered in the context of a decision affecting Nestlé by the relevant authority or government official which is pending or imminent.",
+    "difficulty": "medium",
+    "rationale": "Tests prohibition conditioned by a specific circumstance."
+  },
+  {
+    "category": "negation_scope",
+    "question": "Under the anti-bribery guidance, entertainment and similar activities may never be provided on what basis?",
+    "expected_answer": "On a stand-alone basis.",
+    "doc_id": "D9",
+    "page": 1,
+    "substring": "They may never be provided on a stand-alone basis.",
+    "difficulty": "hard",
+    "rationale": "Tests understanding of a narrow prohibition where the antecedent must be inferred from the surrounding policy context."
+  },
+  {
+    "category": "negation_scope",
+    "question": "According to the Appendix to the Nestlé Supplier Code on responsible use of agricultural materials, suppliers will not source products from which protected areas?",
+    "expected_answer": "IUCN protected areas categories I-IV, UNESCO World Heritage Sites, and wetlands on the Ramsar List.",
+    "doc_id": "D11",
+    "page": 3,
+    "substring": "Suppliers will not source products from IUCN protected areas categories I-IV, UNESCO World Heritage Sites and wetlands on the Ramsar List.",
+    "difficulty": "medium",
+    "rationale": "Tests explicit prohibition scope by asking for the excluded sourcing locations."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "According to the Nestlé Code of Business Conduct, below what age does Nestlé not target marketing communication to children?",
+    "expected_answer": "under six years of age",
+    "doc_id": "D1",
+    "page": 14,
+    "substring": "We do not target marketing communication to children under six years of age",
+    "difficulty": "easy",
+    "rationale": "The quote explicitly states the age threshold for children targeted by marketing communication."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "In the Nestlé Code of Business Conduct, what is the minimum age below which Nestlé does not partner with influencers?",
+    "expected_answer": "below 18 years of age",
+    "doc_id": "D1",
+    "page": 14,
+    "substring": "we do not partner with influencers below 18 years of age",
+    "difficulty": "easy",
+    "rationale": "The answer is a directly stated age limit in the document."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "According to the Corporate Business Principles, by what year does Nestlé aim to achieve net-zero emissions at the latest?",
+    "expected_answer": "2050",
+    "doc_id": "D2",
+    "page": 7,
+    "substring": "achieve net-zero emissions by no later than 2050",
+    "difficulty": "easy",
+    "rationale": "The quote gives a specific target year for net-zero emissions."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "In the Nestlé Responsible Sourcing Core Requirements, what is the youngest age at or below which no child may be employed?",
+    "expected_answer": "15 or below",
+    "doc_id": "D4",
+    "page": 8,
+    "substring": "No child aged 15 or below is employed.",
+    "difficulty": "easy",
+    "rationale": "The quote explicitly provides the age threshold for child employment prohibition."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "Under the Nestlé Responsible Sourcing Core Requirements, how many consecutive hours of rest are workers entitled to in every seven-day period?",
+    "expected_answer": "at least 24 consecutive hours",
+    "doc_id": "D4",
+    "page": 9,
+    "substring": "Workers are entitled to at least 24 consecutive hours of rest in every seven-day period",
+    "difficulty": "medium",
+    "rationale": "This requires extracting the numeric entitlement from the policy statement."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "According to the Nestlé Employee Relations Policy, how many fundamental Conventions of the International Labour Organization (ILO) does the company adhere to?",
+    "expected_answer": "eight",
+    "doc_id": "D5",
+    "page": 3,
+    "substring": "adheres to the eight fundamental Conventions of the International Labour Organization (ILO)",
+    "difficulty": "easy",
+    "rationale": "The number of ILO conventions is directly stated."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "In The Nestlé Human Resources Policy, how many dedicated areas is the HR structure based on?",
+    "expected_answer": "three",
+    "doc_id": "D6",
+    "page": 4,
+    "substring": "Our structure is based on three dedicated areas",
+    "difficulty": "easy",
+    "rationale": "The quote directly states the number of dedicated areas."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "According to the Nestlé Policy on Environmental Sustainability, what are the six environmental focus areas mentioned for the food and beverage business?",
+    "expected_answer": "water preservation, natural resources efficiency, biodiversity conservation, air emissions reduction, climate change adaptation, and zero waste",
+    "doc_id": "D8",
+    "page": 4,
+    "substring": "we focus on water preservation, natural resources efficiency, biodiversity conservation, air emissions reduction, climate change adaptation, and zero waste.",
+    "difficulty": "medium",
+    "rationale": "This is an enumeration question requiring listing all six focus areas exactly as stated."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "According to Nestlé policy documents, if local legislation is less strict than Nestlé's own rules, which standard should employees follow?",
+    "expected_answer": "Employees should follow the higher, stricter Nestlé standard rather than the more lenient local law.",
+    "anchors": [
+      {
+        "doc_id": "D2",
+        "page": 3,
+        "substring": "Where our own principles and policies are stricter than local legislation, the higher standard applies."
+      },
+      {
+        "doc_id": "D5",
+        "page": 3,
+        "substring": "The Employee Relations policy not only requires strict compliance with the law, but it guides our actions even if the law is more lenient"
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "This requires combining two documents that both address conflicts between Nestlé policy and more lenient local law to infer the governing standard."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "What two protections are provided to someone who reports concerns in good faith through Nestlé channels?",
+    "expected_answer": "Their report can be made through a channel independently operated by a third party to help ensure anonymity when requested, and retaliation against them is prohibited.",
+    "anchors": [
+      {
+        "doc_id": "D3",
+        "page": 4,
+        "substring": "This communication channel is independently operated by a third party to ensure anonymity, when requested."
+      },
+      {
+        "doc_id": "D1",
+        "page": 11,
+        "substring": "Retaliation against anyone who makes a report in good faith is strictly prohibited."
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "The answer synthesizes one fact about the reporting channel's operation/anonymity and another about anti-retaliation protection."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "If a Nestlé employee is considering giving a cash gift to a third party, is that allowed under Nestlé rules? Answer using the combined gift and anti-bribery guidance.",
+    "expected_answer": "No. Cash gifts are not allowed: gifts must never include cash or cash equivalents, and cash gifts must never be offered or accepted regardless of value.",
+    "anchors": [
+      {
+        "doc_id": "D9",
+        "page": 1,
+        "substring": "shall never include cash or cash equivalents."
+      },
+      {
+        "doc_id": "D1",
+        "page": 23,
+        "substring": "Never offer or accept any gift, entertainment or hospitality taking the form of cash, loans, **kickbacks** or other cash equivalents, regardless of their value."
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "The respondent must combine the anti-bribery guidance with the Code's gifts rule to conclude that cash gifts are prohibited."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "What does Nestlé require from suppliers regarding responsible sourcing requirements, and what can happen if a supplier fails to continuously improve?",
+    "expected_answer": "Suppliers and business partners must adhere to Nestlé's responsible sourcing requirements to do business with Nestlé, and failure to continuously improve could lead to delisting.",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 19,
+        "substring": "Our suppliers and business partners must adhere to Nestlé’s Responsible Sourcing Core Requirements to do business with us."
+      },
+      {
+        "doc_id": "D3",
+        "page": 4,
+        "substring": "Failure to continuously improve could lead to delisting."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "This combines a supplier obligation from the Code with a consequence from the Human Rights Policy."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "Who has primary responsibility for workplace safety and health in Nestlé's management structure: line managers, managers at all levels, or HR alone?",
+    "expected_answer": "Managers hold the primary responsibility: line managers have prime responsibility for building and sustaining the environment, and managers at all levels are accountable for workplace health and safety. HR provides guidance rather than sole responsibility.",
+    "anchors": [
+      {
+        "doc_id": "D6",
+        "page": 4,
+        "substring": "Line managers have the prime responsibility for building and sustaining an environment"
+      },
+      {
+        "doc_id": "D7",
+        "page": 4,
+        "substring": "Nestlé managers – at all levels – are accountable for managing workplace health and safety with strong leadership and credibility."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "The answer requires synthesizing role allocation across the HR Policy and the Safety and Health at Work Policy."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "Across Nestlé's policies, how is the company's approach to discrimination described in both employment decisions and general workplace conduct?",
+    "expected_answer": "Nestlé prohibits discrimination in both areas: hiring decisions must not consider protected characteristics such as origin, nationality, religion, race, gender, disability, sexual orientation, or age, and discrimination on the basis of any protected characteristic is prohibited in the workplace generally.",
+    "anchors": [
+      {
+        "doc_id": "D6",
+        "page": 4,
+        "substring": "No consideration will be given to a candidate’s origin, nationality, religion, race, gender, disability, sexual orientation or age."
+      },
+      {
+        "doc_id": "D1",
+        "page": 17,
+        "substring": "Discrimination on the basis of any protected characteristic is prohibited"
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "This requires combining a hiring-specific anti-discrimination rule with the broader workplace anti-discrimination rule."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "What combined expectation do Nestlé's policies set for environmental management and workplace safety management at manufacturing sites regarding external certification?",
+    "expected_answer": "Nestlé expects manufacturing sites to undergo independent accredited certification for both areas: ISO 14001 for environmental management and OHSAS 18001 for occupational safety and health.",
+    "anchors": [
+      {
+        "doc_id": "D8",
+        "page": 6,
+        "substring": "Nestlé submits all its manufacturing sites to ISO 14001 certification by independent accredited bodies"
+      },
+      {
+        "doc_id": "D7",
+        "page": 6,
+        "substring": "Nestlé submits all its manufacturing sites to OHSAS 18001 certification by independent accredited bodies."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "The respondent must synthesize parallel certification requirements from two different policy domains."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "If a direct supplier in Nestlé's supply chain is also an entity or individual in Origins, what additional supply-chain responsibility still applies to that direct supplier?",
+    "expected_answer": "The Origins requirements apply to that supplier, and the direct supplier still has responsibility to cascade the Requirements down to the next tiers of the supply chain all the way to the Origin(s).",
+    "anchors": [
+      {
+        "doc_id": "D4",
+        "page": 4,
+        "substring": "Where Direct Suppliers are also entities or individuals in Origins, the requirements for Origins apply."
+      },
+      {
+        "doc_id": "D4",
+        "page": 4,
+        "substring": "it is the responsibility of Direct Suppliers to cascade down the Requirements to the next tiers of the supply chain, all the way to the Origin(s)."
+      }
+    ],
+    "difficulty": "hard",
+    "rationale": "This requires combining two related clauses from the same page to infer the obligations of a supplier occupying both roles."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "What shared principle about continuous improvement appears in both Nestlé's workplace safety system and its environmental performance commitments?",
+    "expected_answer": "Both policies commit to continuous improvement: the occupational safety and health management system is based on continuous improvement, and Nestlé also commits to the continual improvement of environmental performance.",
+    "anchors": [
+      {
+        "doc_id": "D7",
+        "page": 4,
+        "substring": "Our Occupational Safety and Health management system is based on the concept of continuous improvement."
+      },
+      {
+        "doc_id": "D8",
+        "page": 3,
+        "substring": "the continual improvement of the environmental performance of our activities, products and services"
+      }
+    ],
+    "difficulty": "hard",
+    "rationale": "The answer requires abstracting a common principle across two different policy areas rather than repeating a single fact."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Which document was approved more recently: the Nestlé Code of Business Conduct or the Corporate Business Principles, and what are their approval dates?",
+    "expected_answer": "The Nestlé Code of Business Conduct was approved more recently. Its approval date is April, 2025, while the Corporate Business Principles were approved in April 2020 and updated January 2025.",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 2,
+        "substring": "Date of approval\nApril, 2025"
+      },
+      {
+        "doc_id": "D2",
+        "page": 2,
+        "substring": "Date of approval April 2020, updated January 2025"
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "Requires comparing approval timing across two different documents and distinguishing approval from update language."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two Nestlé documents say they are mandatory for all Nestlé employees. Name both documents and quote the mandatory language used in each.",
+    "expected_answer": "The two documents are the Nestlé Code of Business Conduct and the Corporate Business Principles. The Code says, \"Compliance with the Code is mandatory for all Nestlé employees\" and the Corporate Business Principles say, \"The Nestlé Corporate Business Principles are mandatory for all Nestlé employees,\".",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 8,
+        "substring": "Compliance with the Code is mandatory for all Nestlé employees"
+      },
+      {
+        "doc_id": "D2",
+        "page": 10,
+        "substring": "The Nestlé Corporate Business Principles are mandatory for all Nestlé employees,"
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "Requires identifying parallel mandatory-applicability statements in two separate documents."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Which document says the Speak Up channel is available 24 hours a day from any location, and which different document says the communication channel is independently operated by a third party to ensure anonymity when requested?",
+    "expected_answer": "The Nestlé Code of Business Conduct says it is \"available 24 hours a day, every day, from any location,\" and the Nestlé Human Rights Policy says the communication channel is \"independently operated by a third party to ensure anonymity, when requested.\"",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 11,
+        "substring": "It is operated by an independent third party and is available 24 hours a day, every day, from any location."
+      },
+      {
+        "doc_id": "D3",
+        "page": 4,
+        "substring": "This communication channel is independently operated by a third party to ensure anonymity, when requested."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Requires combining complementary details about the reporting channel from two different documents."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Which supplier standard is described in one document as having been replaced in 2024, while another document still says suppliers are expected to comply with it?",
+    "expected_answer": "The Nestlé Responsible Sourcing Standard. D4 says the 2024 version replaces and supersedes it, while D2 says suppliers are expected to comply with the Nestlé Responsible Sourcing Standard.",
+    "anchors": [
+      {
+        "doc_id": "D4",
+        "page": 4,
+        "substring": "This 2024 version replaces and supersedes the Nestlé Responsible Sourcing Standard adopted in 2018."
+      },
+      {
+        "doc_id": "D2",
+        "page": 7,
+        "substring": "We expect all of our suppliers to comply with the Nestlé Responsible Sourcing Standard."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Requires resolving a naming/versioning ambiguity across documents about supplier requirements."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "One document says Nestlé has zero tolerance for bribery and corruption, while another says employees, service providers and agents are prohibited from engaging in bribery and corruption. Identify both documents.",
+    "expected_answer": "The Nestlé Code of Business Conduct states, \"Nestlé has zero tolerance for bribery and corruption.\" The Corporate Business Principles state, \"Nestlé prohibits its employees, service providers and agents from engaging in bribery and corruption\".",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 24,
+        "substring": "Nestlé has zero tolerance for bribery and corruption."
+      },
+      {
+        "doc_id": "D2",
+        "page": 8,
+        "substring": "Nestlé prohibits its employees, service providers and agents from engaging in bribery and corruption"
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "Requires matching similar anti-bribery statements to the correct source documents."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Which document assigns primary responsibility for building and sustaining the work environment to line managers, and which different document says local management is accountable for implementation of the safety and health policy?",
+    "expected_answer": "The Nestlé Human Resources Policy assigns that responsibility to line managers, stating \"Line managers have the prime responsibility for building and sustaining an environment\". The Nestlé Policy on Safety and Health at Work says \"Local management is accountable for its implementation.\"",
+    "anchors": [
+      {
+        "doc_id": "D6",
+        "page": 4,
+        "substring": "Line managers have the prime responsibility for building and sustaining an environment"
+      },
+      {
+        "doc_id": "D7",
+        "page": 6,
+        "substring": "Local management is accountable for its implementation."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Requires distinguishing managerial accountability statements across HR and safety documents."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Compare the manufacturing-site certification requirements in the safety and health policy and the environmental sustainability policy. What certification does each require?",
+    "expected_answer": "The safety and health policy requires OHSAS 18001 certification for all manufacturing sites, while the environmental sustainability policy requires ISO 14001 certification for all manufacturing sites.",
+    "anchors": [
+      {
+        "doc_id": "D7",
+        "page": 6,
+        "substring": "Nestlé submits all its manufacturing sites to OHSAS 18001 certification by independent accredited bodies."
+      },
+      {
+        "doc_id": "D8",
+        "page": 6,
+        "substring": "Nestlé submits all its manufacturing sites to ISO 14001 certification by independent accredited bodies"
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Requires comparing similar certification clauses across two different policy domains."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Which document says Nestlé prohibits political contributions except those made by the parent company in Switzerland, and which other document says any deviations from the general prohibition on political contributions must be approved by the Group CEO and the Group Chairman?",
+    "expected_answer": "The Nestlé Code of Business Conduct says, \"Nestlé prohibits such contributions, except those made by the parent company in Switzerland.\" The Guidance on Nestlé's Commitment against Bribery and Corruption says, \"Any deviations from this general policy must be approved by the Group CEO and the Group Chairman\".",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 25,
+        "substring": "Nestlé prohibits such contributions, except those made by the parent company in Switzerland."
+      },
+      {
+        "doc_id": "D9",
+        "page": 2,
+        "substring": "Any deviations from this general policy must be approved by the Group CEO and the Group Chairman"
+      }
+    ],
+    "difficulty": "hard",
+    "rationale": "Requires reconciling two related but differently framed political-contribution rules across separate documents."
+  },
+  {
+    "category": "unanswerable",
+    "question": "What monetary threshold does Nestlé set for gifts, entertainment, or hospitality before pre-approval is required under its anti-bribery or business conduct policies?",
+    "expected_answer": "Not answerable from the corpus. The documents discuss gifts and approvals qualitatively, but do not provide a specific monetary threshold for pre-approval.",
+    "absence_keywords": [
+      "gift approval threshold",
+      "monetary limit for gifts",
+      "pre-approval amount",
+      "hospitality value threshold"
+    ],
+    "difficulty": "easy",
+    "rationale": "The corpus covers gifts, hospitality, and anti-bribery controls, so a reader might expect a numeric threshold, but none is stated in the provided materials."
+  },
+  {
+    "category": "unanswerable",
+    "question": "Which specific external hotline provider operates Nestlé's Speak Up system for reports made through the independent third-party channel?",
+    "expected_answer": "Not answerable from the corpus. The corpus says the channel is operated by an independent third party, but it does not name the provider.",
+    "absence_keywords": [
+      "EthicsPoint",
+      "NAVEX",
+      "hotline provider name",
+      "Speak Up vendor"
+    ],
+    "difficulty": "medium",
+    "rationale": "The corpus clearly mentions an independent third party operating the channel, making it plausible that the vendor name might be listed, but it is not."
+  },
+  {
+    "category": "unanswerable",
+    "question": "What is the exact percentage reduction in greenhouse gas emissions Nestlé requires suppliers to achieve by 2030 under the Responsible Sourcing Core Requirements?",
+    "expected_answer": "Not answerable from the corpus. The corpus includes climate and net-zero commitments, but it does not specify a supplier emissions reduction percentage target for 2030 in the cited sourcing requirements.",
+    "absence_keywords": [
+      "2030 supplier emissions reduction",
+      "Scope 3 supplier target",
+      "percentage reduction by 2030",
+      "supplier decarbonization target"
+    ],
+    "difficulty": "hard",
+    "rationale": "Climate targets and supplier requirements are both discussed in the corpus, so a detailed supplier percentage target sounds plausible, but no such figure is provided."
+  },
+  {
+    "category": "unanswerable",
+    "question": "How many calendar days does Nestlé give employees to complete mandatory Code of Business Conduct training after joining the company?",
+    "expected_answer": "Not answerable from the corpus. The corpus establishes that the Code is mandatory and that employees must comply, but it does not state a training completion deadline for new hires.",
+    "absence_keywords": [
+      "within 30 days of hire",
+      "new hire code training deadline",
+      "mandatory code training completion",
+      "onboarding training timeframe"
+    ],
+    "difficulty": "medium",
+    "rationale": "Mandatory policies often include onboarding deadlines, so this sounds likely to be documented, but no such timeframe appears in the provided corpus."
+  },
+  {
+    "category": "unanswerable",
+    "question": "Which Board Audit Committee meeting frequency is specified for reviewing findings and recommendations related to concerns raised under the Corporate Business Principles?",
+    "expected_answer": "Not answerable from the corpus. The corpus states that findings and recommendations are reported through the Board Audit Committee, but it does not specify how often that committee meets for such reviews.",
+    "absence_keywords": [
+      "quarterly Board Audit Committee meetings",
+      "audit committee review frequency",
+      "monthly committee review",
+      "meeting cadence"
+    ],
+    "difficulty": "hard",
+    "rationale": "Governance escalation is described, making meeting cadence seem like a natural follow-up detail, but the corpus does not provide it."
+  },
+  {
+    "category": "unanswerable",
+    "question": "What minimum age does Nestlé require for social media influencers in markets where the legal age of majority is 21?",
+    "expected_answer": "Not answerable from the corpus. The corpus states that Nestlé does not partner with influencers below 18 years of age, but it does not provide a different rule tied to markets with a higher age of majority.",
+    "absence_keywords": [
+      "age of majority 21",
+      "market-specific influencer age",
+      "minimum influencer age 21",
+      "local majority rule for influencers"
+    ],
+    "difficulty": "medium",
+    "rationale": "The corpus includes a clear influencer age rule, so a jurisdiction-specific variation sounds plausible, but no such exception or adjustment is stated."
+  },
+  {
+    "category": "unanswerable",
+    "question": "Which specific countries does Nestlé classify as 'high-risk countries' for the purpose of restricting promotion of infant formulas and follow-up formulas for children under 12 months of age?",
+    "expected_answer": "Not answerable from the corpus. The corpus mentions high-risk countries in connection with infant formula promotion restrictions, but it does not list the countries.",
+    "absence_keywords": [
+      "list of high-risk countries",
+      "WHO high-risk country list",
+      "countries classified as high-risk",
+      "infant formula high-risk markets"
+    ],
+    "difficulty": "easy",
+    "rationale": "The topic is directly covered, and a country list would be a plausible appendix or reference, but no such list is included in the corpus."
+  },
+  {
+    "category": "unanswerable",
+    "question": "What financial penalty or budgetary consequence applies to a Nestlé market that fails to achieve its annual zero-harm workplace safety target?",
+    "expected_answer": "Not answerable from the corpus. The corpus states the zero-harm objective and management accountability, but it does not describe any specific financial penalty or budget consequence for missing the target.",
+    "absence_keywords": [
+      "financial penalty for safety target",
+      "budget consequence for zero harm",
+      "safety performance deduction",
+      "monetary sanction for missed target"
+    ],
+    "difficulty": "hard",
+    "rationale": "Safety accountability and objectives are documented, so a reader might expect linked consequences, but no financial sanction mechanism is specified."
+  }
+]
