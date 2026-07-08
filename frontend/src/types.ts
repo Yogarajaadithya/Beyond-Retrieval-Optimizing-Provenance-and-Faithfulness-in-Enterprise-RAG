@@ -1,4 +1,5 @@
 export type Mode = "normal" | "graph" | "pageindex";
+export type Corpus = "corpus1" | "corpus2";
 
 export interface SourceItem {
   source_num: number;

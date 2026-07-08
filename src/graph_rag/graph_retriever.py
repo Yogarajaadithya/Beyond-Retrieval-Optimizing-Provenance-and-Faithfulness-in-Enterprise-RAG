@@ -43,6 +43,35 @@ TRACE_ENABLED = os.getenv("GRAPH_RAG_TRACE") == "1"
 # otherwise erode abstention on unanswerable queries).
 DIRECT_FLOOR_MIN_SCORE = 6.0
 
+# Metadata-boost (opt-in, default OFF; enabled only for the Nestlé corpus via the
+# API). Fixes short keyword-dense header/metadata facts ("Issuing department X",
+# "Approved by Y") that plain BM25 catches but that get out-voted in RRF and fall
+# below the score-based DIRECT_FLOOR. When on, the floor becomes RANK-based:
+# guarantee the top *non-noise* chunk-direct hit a slot regardless of absolute
+# score (>= METADATA_FLOOR_MIN_SCORE), after skipping LlamaParse image/layout
+# caption chunks ("Photograph of…", "Full page background image…") that pollute
+# the fulltext index on image-heavy corporate PDFs. Corpus 1 never sets this flag,
+# so its retrieval path is byte-for-byte unchanged.
+METADATA_FLOOR_MIN_SCORE = 2.0
+_NOISE_CHUNK_PREFIXES = (
+    "photograph of", "full page background image", "red horizontal striped graphic",
+    "background image", "image showing", "photo of", "illustration of",
+    "graphic showing", "cover image", "decorative", "icon ",
+)
+
+
+def _is_noise_chunk(text: str) -> bool:
+    """True for LlamaParse image-caption / layout chunks that carry no QA content."""
+    t = (text or "").strip().lower()
+    if not t:
+        return True
+    if t.startswith(_NOISE_CHUNK_PREFIXES):
+        return True
+    # very short chunks that are pure layout markers
+    if len(t) < 60 and ("thumbnail" in t or "document thumbnail" in t):
+        return True
+    return False
+
 
 def _now_ms() -> float:
     """Monotonic milliseconds for trace timing checkpoints."""
@@ -576,6 +605,7 @@ class GraphRetriever:
         use_chunk_direct: bool = True,
         use_chunk_ppr: bool = True,
         ppr_seed_count: int = 5,
+        metadata_boost: bool = False,
     ) -> None:
         self.store = GraphStore()
         self.top_k = top_k
@@ -584,6 +614,7 @@ class GraphRetriever:
         self.use_chunk_direct = use_chunk_direct
         self.use_chunk_ppr = use_chunk_ppr
         self.ppr_seed_count = ppr_seed_count
+        self.metadata_boost = metadata_boost   # opt-in; enabled only for corpus 2
 
     def retrieve(self, query: str) -> GraphRetrievalResult:
         """
@@ -732,6 +763,7 @@ class GraphRetriever:
 
         # === Channel 2 — chunk-direct BM25 (always-on, untagged) ===============
         top_direct_hit: dict | None = None
+        direct_hits: list[dict] = []   # captured for the metadata-boost rank-based floor
         if self.use_chunk_direct:
             t_cd = _now_ms() if TRACE_ENABLED else 0.0
             direct_hits = self.store.search_chunks_by_keywords(
@@ -843,26 +875,49 @@ class GraphRetriever:
         else:
             sources = _diversify_by_doc(candidates, self.top_k)
 
-        # Direct-channel floor (Phase A retune): guarantee the #1 chunk-direct
-        # BM25 hit a slot when its score is confidently high and it was
-        # displaced by the correlated graph channels / diversification. Recovers
-        # the TQ-036/073/074/078 relational/multi-hop regressions where the
-        # answer chunk ranked #1 in direct BM25 but fell out of the fused top-K.
-        if top_direct_hit:
-            cid0 = top_direct_hit.get("chunk_id", "") or ""
-            sc0 = float(top_direct_hit.get("bm25_score") or 0.0)
-            if (
-                cid0
-                and sc0 >= DIRECT_FLOOR_MIN_SCORE
-                and cid0 in chunk_meta
-                and cid0 not in {s.chunk_id for s in sources}
-            ):
-                # Reserve the exact-match chunk a slot at the front; drop the
-                # weakest fused source to stay within top_k.
-                sources = [chunk_meta[cid0]] + sources
-                sources = sources[:self.top_k]
-                if TRACE_ENABLED:
-                    trace["direct_floor_applied"] = {"chunk_id": cid0, "bm25_score": round(sc0, 3)}
+        if self.metadata_boost:
+            # RANK-based floor (metadata-boost, corpus 2 only). BM25 under-scores
+            # short header/metadata chunks so a fixed score gate misses them; and
+            # LlamaParse image-caption noise chunks often out-rank the real answer.
+            # Fix: skip noise chunks and reserve a slot for the top *non-noise*
+            # chunk-direct hit that clears a low floor, regardless of absolute score.
+            for hit in direct_hits:
+                cidN = hit.get("chunk_id", "") or ""
+                scN = float(hit.get("bm25_score") or 0.0)
+                if (
+                    cidN
+                    and scN >= METADATA_FLOOR_MIN_SCORE
+                    and not _is_noise_chunk(hit.get("text", ""))
+                    and cidN in chunk_meta
+                    and cidN not in {s.chunk_id for s in sources}
+                ):
+                    sources = [chunk_meta[cidN]] + sources
+                    sources = sources[:self.top_k]
+                    if TRACE_ENABLED:
+                        trace["metadata_floor_applied"] = {"chunk_id": cidN, "bm25_score": round(scN, 3)}
+                    break
+        else:
+            # Direct-channel floor (Phase A retune, corpus-1 default — UNCHANGED):
+            # guarantee the #1 chunk-direct BM25 hit a slot when its score is
+            # confidently high and it was displaced by the correlated graph
+            # channels / diversification. Recovers the TQ-036/073/074/078
+            # relational/multi-hop regressions where the answer chunk ranked #1 in
+            # direct BM25 but fell out of the fused top-K.
+            if top_direct_hit:
+                cid0 = top_direct_hit.get("chunk_id", "") or ""
+                sc0 = float(top_direct_hit.get("bm25_score") or 0.0)
+                if (
+                    cid0
+                    and sc0 >= DIRECT_FLOOR_MIN_SCORE
+                    and cid0 in chunk_meta
+                    and cid0 not in {s.chunk_id for s in sources}
+                ):
+                    # Reserve the exact-match chunk a slot at the front; drop the
+                    # weakest fused source to stay within top_k.
+                    sources = [chunk_meta[cid0]] + sources
+                    sources = sources[:self.top_k]
+                    if TRACE_ENABLED:
+                        trace["direct_floor_applied"] = {"chunk_id": cid0, "bm25_score": round(sc0, 3)}
         if TRACE_ENABLED:
             trace["candidates_pre_diversify"] = len(candidates)
             trace["timings_ms"]["diversify"] = round(_now_ms() - t_div, 1)

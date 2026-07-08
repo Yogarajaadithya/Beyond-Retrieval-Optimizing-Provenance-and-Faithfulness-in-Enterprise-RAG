@@ -72,6 +72,7 @@ class GraphRAGPipeline:
         use_chunk_direct: bool = True,
         use_chunk_ppr: bool = True,
         ppr_seed_count: int = 5,
+        metadata_boost: bool = False,
     ) -> None:
         self.retriever = GraphRetriever(
             top_k=top_k,
@@ -80,6 +81,7 @@ class GraphRAGPipeline:
             use_chunk_direct=use_chunk_direct,
             use_chunk_ppr=use_chunk_ppr,
             ppr_seed_count=ppr_seed_count,
+            metadata_boost=metadata_boost,
         )
 
     def query(self, question: str) -> GraphRAGResult:

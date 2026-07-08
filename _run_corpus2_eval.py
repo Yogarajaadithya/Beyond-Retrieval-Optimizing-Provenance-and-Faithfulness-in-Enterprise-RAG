@@ -152,11 +152,12 @@ def main():
 
     results = {}
     # Normal (full pipeline, matches corpus-1 v2 head-to-head)
-    normal = NormalRAGPipeline(use_dense=True, use_bm25=True, use_fusion=True, use_reranker=True)
+    normal = NormalRAGPipeline(use_dense=True, use_bm25=True, use_fusion=True, use_reranker=True,
+                                bm25_chunks_path="data/processed/chunks_corpus2.json")
     results["Normal"] = eval_mode("Normal", normal, retrieve_normal, questions)
     _save(results, questions)
-    # Graph (full stack)
-    graph = GraphRetriever()
+    # Graph (full stack + metadata-boost fix, corpus-2 only)
+    graph = GraphRetriever(metadata_boost=True)
     results["Graph"] = eval_mode("Graph", graph, retrieve_graph, questions)
     try: graph.close()
     except Exception: pass

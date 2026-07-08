@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { queryRAGStream, pollEvaluation } from "../api";
-import type { Mode, ChatMessage, EvaluationResponse, QueryResponse, SourceItem, EvalEntry } from "../types";
+import type { Mode, Corpus, ChatMessage, EvaluationResponse, QueryResponse, SourceItem, EvalEntry } from "../types";
 import ChatMessageBubble from "./ChatMessage";
 import Sidebar from "./Sidebar";
 import FaithfulnessPanel from "./FaithfulnessPanel";
@@ -17,6 +17,8 @@ export default function ChatView({
   setMessages,
   mode,
   setMode,
+  corpus,
+  setCorpus,
   onNewQuery,
   onEvalDone,
   onCompareAll,
@@ -30,6 +32,8 @@ export default function ChatView({
   setMessages: React.Dispatch<React.SetStateAction<ChatMessage[]>>;
   mode: Mode;
   setMode: (m: Mode) => void;
+  corpus: Corpus;
+  setCorpus: (c: Corpus) => void;
   onNewQuery: (queryId: string, question: string, mode: Mode, latencyMs: number, sources: import("../types").SourceItem[]) => void;
   onEvalDone: (result: EvaluationResponse) => void;
   onCompareAll: (question: string) => void;
@@ -90,7 +94,8 @@ export default function ChatView({
     });
 
     queryRAGStream(question, mode, {
-      onSources: (sources) => {
+      onSources: (sources) => {  // handlers below; corpus + top_k passed after
+
         setMessages((prev) =>
           prev.map((m) =>
             m.id === botId
@@ -128,7 +133,7 @@ export default function ChatView({
           )
         );
       },
-    });
+    }, 5, corpus);
   }
 
   const activeModeColor = MODE_COLOR[mode](colors);
@@ -139,6 +144,8 @@ export default function ChatView({
       <Sidebar
         mode={mode}
         setMode={setMode}
+        corpus={corpus}
+        setCorpus={setCorpus}
         messages={messages}
         evalEntries={evalEntries}
         onJumpToMessage={handleJumpToMessage}

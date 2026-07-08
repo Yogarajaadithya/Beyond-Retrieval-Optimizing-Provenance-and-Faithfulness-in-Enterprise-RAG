@@ -922,6 +922,579 @@
       "verbatim_source_text": "* i. Products are sourced in a manner that maintains or enhances high conservation values in the surrounding landscape. * ii. High carbon stocks (including above ground carbon values and soils that provide important carbon and water storage functions) are included as a high conservation value and Nestlé will develop appropriate criteria. * iii. Suppliers will pay particular attention to high conservation values needed to preserve water stewardship, livelihoods, and species that require large contiguous habitats. * iv. Suppliers will not source products from IUCN protected areas categories I-IV, UNESCO World Heritage Sites and wetlands on the Ramsar List. * v. HCV areas have management plans that ensure the maintenance and/or enhancement of these areas and maximize connectivity of natural habitats within the landscape.",
       "difficulty": "medium",
       "rationale": "Tests understanding of a prohibition and the scope of locations covered by it."
+    },
+    {
+      "id": "NQ-063",
+      "category": "local_fact",
+      "question": "Who is the target audience for the Nestlé Code of Business Conduct (EN, 2025)?",
+      "expected_answer": "All employees",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 2,
+        "section": ""
+      },
+      "verbatim_source_text": "Target audience All employees",
+      "difficulty": "easy",
+      "rationale": "This asks for a single explicit field value stated on the document metadata page."
+    },
+    {
+      "id": "NQ-064",
+      "category": "local_fact",
+      "question": "What is the approval date listed for the Nestlé Code of Business Conduct (EN, 2025)?",
+      "expected_answer": "April, 2025",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 2,
+        "section": ""
+      },
+      "verbatim_source_text": "Date of approval April, 2025",
+      "difficulty": "easy",
+      "rationale": "The answer is a direct metadata fact shown in one place in the document."
+    },
+    {
+      "id": "NQ-065",
+      "category": "local_fact",
+      "question": "According to the Nestlé Human Rights Policy (June 2023), what groups are included in the target audience?",
+      "expected_answer": "Public; all employees",
+      "source": {
+        "doc_name": "Nestlé Human Rights Policy (June 2023)",
+        "page_number": 2,
+        "section": ""
+      },
+      "verbatim_source_text": "Target audience Public; all employees",
+      "difficulty": "easy",
+      "rationale": "This is a straightforward retrieval of the target audience line from the policy header information."
+    },
+    {
+      "id": "NQ-066",
+      "category": "definitional",
+      "question": "According to the Nestlé Code of Business Conduct, what does the Code set out for people who work at Nestlé?",
+      "expected_answer": "It sets out the required behaviors for everyone who works at Nestlé.",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 5,
+        "section": ""
+      },
+      "verbatim_source_text": "Our Code of Business Conduct underpins our compliance program. It sets out the required behaviors for everyone who works at Nestlé and guides us in how to conduct ourselves, the Nestlé way.",
+      "difficulty": "easy",
+      "rationale": "This is a direct definition of what the Code is intended to do, stated verbatim in one sentence."
+    },
+    {
+      "id": "NQ-067",
+      "category": "definitional",
+      "question": "In the Nestlé Code of Business Conduct, how does Nestlé describe its stance on gifts, entertainment and hospitality?",
+      "expected_answer": "Nestlé discourages the exchange of gifts, entertainment and hospitality.",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 23,
+        "section": ""
+      },
+      "verbatim_source_text": "* We discourage the exchange of gifts, entertainment and hospitality. * If cultural traditions or local practices warrant their exchange, use good judgment and make sure they are modest, reasonable and connected to a legitimate purpose. * Comply with your local policy and value limits and follow the rules for disclosing and registering gifts, entertainment and hospitality. If no such policy is available, our minimum requirements and the strictest local practice should be followed. * Never offer or accept any gift, entertainment or hospitality taking the form of cash, loans, **kickbacks** or other cash equivalents, regardless of their value.",
+      "difficulty": "easy",
+      "rationale": "The question asks for Nestlé's stated characterization of its approach, which is explicitly defined in the quoted sentence."
+    },
+    {
+      "id": "NQ-068",
+      "category": "relational",
+      "question": "According to the Nestlé Code of Business Conduct (EN, 2025), besides Nestlé employees, which two groups does the Code also apply to?",
+      "expected_answer": "The Board of Directors and all employees of Nestlé Group subsidiary companies.",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 8,
+        "section": ""
+      },
+      "verbatim_source_text": "Compliance with the Code is mandatory for all Nestlé employees, including our Executive Board, senior leaders, people managers, employees and those who are temporary agency workers. It also applies to our Board of Directors and to all employees of Nestlé Group subsidiary companies.",
+      "difficulty": "easy",
+      "rationale": "This asks for the relationship between the Code and the additional groups to which it applies."
+    },
+    {
+      "id": "NQ-069",
+      "category": "relational",
+      "question": "In the Nestlé Human Rights Policy, who operates the communication channel mentioned for ensuring anonymity when requested?",
+      "expected_answer": "An independent third party.",
+      "source": {
+        "doc_name": "Nestlé Human Rights Policy (June 2023)",
+        "page_number": 4,
+        "section": ""
+      },
+      "verbatim_source_text": "We are committed to providing or supporting access to remedy when we find or become aware of adverse human rights impacts within our value chain as well as in the landscape/ jurisdictional initiatives and on-the-ground projects we support. We provide Nestlé employees and all external stakeholders with a dedicated hotline, <u>Speak Up</u>, for raising grievances and seeking remedy. This communication channel is independently operated by a third party to ensure anonymity, when requested. We investigate all concerns raised and prohibit retaliation for reports made in good faith. We expect all our suppliers to comply with our <u>Nestlé Responsible Sourcing Core Requirements</u> and verify supplier compliance with our requirements on a regular basis. We commit to the same principles in our relationships with suppliers and expect them to act accordingly with their own suppliers, including through adequate human rights due diligence systems and grievance mechanisms. We expect our suppliers to act transparently and to commit to continuous improvement in their operations. In this spirit of continuous improvement, we support the establishment of milestones to improve practices and contribute to intervention projects. Failure to continuously improve could lead to delisting.",
+      "difficulty": "easy",
+      "rationale": "This is a direct relation between the communication channel and the entity operating it."
+    },
+    {
+      "id": "NQ-070",
+      "category": "relational",
+      "question": "Under the Nestlé Employee Relations Policy, which level of management remains clearly responsible for employee relations?",
+      "expected_answer": "Local management.",
+      "source": {
+        "doc_name": "Nestlé Employee Relations Policy (Sept 2010)",
+        "page_number": 4,
+        "section": ""
+      },
+      "verbatim_source_text": "Employee relations remain a clear responsibility of the local management. Therefore, they will be handled at the appropriate level: first at site level (factories, warehouse, etc.) and subsequently at national level, according to law and practices.",
+      "difficulty": "easy",
+      "rationale": "This identifies who holds responsibility for employee relations."
+    },
+    {
+      "id": "NQ-071",
+      "category": "relational",
+      "question": "According to The Nestlé Human Resources Policy, who is supposed to provide professional guidance to line managers?",
+      "expected_answer": "HR managers and their teams.",
+      "source": {
+        "doc_name": "The Nestlé Human Resources Policy (Sept 2012)",
+        "page_number": 4,
+        "section": ""
+      },
+      "verbatim_source_text": "Therefore, the mission of HR managers and their teams is to provide professional guidance to line managers aiming to deliver superior business results by optimising the performance of our people, while ensuring exemplary working conditions.",
+      "difficulty": "easy",
+      "rationale": "This asks for the relationship between HR managers and line managers."
+    },
+    {
+      "id": "NQ-072",
+      "category": "relational",
+      "question": "In The Nestlé Human Resources Policy, who shares responsibility with employees and line managers for turning training and development priorities into actions?",
+      "expected_answer": "The Human Resources function.",
+      "source": {
+        "doc_name": "The Nestlé Human Resources Policy (Sept 2012)",
+        "page_number": 6,
+        "section": ""
+      },
+      "verbatim_source_text": "The Company determines training and development priorities. The responsibility for turning these into actions is shared between employees, line managers and the Human Resources.",
+      "difficulty": "medium",
+      "rationale": "This requires identifying the third party in a shared-responsibility relationship."
+    },
+    {
+      "id": "NQ-073",
+      "category": "procedural_obligation",
+      "question": "Under Nestlé's Code of Business Conduct, what must employees comply with in their work?",
+      "expected_answer": "They must comply with applicable laws and regulations.",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 10,
+        "section": ""
+      },
+      "verbatim_source_text": "We must comply with applicable laws and regulations. In cases where local laws and regulations may conflict with the Code, or if something is unclear, consult the Legal and Compliance team for guidance.",
+      "difficulty": "easy",
+      "rationale": "This asks for a direct mandatory procedure stated in the Code of Business Conduct."
+    },
+    {
+      "id": "NQ-074",
+      "category": "procedural_obligation",
+      "question": "According to Nestlé's Employee Relations Policy, what must local management provide to handle employee complaints?",
+      "expected_answer": "Local management must provide the procedures and establish mechanisms to manage the complaints.",
+      "source": {
+        "doc_name": "Nestlé Employee Relations Policy (Sept 2010)",
+        "page_number": 5,
+        "section": ""
+      },
+      "verbatim_source_text": "According to the Nestlé Code of Business Conduct, all employees shall report cases of non-compliance with the Code, which have to be properly investigated. Local management shall provide the procedures and establish mechanisms to manage the complaints that may be made, where appropriate, on a confidential basis.",
+      "difficulty": "medium",
+      "rationale": "The question targets a required complaint-handling procedure assigned to local management."
+    },
+    {
+      "id": "NQ-075",
+      "category": "negation_scope",
+      "question": "According to the Nestlé Code of Business Conduct, what is strictly prohibited against a person who makes a report in good faith?",
+      "expected_answer": "Retaliation is strictly prohibited.",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 11,
+        "section": ""
+      },
+      "verbatim_source_text": "Retaliation against anyone who makes a report in good faith is strictly prohibited. Knowingly reporting false or misleading information is unacceptable and subject to disciplinary action. It may also lead to civil or criminal action.",
+      "difficulty": "easy",
+      "rationale": "Tests prohibition language and scope tied to good-faith reporting."
+    },
+    {
+      "id": "NQ-076",
+      "category": "negation_scope",
+      "question": "Under the Nestlé Code of Business Conduct, Nestlé does not target marketing communication to which age group of children?",
+      "expected_answer": "Children under six years of age.",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 14,
+        "section": ""
+      },
+      "verbatim_source_text": "A. Yes. All Nestlé products are in scope of our Marketing Communication to Children Policy. We do not target marketing communication to children under six years of age, and we do not partner with influencers below 18 years of age, nor do we collect personal data from young people under 18 years of age for the purpose of serving marketing communication. Specific products must follow additional rules such as not targeting children under 16 years of age through paid media advertising.",
+      "difficulty": "easy",
+      "rationale": "Uses explicit negation ('do not target') with an age-based limit."
+    },
+    {
+      "id": "NQ-077",
+      "category": "negation_scope",
+      "question": "According to the Nestlé Code of Business Conduct, Nestlé does not partner with influencers below what age?",
+      "expected_answer": "Below 18 years of age.",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 14,
+        "section": ""
+      },
+      "verbatim_source_text": "A. Yes. All Nestlé products are in scope of our Marketing Communication to Children Policy. We do not target marketing communication to children under six years of age, and we do not partner with influencers below 18 years of age, nor do we collect personal data from young people under 18 years of age for the purpose of serving marketing communication. Specific products must follow additional rules such as not targeting children under 16 years of age through paid media advertising.",
+      "difficulty": "easy",
+      "rationale": "Checks understanding of a prohibited category defined by an age threshold."
+    },
+    {
+      "id": "NQ-078",
+      "category": "negation_scope",
+      "question": "Under the Nestlé Code of Business Conduct, from whom does Nestlé not collect personal data for the purpose of serving marketing communication?",
+      "expected_answer": "Young people under 18 years of age.",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 14,
+        "section": ""
+      },
+      "verbatim_source_text": "A. Yes. All Nestlé products are in scope of our Marketing Communication to Children Policy. We do not target marketing communication to children under six years of age, and we do not partner with influencers below 18 years of age, nor do we collect personal data from young people under 18 years of age for the purpose of serving marketing communication. Specific products must follow additional rules such as not targeting children under 16 years of age through paid media advertising.",
+      "difficulty": "medium",
+      "rationale": "Tests a negative rule with a specific exception-like scope: the prohibition applies to a defined age group and purpose."
+    },
+    {
+      "id": "NQ-079",
+      "category": "numeric_enumeration",
+      "question": "According to the Nestlé Code of Business Conduct (EN, 2025), in what month and year was the Code approved?",
+      "expected_answer": "April, 2025",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 2,
+        "section": ""
+      },
+      "verbatim_source_text": "Date of approval April, 2025",
+      "difficulty": "easy",
+      "rationale": "The question asks for the approval date exactly as stated in the document."
+    },
+    {
+      "id": "NQ-080",
+      "category": "numeric_enumeration",
+      "question": "According to the Nestlé Code of Business Conduct, how many hours a day is the Speak Up system available?",
+      "expected_answer": "24 hours a day",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 11,
+        "section": ""
+      },
+      "verbatim_source_text": "Report your concern through Nestlé’s confidential Speak Up system. It is operated by an independent third party and is available 24 hours a day, every day, from any location. Reports may be submitted anonymously where permitted by law.",
+      "difficulty": "easy",
+      "rationale": "The quote explicitly states the daily availability of the Speak Up system."
+    },
+    {
+      "id": "NQ-081",
+      "category": "numeric_enumeration",
+      "question": "Under the Nestlé Code of Business Conduct, below what age does Nestlé say it will not collect personal data from young people for the purpose of serving marketing communication?",
+      "expected_answer": "under 18 years of age",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 14,
+        "section": ""
+      },
+      "verbatim_source_text": "A. Yes. All Nestlé products are in scope of our Marketing Communication to Children Policy. We do not target marketing communication to children under six years of age, and we do not partner with influencers below 18 years of age, nor do we collect personal data from young people under 18 years of age for the purpose of serving marketing communication. Specific products must follow additional rules such as not targeting children under 16 years of age through paid media advertising.",
+      "difficulty": "medium",
+      "rationale": "This asks for the age threshold tied specifically to collecting personal data for marketing communication, which is distinct from influencer and child-targeting thresholds."
+    },
+    {
+      "id": "NQ-082",
+      "category": "numeric_enumeration",
+      "question": "In the Corporate Business Principles, how many main categories are indicated in the document structure if Compliance is listed as number 6?",
+      "expected_answer": "6",
+      "source": {
+        "doc_name": "Corporate Business Principles ",
+        "page_number": 4,
+        "section": ""
+      },
+      "verbatim_source_text": "6. Compliance",
+      "difficulty": "medium",
+      "rationale": "The numbering shows that Compliance is the sixth main category, allowing enumeration of the total indicated categories."
+    },
+    {
+      "id": "NQ-083",
+      "category": "multi_hop_synthesis",
+      "question": "Which department issued both the Nestlé Code of Business Conduct and the Nestlé Human Rights Policy?",
+      "expected_answer": "Group Legal and Compliance.",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 2,
+        "section": ""
+      },
+      "verbatim_source_text": "Issuing department Group Legal and Compliance",
+      "difficulty": "easy",
+      "rationale": "Requires combining the issuing-department facts from two separate documents to identify the common department.",
+      "source_secondary": {
+        "doc_name": "Nestlé Human Rights Policy (June 2023)",
+        "page_number": 2
+      },
+      "verbatim_source_text_secondary": "Issuing department Group Legal and Compliance"
+    },
+    {
+      "id": "NQ-084",
+      "category": "multi_hop_synthesis",
+      "question": "What are employees expected to do if they observe or suspect misconduct, and what is the availability of the reporting system they can use?",
+      "expected_answer": "They must speak up, and the Speak Up system is available 24 hours a day, every day, from any location.",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 4,
+        "section": ""
+      },
+      "verbatim_source_text": "If you observe or suspect behavior that is in breach of our Code or the law, you must speak up. Rest assured that if you raise honest concerns about misconduct at Nestlé, you will be heard.",
+      "difficulty": "easy",
+      "rationale": "Combines the obligation to report concerns with the operational availability of the reporting channel.",
+      "source_secondary": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 11
+      },
+      "verbatim_source_text_secondary": "Report your concern through Nestlé’s confidential Speak Up system. It is operated by an independent third party and is available 24 hours a day, every day, from any location. Reports may be submitted anonymously where permitted by law."
+    },
+    {
+      "id": "NQ-085",
+      "category": "multi_hop_synthesis",
+      "question": "Under Nestlé's anti-bribery rules, are facilitation payments and unofficial gratuities to government officials permitted?",
+      "expected_answer": "No. Facilitation payments are not acceptable, and employees must never pay or use third parties to pay an unofficial gratuity to government officials or employees.",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 24,
+        "section": ""
+      },
+      "verbatim_source_text": "* Be aware of bribery and corruption risks in your part of the business and stay alert to interactions which could look unethical to others. * Never offer or promise any personal or improper advantage, financial or otherwise, to influence a decision from a third party, nor accept anything of value in return for an improper favor. This includes indirect kickbacks or payments to family members or other close associates. * Ensure all business and financial transactions are properly recorded, classified, and documented. This includes gifts, entertainment, hospitality, scholarships, grants, sponsorships and charitable contributions. * Be cautious when dealing with government officials or public sector employees. **Facilitation payments** to secure or ‘fast track’ routine administrative actions may also be bribes and are not acceptable.",
+      "difficulty": "medium",
+      "rationale": "Requires synthesizing two bribery-related prohibitions from different documents to answer whether either practice is allowed.",
+      "source_secondary": {
+        "doc_name": "Guidance on Nestlé's Commitment against Bribery and Corruption (Feb 2015)",
+        "page_number": 2
+      },
+      "verbatim_source_text_secondary": "Nestlé employees must never pay or use third parties to pay an unofficial gratuity to government officials or employees in order to secure or expedite routine administrative actions, such as customs clearances, visas, permits or licenses."
+    },
+    {
+      "id": "NQ-086",
+      "category": "multi_hop_synthesis",
+      "question": "What do Nestlé's policies say about the minimum age threshold for marketing to children versus partnering with influencers?",
+      "expected_answer": "Nestlé does not target marketing communication to children under six years of age, and it does not partner with influencers below 18 years of age.",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 14,
+        "section": ""
+      },
+      "verbatim_source_text": "A. Yes. All Nestlé products are in scope of our Marketing Communication to Children Policy. We do not target marketing communication to children under six years of age, and we do not partner with influencers below 18 years of age, nor do we collect personal data from young people under 18 years of age for the purpose of serving marketing communication. Specific products must follow additional rules such as not targeting children under 16 years of age through paid media advertising.",
+      "difficulty": "easy",
+      "rationale": "Requires combining two age-based marketing restrictions from the same page to compare the thresholds.",
+      "source_secondary": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 14
+      },
+      "verbatim_source_text_secondary": "A. Yes. All Nestlé products are in scope of our Marketing Communication to Children Policy. We do not target marketing communication to children under six years of age, and we do not partner with influencers below 18 years of age, nor do we collect personal data from young people under 18 years of age for the purpose of serving marketing communication. Specific products must follow additional rules such as not targeting children under 16 years of age through paid media advertising."
+    },
+    {
+      "id": "NQ-087",
+      "category": "multi_hop_synthesis",
+      "question": "How do Nestlé's sourcing documents define the reach of supplier obligations beyond direct suppliers?",
+      "expected_answer": "The requirements must be cascaded by Direct Suppliers all the way to the Origin(s), and the term “supplier” includes all sub-suppliers back to the primary production stage.",
+      "source": {
+        "doc_name": "Nestlé Responsible Sourcing Core Requirements",
+        "page_number": 4,
+        "section": ""
+      },
+      "verbatim_source_text": "Direct Supplier(s) are entities or individuals having a direct business relationship with Nestlé (e.g. through a contract or because they invoice Nestlé), including their employees, agents, and subcontractors. Co-manufacturers are considered Direct Suppliers. Where Direct Suppliers are not entities or individuals in Origins, it is the responsibility of Direct Suppliers to cascade down the Requirements to the next tiers of the supply chain, all the way to the Origin(s).",
+      "difficulty": "hard",
+      "rationale": "Requires integrating two separate sourcing documents to explain how obligations extend through lower tiers of the supply chain.",
+      "source_secondary": {
+        "doc_name": "Appendix to the Nestlé Supplier Code (Responsible Use of Agricultural Materials)",
+        "page_number": 2
+      },
+      "verbatim_source_text_secondary": "<sup>1</sup> The term “supplier” includes all sub- suppliers back to the primary production stage."
+    },
+    {
+      "id": "NQ-088",
+      "category": "cross_doc_disambiguation",
+      "question": "Which document assigns responsibility for promoting safety and health awareness to managers, and which different document says those with line management responsibilities must take personal ownership of safety and health?",
+      "expected_answer": "The Corporate Business Principles assigns it to managers with the statement \"Our managers must promote awareness and knowledge of safety and health,\" while The Nestlé Human Resources Policy says \"Those with line management responsibilities are required to take personal ownership of safety and health.\"",
+      "source": {
+        "doc_name": "Corporate Business Principles ",
+        "page_number": 6,
+        "section": ""
+      },
+      "verbatim_source_text": "Our policy on safe and healthy lives at work establishes safety and health as an integral component of our value of respect for ourselves and for others around us. We recognize and require that everyone plays an active role in maintaining a safe and healthy working environment. Our managers must promote awareness and knowledge of safety and health to employees, contractors and anyone else related to or impacted by our business activities.",
+      "difficulty": "easy",
+      "rationale": "Requires matching two similar safety-management responsibilities across two different documents and distinguishing managers generally from line managers specifically.",
+      "source_secondary": {
+        "doc_name": "The Nestlé Human Resources Policy (Sept 2012)",
+        "page_number": 5
+      },
+      "verbatim_source_text_secondary": "We are committed to providing our employees all over the world with good working conditions, a safe and healthy work environment, and flexible employment possibilities that support a better balance of private and professional life consistent with our ambition as a leading Nutrition, Health and Wellness Company. As such, we provide flexible working conditions whenever possible and encourage our employees to have outside interests especially community involvement. Those with line management responsibilities are required to take personal ownership of safety and health within their area of responsibility and are encouraged to develop their capability in this area. Nestlé’s commitment however goes beyond its own employees. We care about all people working inside or outside our premises under contractual obligations with service providers and we insist that they also take steps so that adequate working conditions are made available to them."
+    },
+    {
+      "id": "NQ-089",
+      "category": "cross_doc_disambiguation",
+      "question": "One document says Nestlé respects and promotes human rights across its value chain in line with the United Nations Guiding Principles and the Ten Principles of the UN Global Compact. Which different document instead says this is done in line with the United Nations Guiding Principles on Business and Human Rights (UNGPs)?",
+      "expected_answer": "The Nestlé Human Rights Policy is the document that says Nestlé acts \"in line with the United Nations Guiding Principles on Business and Human Rights (UNGPs),\" whereas the Code of Business Conduct uses the UN Global Compact wording.",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 18,
+        "section": ""
+      },
+      "verbatim_source_text": "We respect and promote human rights across our value chain in line with the United Nations Guiding Principles and the Ten Principles of the UN Global Compact. We seek to maintain dialogue with stakeholders about our efforts to mitigate and remedy harms, with a focus on vulnerable groups. We expect our suppliers and business partners to uphold similar standards and manage risks throughout their value chains.",
+      "difficulty": "medium",
+      "rationale": "The answer depends on comparing nearly overlapping human-rights formulations in two documents and identifying the one that specifically names UNGPs.",
+      "source_secondary": {
+        "doc_name": "Nestlé Human Rights Policy (June 2023)",
+        "page_number": 3
+      },
+      "verbatim_source_text_secondary": "We respect and promote human rights in our operations and entire value chain, in line with the United Nations Guiding Principles on Business and Human Rights (UNGPs) and the Ten Principles of the UN Global Compact. We are committed to the International Bill of Human Rights and the principles concerning fundamental rights set out in the International Labor Organization’s Declaration on the Fundamental Principles and Rights at Work. We are committed to the ILO Tripartite Declaration of Principles concerning Multinational Enterprises and Social Policy, and the OECD Guidelines for Multinational Enterprises. We respect and promote the rights of environmental, land and human rights defenders (HRDs) as defined by the UN Declaration on HRDs<sup>1</sup>. We acknowledge their important role in the civic space, and we have no tolerance for violence, threats or attacks, or intimidation on them or their families. We are committed to not interfere with the work of human rights defenders nor to tolerate retaliation against them."
+    },
+    {
+      "id": "NQ-090",
+      "category": "cross_doc_disambiguation",
+      "question": "Which document says direct reporting relationships between family members, partners and close associates are not allowed, and which different document says line managers decide on all people matters under their influence?",
+      "expected_answer": "The Code of Business Conduct says \"Direct reporting relationship between family members, partners and close associates is not allowed.\" The Nestlé Human Resources Policy says \"Line managers decide on all people matters under their influence.\"",
+      "source": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 22,
+        "section": ""
+      },
+      "verbatim_source_text": "Direct reporting relationship between family members, partners and close associates is not allowed. Indirect reporting lines must be declared and assessed on a case-by-case basis.",
+      "difficulty": "medium",
+      "rationale": "Requires linking a conflict-of-interest style rule in one document with managerial decision authority in another to identify both sources correctly.",
+      "source_secondary": {
+        "doc_name": "The Nestlé Human Resources Policy (Sept 2012)",
+        "page_number": 4
+      },
+      "verbatim_source_text_secondary": "Line managers decide on all people matters under their influence, within the boundaries set by the policies and principles, acting as the final decision makers."
+    },
+    {
+      "id": "NQ-091",
+      "category": "cross_doc_disambiguation",
+      "question": "Which document states that Nestlé submits all its manufacturing sites to OHSAS 18001 certification by independent accredited bodies, and which different document states that Nestlé submits all its manufacturing sites to ISO 14001 certification by independent accredited bodies?",
+      "expected_answer": "The Nestlé Policy on Safety and Health at Work states the OHSAS 18001 certification requirement, while The Nestlé Policy on Environmental Sustainability states the ISO 14001 certification requirement.",
+      "source": {
+        "doc_name": "Nestlé Policy on Safety and Health at Work (Aug 2010)",
+        "page_number": 6,
+        "section": ""
+      },
+      "verbatim_source_text": "To ensure a consistent and coherent implementation worldwide, Nestlé submits all its manufacturing sites to OHSAS 18001 certification by independent accredited bodies.",
+      "difficulty": "easy",
+      "rationale": "This is a direct cross-document comparison of two certification schemes that apply to manufacturing sites.",
+      "source_secondary": {
+        "doc_name": "The Nestlé Policy on Environmental Sustainability",
+        "page_number": 6
+      },
+      "verbatim_source_text_secondary": "To ensure a consistent and coherent implementation worldwide, Nestlé submits all its manufacturing sites to ISO 14001 certification by independent accredited bodies and is expanding this programme to all its units."
+    },
+    {
+      "id": "NQ-092",
+      "category": "cross_doc_disambiguation",
+      "question": "Which document says Nestlé affiliates are generally prohibited from making political contributions to political parties or candidates, and which different document says Nestlé prohibits such contributions except those made by the parent company in Switzerland?",
+      "expected_answer": "The Guidance on Nestlé's Commitment against Bribery and Corruption says \"Nestlé has adopted a general policy prohibiting Nestlé affiliates from making political contributions to political parties or candidates.\" The Code of Business Conduct says \"Nestlé prohibits such contributions, except those made by the parent company in Switzerland.\"",
+      "source": {
+        "doc_name": "Guidance on Nestlé's Commitment against Bribery and Corruption (Feb 2015)",
+        "page_number": 2,
+        "section": ""
+      },
+      "verbatim_source_text": "Nestlé has adopted a general policy prohibiting Nestlé affiliates from making political contributions to political parties or candidates. Any deviations from this general policy must be approved by the Group CEO and the Group Chairman, in accordance with applicable laws and pursuant to principles of good corporate governance.",
+      "difficulty": "medium",
+      "rationale": "Requires reconciling two related but differently scoped political-contributions statements across separate anti-bribery and conduct documents.",
+      "source_secondary": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 25
+      },
+      "verbatim_source_text_secondary": "A. Election laws in many jurisdictions prohibit political contributions by corporations to political parties or candidates. Nestlé prohibits such contributions, except those made by the parent company in Switzerland. Any such contributions or deviations from this policy must be approved by the CEO and the Chair."
+    },
+    {
+      "id": "NQ-093",
+      "category": "cross_doc_disambiguation",
+      "question": "Which document says all employees shall report cases of non-compliance with the Code, and which different document says retaliation against anyone who makes a report in good faith is strictly prohibited?",
+      "expected_answer": "The Nestlé Employee Relations Policy says \"all employees shall report cases of non-compliance with the Code,\" and the Code of Business Conduct says \"Retaliation against anyone who makes a report in good faith is strictly prohibited.\"",
+      "source": {
+        "doc_name": "Nestlé Employee Relations Policy (Sept 2010)",
+        "page_number": 5,
+        "section": ""
+      },
+      "verbatim_source_text": "According to the Nestlé Code of Business Conduct, all employees shall report cases of non-compliance with the Code, which have to be properly investigated. Local management shall provide the procedures and establish mechanisms to manage the complaints that may be made, where appropriate, on a confidential basis.",
+      "difficulty": "easy",
+      "rationale": "The question combines a reporting obligation from one document with anti-retaliation protection from another.",
+      "source_secondary": {
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 11
+      },
+      "verbatim_source_text_secondary": "Retaliation against anyone who makes a report in good faith is strictly prohibited. Knowingly reporting false or misleading information is unacceptable and subject to disciplinary action. It may also lead to civil or criminal action."
+    },
+    {
+      "id": "NQ-094",
+      "category": "unanswerable",
+      "question": "What specific retention period, in years, must Direct Suppliers keep supporting documents and evidence under the Responsible Sourcing Core Requirements?",
+      "expected_answer": "Not answerable from the corpus. The corpus says Direct Suppliers must retain supporting documents and evidence, but it does not specify any numeric retention period.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "easy",
+      "rationale": "The sourcing requirements clearly mention document retention, making a retention-duration question plausible, but no timeframe is provided in the cited materials."
+    },
+    {
+      "id": "NQ-095",
+      "category": "unanswerable",
+      "question": "Which specific online training platform does Nestlé require employees to use for learning on the Policy on Environmental Sustainability?",
+      "expected_answer": "Not answerable from the corpus. The corpus states that all employees are to be trained on the policy, but it does not name any training platform or system.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "medium",
+      "rationale": "The environmental policy includes a training commitment, so asking where that training occurs sounds natural, yet no platform name appears."
+    },
+    {
+      "id": "NQ-096",
+      "category": "unanswerable",
+      "question": "What is the exact deadline, by month and year, for all Nestlé manufacturing sites to complete ISO 14001 certification under the Environmental Sustainability policy?",
+      "expected_answer": "Not answerable from the corpus. The corpus says Nestlé submits all manufacturing sites to ISO 14001 certification, but it gives no completion deadline.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "medium",
+      "rationale": "Certification is explicitly discussed, so a deadline question is plausible; however, the documents do not provide a date."
+    },
+    {
+      "id": "NQ-097",
+      "category": "unanswerable",
+      "question": "Which specific senior executive, by name, chairs the CSV Alignment Board mentioned in the Policy on Environmental Sustainability?",
+      "expected_answer": "Not answerable from the corpus. The corpus says the CSV Alignment Board is chaired by the CEO, but it does not identify the CEO by personal name.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "easy",
+      "rationale": "The role of chair is stated, so asking for the named individual seems reasonable, but the corpus only gives the title, not a person."
+    },
+    {
+      "id": "NQ-098",
+      "category": "unanswerable",
+      "question": "What exact budget amount must be approved in writing before a market can make a charitable contribution under Nestlé's anti-bribery guidance?",
+      "expected_answer": "Not answerable from the corpus. The corpus requires approval and written documentation for material charitable contributions, but it does not define a monetary amount for materiality.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "hard",
+      "rationale": "The anti-bribery guidance discusses approvals for material contributions, making a threshold question credible, but no amount is stated."
+    },
+    {
+      "id": "NQ-099",
+      "category": "unanswerable",
+      "question": "How many direct reports may a Nestlé manager have before an exception review is required under the Human Resources Policy?",
+      "expected_answer": "Not answerable from the corpus. The corpus discusses line manager responsibilities and decision-making authority, but it does not set any span-of-control limit or exception trigger.",
+      "source": {
+        "doc_name": "NONE",
+        "page_number": 0,
+        "section": ""
+      },
+      "verbatim_source_text": "",
+      "difficulty": "hard",
+      "rationale": "The HR policy focuses on managers and organizational responsibilities, so a question about managerial limits sounds plausible, but no such metric is included."
     }
   ]
 }

@@ -12,6 +12,7 @@ class QueryRequest(BaseModel):
     question: str
     mode: Literal["normal", "graph", "pageindex"]
     top_k: int = 5
+    corpus: Literal["corpus1", "corpus2"] = "corpus1"
 
 
 # ── Response building blocks ──────────────────────────────────────────────────

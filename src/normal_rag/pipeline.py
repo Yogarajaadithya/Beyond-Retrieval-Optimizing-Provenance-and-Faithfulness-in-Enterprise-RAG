@@ -92,6 +92,7 @@ class NormalRAGPipeline:
         candidate_k: int = 10,
         final_top_k: int = 5,
         rrf_k: int = 60,
+        bm25_chunks_path: str | None = None,
     ) -> None:
         self.use_dense = use_dense
         self.use_bm25 = use_bm25
@@ -110,7 +111,8 @@ class NormalRAGPipeline:
             self.vector_store = None
 
         if use_bm25:
-            self.bm25 = SparseRetriever()
+            # bm25_chunks_path selects the per-corpus BM25 index; None = default (corpus 1)
+            self.bm25 = SparseRetriever(bm25_chunks_path) if bm25_chunks_path else SparseRetriever()
             self.bm25.load()
         else:
             self.bm25 = None

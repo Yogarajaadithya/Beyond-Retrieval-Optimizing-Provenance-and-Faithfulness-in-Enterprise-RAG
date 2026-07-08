@@ -50,9 +50,16 @@
 - [x] ~~**Second corpus** (Prof Rec 1)~~ ✅ **DONE END-TO-END 2026-07-07**
   - Corpus 2 = **Nestlé, 11 docs** ingested + isolated across all 3 stores (Normal `nestle_corpus2` · Graph `corpus2` DB · PageIndex `data/pageindex_corpus2/`). Orchestrator `_ingest_corpus2.py`.
   - **Verified 62-Q test set** (`test_questions_corpus2.json`, 11/11 docs, 9 categories; `_build_corpus2_testset.py` + `_topup_corpus2.py`).
-  - **Eval** (`_run_corpus2_eval.py`): **PageIndex 73% · Normal 71% · Graph 58%** (`results/corpus2_eval.json`).
-  - **Generalization**: PageIndex wins overall on both corpora; Graph = trustworthy-refusal profile; unanswerable solved by all; BUT PageIndex's cross-doc/multi-hop dominance collapses (lead 14pp→2pp, partly test-set-confounded). See [[2026-07-07_corpus2-generalization-eval]].
-  - **Optional follow-ups**: corpus-2 significance run; a harder hand-curated corpus-2 synthesis subset to de-confound the collapse.
+  - **Test set scaled to 99 Q** (`_scale_corpus2_to_100.py`, 11/cat × 9 types). **Eval**: **Normal 78% · PageIndex 73% · Graph 66%** — **Normal WINS; ranking does NOT generalize** (opposite of corpus 1). `results/corpus2_eval.json`.
+  - **PageIndex diagnosis**: degenerate 1–2-node trees on Nestlé's flat docs → tree advantage gone; cross-doc failure is synthesis+over-abstention not retrieval (Hit@5 = Normal's). **Conditional finding**: reasoning retrieval only pays off for large structured docs. See [[2026-07-07_corpus2-generalization-eval]].
+  - **Optional follow-ups**: corpus-2 significance run (cheap); hand-curated harder synthesis subset.
+
+- [x] ~~**Corpus-switch UI + retrieval fixes**~~ ✅ **DONE 2026-07-08**
+  - Demo **CORPUS toggle** (U-M / Nestlé) above modes; per-corpus routing across all 3 stores; all 6 combos verified.
+  - **BM25 per-corpus fix** (bug: shared chunks file overwritten per-doc → corpus-2 Normal ran BM25 on 12 chunks). Rebuilt per-corpus files; corpus-2 Normal 77→84.
+  - **Graph metadata-boost** (corpus-2 only, deep-research-grounded): rank-based floor + image-caption-noise skip; corpus-2 Graph 65→71. Corpus 1 unchanged (verified).
+  - **Corrected corpus-2: Normal 84 / Graph 71 / PageIndex 71.** See [[2026-07-08_corpus-switch-bm25-and-graph-metadata-fix]].
+  - **Remaining idea (deferred)**: test-set rebalance toward substantive (vs metadata-trivia) questions — the higher-integrity improvement; noise-clean re-ingest judged not worth it (only 3%).
 
 - [ ] **ENABLE_RAGAS switch** — add `ENABLE_RAGAS=true/false` to `.env`, read in `api/routes/query.py` to skip RAGAS evaluation when off. Reduces latency from ~100s to ~40s for Normal RAG.
 

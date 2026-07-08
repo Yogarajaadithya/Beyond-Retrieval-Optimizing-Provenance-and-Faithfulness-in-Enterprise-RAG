@@ -3,7 +3,7 @@ import ChatView from "./components/ChatView";
 import CompareView from "./components/CompareView";
 import { useTheme } from "./ThemeContext";
 import { chatToMarkdown, downloadText } from "./exportMarkdown";
-import type { ChatMessage, Mode, EvaluationResponse, SourceItem, EvalEntry } from "./types";
+import type { ChatMessage, Mode, Corpus, EvaluationResponse, SourceItem, EvalEntry } from "./types";
 
 type Tab = "chat" | "compare";
 
@@ -25,6 +25,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>("chat");
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME]);
   const [chatMode, setChatMode] = useState<Mode>("normal");
+  const [corpus, setCorpus] = useState<Corpus>("corpus1");
 
   // Evaluation history — newest entry first.
   const [evalEntries, setEvalEntries] = useState<EvalEntry[]>([]);
@@ -167,6 +168,8 @@ export default function App() {
             setMessages={setMessages}
             mode={chatMode}
             setMode={setChatMode}
+            corpus={corpus}
+            setCorpus={setCorpus}
             onNewQuery={handleNewQuery}
             onEvalDone={handleEvalDone}
             onCompareAll={handleCompareAll}
@@ -178,7 +181,7 @@ export default function App() {
           />
         </div>
         <div style={{ flex: 1, minHeight: 0, display: tab === "compare" ? "flex" : "none", flexDirection: "column" }}>
-          <CompareView prefillQuestion={compareQuestion} />
+          <CompareView prefillQuestion={compareQuestion} corpus={corpus} />
         </div>
       </div>
     </div>

@@ -15,7 +15,10 @@ from pathlib import Path
 from rank_bm25 import BM25Okapi
 
 
-CHUNKS_PATH = Path("data/processed/chunks_hierarchical.json")
+# Per-corpus BM25 chunk indexes (rebuilt from Qdrant payloads). Default = corpus 1.
+# The old shared chunks_hierarchical.json was overwritten per-doc at ingest time and
+# is unreliable; callers should pass an explicit per-corpus path (see api/routes/query.py).
+CHUNKS_PATH = Path("data/processed/chunks_corpus1.json")
 
 
 class SparseRetriever:

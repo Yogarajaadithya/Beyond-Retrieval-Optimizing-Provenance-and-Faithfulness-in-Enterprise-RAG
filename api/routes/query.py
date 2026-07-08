@@ -97,37 +97,84 @@ class _Tracker:
 # { query_id: { "status": "pending"|"done"|"error", "citation_grades": [...], "ragas_scores": {...}, "error": str } }
 _eval_store: dict[str, dict] = {}
 
-# ── Lazy-loaded pipelines ─────────────────────────────────────────────────────
-_normal_pipeline = None
-_graph_pipeline = None
-_pageindex_pipeline = None
+# ── Per-corpus store configuration ────────────────────────────────────────────
+# Each corpus lives in isolated stores. Normal (Qdrant collection) + Graph (Neo4j
+# database) are selected via env vars read at pipeline-construction time
+# (load_dotenv(override=False) lets these win). PageIndex + BM25 take explicit paths.
+CORPUS_CONFIG = {
+    "corpus1": {
+        "label": "U-M",
+        "collection": "faculty_handbook",
+        "database": "thesis-mdv2",
+        "tree_dir": "data/pageindex",
+        "docs_root": "data/document1",
+        "bm25_chunks": "data/processed/chunks_corpus1.json",
+    },
+    "corpus2": {
+        "label": "Nestle",
+        "collection": "nestle_corpus2",
+        "database": "corpus2",
+        "tree_dir": "data/pageindex_corpus2",
+        "docs_root": "data/document2",
+        "bm25_chunks": "data/processed/chunks_corpus2.json",
+    },
+}
+
+# ── Lazy-loaded pipelines, cached PER CORPUS ──────────────────────────────────
+_normal_pipelines: dict = {}
+_graph_pipelines: dict = {}
+_pageindex_pipelines: dict = {}
 
 
-def _get_normal_pipeline():
-    global _normal_pipeline
-    if _normal_pipeline is None:
+def _get_normal_pipeline(corpus: str = "corpus1"):
+    if corpus not in _normal_pipelines:
+        cfg = CORPUS_CONFIG[corpus]
         from src.normal_rag.pipeline import NormalRAGPipeline
-        _normal_pipeline = NormalRAGPipeline(
-            use_bm25=True, use_fusion=True, use_reranker=True,
-            candidate_k=10, final_top_k=5,
-        )
-    return _normal_pipeline
+        old = os.environ.get("QDRANT_COLLECTION")
+        os.environ["QDRANT_COLLECTION"] = cfg["collection"]
+        try:
+            _normal_pipelines[corpus] = NormalRAGPipeline(
+                use_bm25=True, use_fusion=True, use_reranker=True,
+                candidate_k=10, final_top_k=5,
+                bm25_chunks_path=cfg["bm25_chunks"],
+            )
+        finally:
+            if old is None:
+                os.environ.pop("QDRANT_COLLECTION", None)
+            else:
+                os.environ["QDRANT_COLLECTION"] = old
+    return _normal_pipelines[corpus]
 
 
-def _get_graph_pipeline():
-    global _graph_pipeline
-    if _graph_pipeline is None:
+def _get_graph_pipeline(corpus: str = "corpus1"):
+    if corpus not in _graph_pipelines:
+        cfg = CORPUS_CONFIG[corpus]
         from src.graph_rag.pipeline import GraphRAGPipeline
-        _graph_pipeline = GraphRAGPipeline(top_k=5)
-    return _graph_pipeline
+        old = os.environ.get("NEO4J_DATABASE")
+        os.environ["NEO4J_DATABASE"] = cfg["database"]
+        try:
+            # metadata_boost ONLY for corpus 2 (Nestlé) — corpus 1's retrieval
+            # path is unchanged (flag stays False). Fixes header/metadata-fact
+            # retrieval on the image-heavy flat Nestlé docs.
+            _graph_pipelines[corpus] = GraphRAGPipeline(
+                top_k=5, metadata_boost=(corpus == "corpus2"),
+            )
+        finally:
+            if old is None:
+                os.environ.pop("NEO4J_DATABASE", None)
+            else:
+                os.environ["NEO4J_DATABASE"] = old
+    return _graph_pipelines[corpus]
 
 
-def _get_pageindex_pipeline():
-    global _pageindex_pipeline
-    if _pageindex_pipeline is None:
+def _get_pageindex_pipeline(corpus: str = "corpus1"):
+    if corpus not in _pageindex_pipelines:
+        cfg = CORPUS_CONFIG[corpus]
         from src.pageindex_rag.pipeline import PageIndexPipeline
-        _pageindex_pipeline = PageIndexPipeline()
-    return _pageindex_pipeline
+        _pageindex_pipelines[corpus] = PageIndexPipeline(
+            tree_dir=cfg["tree_dir"], docs_root=cfg["docs_root"],
+        )
+    return _pageindex_pipelines[corpus]
 
 
 # ── Context builder ───────────────────────────────────────────────────────────
@@ -146,8 +193,8 @@ def _build_context(sources: list[SourceItem]) -> str:
 
 # ── Mode handlers ─────────────────────────────────────────────────────────────
 
-def _run_normal(question: str, top_k: int, tracker: _Tracker) -> tuple[str, list[SourceItem]]:
-    pipeline = _get_normal_pipeline()
+def _run_normal(question: str, top_k: int, tracker: _Tracker, corpus: str = "corpus1") -> tuple[str, list[SourceItem]]:
+    pipeline = _get_normal_pipeline(corpus)
     result = pipeline.retrieve(question, top_k=top_k)
     sources = [
         SourceItem(
@@ -172,8 +219,8 @@ def _run_normal(question: str, top_k: int, tracker: _Tracker) -> tuple[str, list
     return response.choices[0].message.content, sources
 
 
-def _run_graph(question: str, top_k: int, tracker: _Tracker) -> tuple[str, list[SourceItem]]:
-    pipeline = _get_graph_pipeline()
+def _run_graph(question: str, top_k: int, tracker: _Tracker, corpus: str = "corpus1") -> tuple[str, list[SourceItem]]:
+    pipeline = _get_graph_pipeline(corpus)
     result = pipeline.query(question)
     # Graph pipeline manages its own LLM calls internally — count 1 call for the answer
     tracker.llm_calls += getattr(result, "llm_calls", 1)
@@ -192,8 +239,8 @@ def _run_graph(question: str, top_k: int, tracker: _Tracker) -> tuple[str, list[
     return result.answer, sources
 
 
-def _run_pageindex(question: str, top_k: int, tracker: _Tracker) -> tuple[str, list[SourceItem]]:
-    pipeline = _get_pageindex_pipeline()
+def _run_pageindex(question: str, top_k: int, tracker: _Tracker, corpus: str = "corpus1") -> tuple[str, list[SourceItem]]:
+    pipeline = _get_pageindex_pipeline(corpus)
     result = pipeline.retrieve(question, top_k=top_k)
     # PageIndex manages its own LLM calls — expose them if available
     tracker.llm_calls += getattr(result, "llm_calls", 1)
@@ -291,11 +338,11 @@ def query(request: QueryRequest, background_tasks: BackgroundTasks):
 
     try:
         if request.mode == "normal":
-            answer, sources = _run_normal(request.question, request.top_k, tracker)
+            answer, sources = _run_normal(request.question, request.top_k, tracker, request.corpus)
         elif request.mode == "graph":
-            answer, sources = _run_graph(request.question, request.top_k, tracker)
+            answer, sources = _run_graph(request.question, request.top_k, tracker, request.corpus)
         elif request.mode == "pageindex":
-            answer, sources = _run_pageindex(request.question, request.top_k, tracker)
+            answer, sources = _run_pageindex(request.question, request.top_k, tracker, request.corpus)
         else:
             raise HTTPException(status_code=400, detail=f"Unknown mode: {request.mode}")
     except HTTPException:
@@ -326,9 +373,9 @@ def query(request: QueryRequest, background_tasks: BackgroundTasks):
 
 # ── Streaming endpoint (SSE) ──────────────────────────────────────────────────
 
-def _retrieve_normal_only(question: str, top_k: int) -> list[SourceItem]:
+def _retrieve_normal_only(question: str, top_k: int, corpus: str = "corpus1") -> list[SourceItem]:
     """Retrieval-only for Normal RAG (no LLM generation). Used by /query/stream."""
-    pipeline = _get_normal_pipeline()
+    pipeline = _get_normal_pipeline(corpus)
     result = pipeline.retrieve(question, top_k=top_k)
     return [
         SourceItem(
@@ -342,9 +389,9 @@ def _retrieve_normal_only(question: str, top_k: int) -> list[SourceItem]:
     ]
 
 
-def _retrieve_pageindex_only(question: str, top_k: int, tracker: "_Tracker") -> list[SourceItem]:
+def _retrieve_pageindex_only(question: str, top_k: int, tracker: "_Tracker", corpus: str = "corpus1") -> list[SourceItem]:
     """Retrieval for PageIndex (which calls LLM internally during tree-walk). No final-answer LLM call yet."""
-    pipeline = _get_pageindex_pipeline()
+    pipeline = _get_pageindex_pipeline(corpus)
     result = pipeline.retrieve(question, top_k=top_k)
     tracker.llm_calls         += getattr(result, "llm_calls", 1)
     tracker.prompt_tokens     += getattr(result, "prompt_tokens", 0)
@@ -445,9 +492,9 @@ def query_stream(request: QueryRequest):
 
             # ── Normal / PageIndex: retrieve, emit sources, stream LLM tokens ──
             if mode == "normal":
-                sources = _retrieve_normal_only(question, request.top_k)
+                sources = _retrieve_normal_only(question, request.top_k, request.corpus)
             elif mode == "pageindex":
-                sources = _retrieve_pageindex_only(question, request.top_k, tracker)
+                sources = _retrieve_pageindex_only(question, request.top_k, tracker, request.corpus)
             else:
                 yield _sse("error", {"error": f"Unknown mode: {mode}"})
                 return

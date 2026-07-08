@@ -27,6 +27,7 @@ export function queryRAGStream(
   mode: Mode,
   handlers: StreamHandlers,
   top_k: number = 5,
+  corpus: string = "corpus1",
 ): () => void {
   const controller = new AbortController();
 
@@ -35,7 +36,7 @@ export function queryRAGStream(
       const resp = await fetch(`${BASE_URL}/query/stream`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, mode, top_k }),
+        body: JSON.stringify({ question, mode, top_k, corpus }),
         signal: controller.signal,
       });
       if (!resp.ok || !resp.body) {
@@ -93,12 +94,14 @@ function dispatchSSE(raw: string, handlers: StreamHandlers): void {
 export async function queryRAG(
   question: string,
   mode: Mode,
-  top_k: number = 5
+  top_k: number = 5,
+  corpus: string = "corpus1"
 ): Promise<QueryResponse> {
   const response = await axios.post<QueryResponse>(`${BASE_URL}/query`, {
     question,
     mode,
     top_k,
+    corpus,
   });
   return response.data;
 }

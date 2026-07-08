@@ -1,5 +1,5 @@
 import { useTheme } from "../ThemeContext";
-import type { ChatMessage, Mode, EvalEntry } from "../types";
+import type { ChatMessage, Mode, Corpus, EvalEntry } from "../types";
 
 const MODES: { id: Mode; label: string }[] = [
   { id: "normal",    label: "Normal RAG" },
@@ -7,18 +7,25 @@ const MODES: { id: Mode; label: string }[] = [
   { id: "pageindex", label: "PageIndex"  },
 ];
 
+const CORPORA: { id: Corpus; label: string; sub: string }[] = [
+  { id: "corpus1", label: "U-M",    sub: "12 docs" },
+  { id: "corpus2", label: "Nestlé", sub: "11 docs" },
+];
+
 const MODE_INITIAL: Record<Mode, string> = { normal: "N", graph: "G", pageindex: "P" };
 
 interface SidebarProps {
   mode: Mode;
   setMode: (m: Mode) => void;
+  corpus: Corpus;
+  setCorpus: (c: Corpus) => void;
   messages: ChatMessage[];
   evalEntries: EvalEntry[];
   onJumpToMessage: (id: string) => void;
   onNewChat: () => void;
 }
 
-export default function Sidebar({ mode, setMode, messages, evalEntries, onJumpToMessage, onNewChat }: SidebarProps) {
+export default function Sidebar({ mode, setMode, corpus, setCorpus, messages, evalEntries, onJumpToMessage, onNewChat }: SidebarProps) {
   const { colors } = useTheme();
 
   const modeColor = (m: Mode): string =>
@@ -67,8 +74,37 @@ export default function Sidebar({ mode, setMode, messages, evalEntries, onJumpTo
       overflow: "hidden",
       transition: "background-color 0.2s ease, border-color 0.2s ease",
     }}>
+      {/* CORPUS section — swap between the two document collections */}
+      <div style={{ padding: "14px 14px 4px" }}>
+        <SectionLabel color={colors.textFaint}>CORPUS</SectionLabel>
+        <div style={{ display: "flex", gap: 6, marginTop: 8 }}>
+          {CORPORA.map((c) => {
+            const active = corpus === c.id;
+            return (
+              <button
+                key={c.id}
+                onClick={() => setCorpus(c.id)}
+                title={`${c.label} — ${c.sub}`}
+                style={{
+                  flex: 1, padding: "7px 8px", borderRadius: 8,
+                  border: `1px solid ${active ? colors.textPrimary : colors.border}`,
+                  background: active ? colors.textPrimary : "transparent",
+                  color: active ? colors.surface : colors.textSecondary,
+                  fontSize: 12, fontWeight: 700, cursor: "pointer",
+                  display: "flex", flexDirection: "column", alignItems: "center", gap: 1,
+                  transition: "all 0.15s",
+                }}
+              >
+                {c.label}
+                <span style={{ fontSize: 9, fontWeight: 500, opacity: 0.75 }}>{c.sub}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* MODE section */}
-      <div style={{ padding: "14px 14px 12px" }}>
+      <div style={{ padding: "8px 14px 12px" }}>
         <SectionLabel color={colors.textFaint}>MODE</SectionLabel>
         <div style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 8 }}>
           {MODES.map((m) => {

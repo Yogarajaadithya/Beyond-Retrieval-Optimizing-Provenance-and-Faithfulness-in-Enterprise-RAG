@@ -389,7 +389,7 @@ function ModeResultCard({
 
 // ── Top-level ─────────────────────────────────────────────────────────────────
 
-export default function CompareView({ prefillQuestion }: { prefillQuestion?: string } = {}) {
+export default function CompareView({ prefillQuestion, corpus = "corpus1" }: { prefillQuestion?: string; corpus?: string } = {}) {
   const { colors } = useTheme();
   const [question, setQuestion] = useState(prefillQuestion || "");
   const [results,  setResults]  = useState<Record<Mode, QueryResponse | null>>({ normal: null, graph: null, pageindex: null });
@@ -426,7 +426,7 @@ export default function CompareView({ prefillQuestion }: { prefillQuestion?: str
 
     MODES.forEach(async (mode) => {
       try {
-        const data = await queryRAG(question.trim(), mode.id);
+        const data = await queryRAG(question.trim(), mode.id, 5, corpus);
         setResults((prev) => ({ ...prev, [mode.id]: data }));
         pollEvaluation(data.query_id, (evalData) => {
           setEvals((prev) => ({ ...prev, [mode.id]: evalData }));
