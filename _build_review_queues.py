@@ -11,10 +11,12 @@ grade nor what it originally cited is included.
 Both queues are pre-shuffled so grading order doesn't correlate with mode or
 question order (avoids the annotator unconsciously learning a pattern).
 """
+import argparse
 import json
 import random
 from pathlib import Path
 
+# Defaults = corpus 1 (unchanged). --corpus corpus2 repoints these.
 TEST = Path("data/test_set/test_questions.json")
 QUEUE_IN = Path("data/test_set/_human_annotation_queue.json")
 CITATION_VERIFICATION_IN = Path("data/test_set/_citation_verification_results.json")
@@ -23,6 +25,16 @@ CORRECTNESS_QUEUE_OUT = Path("data/test_set/_review_queue_correctness.json")
 CITATION_QUEUE_OUT = Path("data/test_set/_review_queue_citations.json")
 
 SEED = 7
+
+
+def _set_corpus(corpus):
+    global TEST, QUEUE_IN, CITATION_VERIFICATION_IN, CORRECTNESS_QUEUE_OUT, CITATION_QUEUE_OUT
+    if corpus == "corpus2":
+        TEST = Path("data/test_set/test_questions_corpus2_v2.json")
+        QUEUE_IN = Path("data/test_set/_human_annotation_queue_corpus2.json")
+        CITATION_VERIFICATION_IN = Path("data/test_set/_citation_verification_results_corpus2.json")
+        CORRECTNESS_QUEUE_OUT = Path("data/test_set/_review_queue_correctness_corpus2.json")
+        CITATION_QUEUE_OUT = Path("data/test_set/_review_queue_citations_corpus2.json")
 
 
 def build_correctness_queue():
@@ -74,5 +86,8 @@ def build_citation_queue():
 
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--corpus", choices=["corpus1", "corpus2"], default="corpus1")
+    _set_corpus(ap.parse_args().corpus)
     build_correctness_queue()
     build_citation_queue()

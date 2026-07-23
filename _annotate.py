@@ -21,6 +21,14 @@ OUT_FILES = {
     "correctness": Path("data/test_set/human_annotations_correctness.json"),
     "citations": Path("data/test_set/human_annotations_citations.json"),
 }
+QUEUES_C2 = {
+    "correctness": Path("data/test_set/_review_queue_correctness_corpus2.json"),
+    "citations": Path("data/test_set/_review_queue_citations_corpus2.json"),
+}
+OUT_FILES_C2 = {
+    "correctness": Path("data/test_set/human_annotations_correctness_corpus2.json"),
+    "citations": Path("data/test_set/human_annotations_citations_corpus2.json"),
+}
 GRADE_KEYS = {
     "correctness": {"c": "CORRECT", "p": "PARTIAL", "i": "INCORRECT"},
     "citations": {"g": "GREEN", "y": "YELLOW", "r": "RED"},
@@ -67,10 +75,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--queue", choices=["correctness", "citations"], required=True)
     ap.add_argument("--annotator", required=True, help="your name/id, kept separate per annotator")
+    ap.add_argument("--corpus", choices=["corpus1", "corpus2"], default="corpus1")
     args = ap.parse_args()
 
-    queue_path = QUEUES[args.queue]
-    out_path = OUT_FILES[args.queue]
+    queues = QUEUES_C2 if args.corpus == "corpus2" else QUEUES
+    out_files = OUT_FILES_C2 if args.corpus == "corpus2" else OUT_FILES
+    queue_path = queues[args.queue]
+    out_path = out_files[args.queue]
     keys = GRADE_KEYS[args.queue]
 
     items = json.loads(queue_path.read_text(encoding="utf-8"))

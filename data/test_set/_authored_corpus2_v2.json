@@ -1,0 +1,1768 @@
+[
+  {
+    "category": "local_fact",
+    "question": "In the Nestlé Code of Business Conduct, what are employees required to do if they observe or suspect behavior that breaches the Code or the law?",
+    "expected_answer": "They must speak up and report it.",
+    "doc_id": "D1",
+    "page": 4,
+    "substring": "If you observe or suspect behavior that is in breach of our Code or the law, you must speak up.",
+    "difficulty": "easy",
+    "rationale": "Asks for the explicit obligation stated regarding observed or suspected breaches."
+  },
+  {
+    "category": "local_fact",
+    "question": "According to the Nestlé Code of Business Conduct, what do the Corporate Business Principles govern and outline?",
+    "expected_answer": "They govern how Nestlé does business as a company and outline its responsibilities to shareholders, customers, employees, business partners and society.",
+    "doc_id": "D1",
+    "page": 5,
+    "substring": "Our Corporate Business Principles govern how we do business as a company and outline our responsibilities to shareholders, customers, employees, business partners and society.",
+    "difficulty": "easy",
+    "rationale": "Targets the definition of Corporate Business Principles given in the Code."
+  },
+  {
+    "category": "local_fact",
+    "question": "In the Nestlé Code of Business Conduct, how is the role of the Code described in relation to Nestlé’s compliance program?",
+    "expected_answer": "It underpins Nestlé’s compliance program.",
+    "doc_id": "D1",
+    "page": 5,
+    "substring": "Our Code of Business Conduct underpins our compliance program.",
+    "difficulty": "easy",
+    "rationale": "Asks about the stated relationship between the Code and the compliance program."
+  },
+  {
+    "category": "local_fact",
+    "question": "How does Nestlé describe itself in the Code of Business Conduct in terms of its position in nutrition, health and wellness?",
+    "expected_answer": "As the world’s leading nutrition, health and wellness company.",
+    "doc_id": "D1",
+    "page": 7,
+    "substring": "We are the world’s leading nutrition, health and wellness company",
+    "difficulty": "easy",
+    "rationale": "Extracts the self-description of Nestlé’s market position."
+  },
+  {
+    "category": "local_fact",
+    "question": "What does the Nestlé Code of Business Conduct state that the Code is for and what does it set out?",
+    "expected_answer": "It is for each of us and sets out the standards of behavior expected in everything we do.",
+    "doc_id": "D1",
+    "page": 8,
+    "substring": "This Code of Business Conduct (the ‘Code’) is for each of us and sets out the standards of behavior expected in everything we do.",
+    "difficulty": "easy",
+    "rationale": "Focuses on the applicability and purpose of the Code as defined in the text."
+  },
+  {
+    "category": "local_fact",
+    "question": "According to the Nestlé Code of Business Conduct, what training-related obligation applies to all employees?",
+    "expected_answer": "They must complete any applicable mandatory training.",
+    "doc_id": "D1",
+    "page": 8,
+    "substring": "Complete any applicable mandatory training.",
+    "difficulty": "easy",
+    "rationale": "Asks for the general training obligation imposed on employees."
+  },
+  {
+    "category": "local_fact",
+    "question": "In the Nestlé Code of Business Conduct, what specific expectation is placed on people managers regarding their own conduct?",
+    "expected_answer": "They are expected to lead by example in everything they do.",
+    "doc_id": "D1",
+    "page": 8,
+    "substring": "As a people manager, you are expected to lead by example in everything you do.",
+    "difficulty": "easy",
+    "rationale": "Targets the obligation describing how people managers should behave."
+  },
+  {
+    "category": "local_fact",
+    "question": "What responsibility does the Nestlé Code of Business Conduct place on people managers concerning their team members’ training?",
+    "expected_answer": "They must ensure their team members complete their mandatory trainings.",
+    "doc_id": "D1",
+    "page": 8,
+    "substring": "Ensure your team members complete their mandatory trainings.",
+    "difficulty": "easy",
+    "rationale": "Asks about the managers’ duty related to mandatory trainings for their teams."
+  },
+  {
+    "category": "local_fact",
+    "question": "According to the Nestlé Code of Business Conduct, what should employees do when they are unsure about a decision?",
+    "expected_answer": "They should stop and seek guidance from their people manager, Human Resources or local Legal & Compliance team.",
+    "doc_id": "D1",
+    "page": 9,
+    "substring": "Stop and seek guidance from your people manager, Human Resources or local Legal & Compliance team.",
+    "difficulty": "easy",
+    "rationale": "Captures the prescribed action when employees face uncertainty."
+  },
+  {
+    "category": "local_fact",
+    "question": "What does the Nestlé Code of Business Conduct say about the consequences of breaches of the Code and the law?",
+    "expected_answer": "It states that breaches of the Code and the law can have serious consequences.",
+    "doc_id": "D1",
+    "page": 10,
+    "substring": "Breaches of our Code and the law can have serious consequences",
+    "difficulty": "easy",
+    "rationale": "Asks for the explicit statement about the gravity of breaches."
+  },
+  {
+    "category": "local_fact",
+    "question": "In the Nestlé Code of Business Conduct, what potential sanctions are mentioned for serious cases of non-compliance?",
+    "expected_answer": "There may be civil or criminal sanctions for individuals or for Nestlé.",
+    "doc_id": "D1",
+    "page": 10,
+    "substring": "In serious cases, there may also be civil or criminal sanctions for individuals or for Nestlé.",
+    "difficulty": "medium",
+    "rationale": "Requires recalling the types of sanctions and who they can apply to."
+  },
+  {
+    "category": "local_fact",
+    "question": "What does the Nestlé Code of Business Conduct say about knowingly reporting false or misleading information?",
+    "expected_answer": "It is unacceptable and subject to disciplinary action.",
+    "doc_id": "D1",
+    "page": 11,
+    "substring": "Knowingly reporting false or misleading information is unacceptable and subject to disciplinary action.",
+    "difficulty": "easy",
+    "rationale": "Targets the explicit prohibition and consequence for false reporting."
+  },
+  {
+    "category": "local_fact",
+    "question": "How does the Nestlé Code of Business Conduct define retaliation?",
+    "expected_answer": "As any adverse behavior or less favorable treatment toward an individual in response to them raising a concern or participating in an investigation.",
+    "doc_id": "D1",
+    "page": 11,
+    "substring": "Retaliation is any adverse behavior or less favorable treatment toward an individual in response to them raising a concern or participating in an investigation.",
+    "difficulty": "medium",
+    "rationale": "Asks for the full definition of retaliation provided in the Code."
+  },
+  {
+    "category": "local_fact",
+    "question": "Who can use Nestlé’s Speak Up system according to the Code of Business Conduct?",
+    "expected_answer": "Nestlé employees as well as external stakeholders.",
+    "doc_id": "D1",
+    "page": 11,
+    "substring": "Our Speak Up system is open to Nestlé employees as well as external stakeholders.",
+    "difficulty": "easy",
+    "rationale": "Focuses on the stated scope of users for the Speak Up system."
+  },
+  {
+    "category": "local_fact",
+    "question": "What assurance does the Nestlé Code of Business Conduct say a Nestlé brand name should give consumers?",
+    "expected_answer": "That Nestlé products are safe and of the highest quality.",
+    "doc_id": "D1",
+    "page": 13,
+    "substring": "A Nestlé brand name should assure our consumers that our products are safe and of the highest quality.",
+    "difficulty": "easy",
+    "rationale": "Extracts the intended consumer assurance associated with the brand name."
+  },
+  {
+    "category": "local_fact",
+    "question": "According to the Nestlé Code of Business Conduct, what are employees told to do regarding safety and quality rules, policies and standards?",
+    "expected_answer": "They must understand and apply them, even when no one is watching.",
+    "doc_id": "D1",
+    "page": 13,
+    "substring": "Understand and apply our safety and quality rules, policies and standards, even when no one is watching.",
+    "difficulty": "easy",
+    "rationale": "Asks for the explicit obligation about consistently following safety and quality rules."
+  },
+  {
+    "category": "local_fact",
+    "question": "What environmental ambition does Nestlé express in the Code of Business Conduct for its own business?",
+    "expected_answer": "To have a positive impact on the planet by working toward net zero greenhouse gas emissions, a more circular economy with recyclable packaging, and efficient use of resources.",
+    "doc_id": "D1",
+    "page": 19,
+    "substring": "In our own business, we aim to have a positive impact on the planet by working toward net zero greenhouse gas emissions, a more circular economy with recyclable packaging, and efficient use of resources.",
+    "difficulty": "medium",
+    "rationale": "Requires recalling the multi-part environmental goals stated in the Code."
+  },
+  {
+    "category": "definitional",
+    "question": "In the Nestlé Code of Business Conduct, how are the Corporate Business Principles described in terms of their role for the company?",
+    "expected_answer": "They are described as governing how Nestlé does business as a company and outlining its responsibilities to shareholders, customers, employees, business partners and society.",
+    "doc_id": "D1",
+    "page": 5,
+    "substring": "Our Corporate Business Principles govern how we do business as a company and outline our responsibilities to shareholders, customers, employees, business partners and society.",
+    "difficulty": "easy",
+    "rationale": "Asks for the definition of Corporate Business Principles as stated explicitly in the Code."
+  },
+  {
+    "category": "definitional",
+    "question": "According to the Nestlé Code of Business Conduct, what is the purpose of the Code for individuals at Nestlé?",
+    "expected_answer": "It is for each person at Nestlé and sets out the standards of behavior expected in everything they do.",
+    "doc_id": "D1",
+    "page": 8,
+    "substring": "This Code of Business Conduct (the ‘Code’) is for each of us and sets out the standards of behavior expected in everything we do.",
+    "difficulty": "easy",
+    "rationale": "Requests the definitional statement of what the Code is and does for employees."
+  },
+  {
+    "category": "definitional",
+    "question": "In the Nestlé Code of Business Conduct, how is retaliation defined?",
+    "expected_answer": "Retaliation is defined as any adverse behavior or less favorable treatment toward an individual in response to them raising a concern or participating in an investigation.",
+    "doc_id": "D1",
+    "page": 11,
+    "substring": "Retaliation is any adverse behavior or less favorable treatment toward an individual in response to them raising a concern or participating in an investigation.",
+    "difficulty": "easy",
+    "rationale": "Directly asks for the policy’s explicit definition of retaliation."
+  },
+  {
+    "category": "definitional",
+    "question": "Within the Corporate Business Principles document, what is listed as the structure of the main principle categories?",
+    "expected_answer": "The structure lists five main categories: 1. Consumers, 2. Our People, 3. Value Chain, 4. Business integrity, and 5. Transparent interaction and communication.",
+    "doc_id": "D2",
+    "page": 4,
+    "substring": "Corporate Business Principles – Structure",
+    "difficulty": "medium",
+    "rationale": "Requires identifying the structural definition of the principles and recalling the enumerated categories."
+  },
+  {
+    "category": "definitional",
+    "question": "In the Corporate Business Principles, what does Nestlé affirm about every child’s first 1000 days of life?",
+    "expected_answer": "Nestlé affirms that every child has the right to the best possible first 1000 days of life.",
+    "doc_id": "D2",
+    "page": 5,
+    "substring": "Every child has the right to the best possible first 1000 days of life;",
+    "difficulty": "easy",
+    "rationale": "Asks for a definitional rights statement explicitly given in the principles."
+  },
+  {
+    "category": "definitional",
+    "question": "According to the Nestlé Human Rights Policy, what does Nestlé state is required for a regenerative food system?",
+    "expected_answer": "It states that a regenerative food system needs to provide resilient, fair livelihoods and dignified work for people across the world.",
+    "doc_id": "D3",
+    "page": 3,
+    "substring": "a regenerative food system needs to provide resilient, fair livelihoods and dignified work for people across the world",
+    "difficulty": "medium",
+    "rationale": "Seeks the definitional description of what a regenerative food system must provide."
+  },
+  {
+    "category": "definitional",
+    "question": "In the Nestlé Responsible Sourcing Core Requirements, how is a Direct Supplier defined?",
+    "expected_answer": "A Direct Supplier is defined as an entity or individual having a direct business relationship with Nestlé.",
+    "doc_id": "D4",
+    "page": 4,
+    "substring": "Direct Supplier(s) are entities or individuals having a direct business relationship with Nestlé",
+    "difficulty": "easy",
+    "rationale": "Asks for the explicit definition of Direct Supplier given in the requirements."
+  },
+  {
+    "category": "definitional",
+    "question": "Under the Nestlé Responsible Sourcing Core Requirements, what is the definition of \"Origins\"?",
+    "expected_answer": "Origins are entities or individuals responsible for the harvest or primary production of the materials and ingredients Nestlé sources.",
+    "doc_id": "D4",
+    "page": 4,
+    "substring": "Origins are entities or individuals responsible for the harvest or primary production of the materials and ingredients we source",
+    "difficulty": "easy",
+    "rationale": "Requests the formal definition of Origins as provided in the policy."
+  },
+  {
+    "category": "definitional",
+    "question": "In the Nestlé Employee Relations Policy, what role does the policy itself provide regarding collective relationships?",
+    "expected_answer": "It provides a frame of reference for the collective relationships with trade unions and other employee representatives.",
+    "doc_id": "D5",
+    "page": 3,
+    "substring": "provides a frame of reference for the collective relationships with trade unions and other employee representatives",
+    "difficulty": "medium",
+    "rationale": "Asks for the definitional description of the policy’s function in collective relationships."
+  },
+  {
+    "category": "definitional",
+    "question": "According to the Nestlé Human Resources Policy, how are the Corporate Business Principles characterized?",
+    "expected_answer": "They are characterized as referring to all the basic principles which Nestlé endorses and subscribes to on a worldwide basis.",
+    "doc_id": "D6",
+    "page": 3,
+    "substring": "The Corporate Business Principles refer to all the basic principles which Nestlé endorses and subscribes to on a worldwide basis.",
+    "difficulty": "easy",
+    "rationale": "Seeks the definitional characterization of Corporate Business Principles in the HR policy."
+  },
+  {
+    "category": "definitional",
+    "question": "In the Nestlé Human Resources Policy, how is the concept of Total Rewards defined?",
+    "expected_answer": "Total Rewards are defined as being composed of Fixed Pay, Variable Pay, Benefits, Personal Growth and Development, and Work Life Environment.",
+    "doc_id": "D6",
+    "page": 5,
+    "substring": "Nestlé, therefore, focuses on Fixed Pay, Variable Pay, Benefits, Personal Growth and Development and Work Life Environment as the key elements that define Total Rewards.",
+    "difficulty": "easy",
+    "rationale": "Directly asks for the definitional elements that make up Total Rewards."
+  },
+  {
+    "category": "definitional",
+    "question": "According to the Nestlé Policy on Safety and Health at Work, what belief does Nestlé express about the root causes of accidents?",
+    "expected_answer": "Nestlé believes that every time an accident occurs, the root causes can be traced to someone’s behaviour.",
+    "doc_id": "D7",
+    "page": 5,
+    "substring": "We believe that every time an accident occurs, the root causes can be traced to someone’s behaviour.",
+    "difficulty": "easy",
+    "rationale": "Requests the definitional statement of Nestlé’s view on accident causation."
+  },
+  {
+    "category": "definitional",
+    "question": "In the Nestlé Policy on Safety and Health at Work, how is Nestlé’s business model defined?",
+    "expected_answer": "It is defined as being based on the creation of shared value for the company and the society.",
+    "doc_id": "D7",
+    "page": 6,
+    "substring": "Nestlé’s business model is based on the creation of shared value for the company and the society.",
+    "difficulty": "medium",
+    "rationale": "Asks for the definitional description of the business model in the safety and health policy."
+  },
+  {
+    "category": "definitional",
+    "question": "Within the Nestlé Quality Policy, how is quality described in relation to the value chain?",
+    "expected_answer": "Quality is described as being embedded across the entire value chain, from ideation to responsibly sourced ingredients, manufacturing, packaging, and delivery to the point of consumption.",
+    "doc_id": "D10",
+    "page": 3,
+    "substring": "Quality is embedded across the entire value chain, from ideation to responsibly sourced ingredients, manufacturing, packaging, and delivery to the point of consumption.",
+    "difficulty": "easy",
+    "rationale": "Seeks the definitional statement of how quality is integrated along the value chain."
+  },
+  {
+    "category": "definitional",
+    "question": "In the Appendix to the Nestlé Supplier Code on Responsible Use of Agricultural Materials, how are high carbon stocks characterized?",
+    "expected_answer": "High carbon stocks, including above ground carbon values and soils that provide important carbon and water storage functions, are characterized as a high conservation value for which Nestlé will develop appropriate criteria.",
+    "doc_id": "D11",
+    "page": 3,
+    "substring": "High carbon stocks (including above ground carbon values and soils that provide important carbon and water storage functions) are included as a high conservation value and Nestlé will develop appropriate criteria.",
+    "difficulty": "hard",
+    "rationale": "Asks for a nuanced definitional characterization of high carbon stocks as high conservation value."
+  },
+  {
+    "category": "definitional",
+    "question": "According to the same appendix, on what basis are criteria and indicators for farm animal welfare defined?",
+    "expected_answer": "They are defined using a science-based approach to evaluating farm animal welfare on the basis of the \"Five Freedoms\".",
+    "doc_id": "D11",
+    "page": 4,
+    "substring": "A science-based approach is applied to defining criteria and indicators to evaluating farm animal welfare on the basis of the “Five Freedoms”",
+    "difficulty": "medium",
+    "rationale": "Requests the definitional basis for farm animal welfare criteria and indicators."
+  },
+  {
+    "category": "relational",
+    "question": "According to the Nestlé Human Rights Policy, which Board-level body is used by the Board to monitor human rights progress, goals and targets?",
+    "expected_answer": "The Sustainability Committee.",
+    "doc_id": "D3",
+    "page": 4,
+    "substring": "through its Sustainability Committee monitors progress, goals and targets.",
+    "difficulty": "easy",
+    "rationale": "Asks about the relationship between the Board and the Sustainability Committee in monitoring progress, goals and targets."
+  },
+  {
+    "category": "relational",
+    "question": "Under the Nestlé Human Rights Policy, which committee oversees the implementation of salient issue action plans and monitors Nestlé’s progress?",
+    "expected_answer": "The Human Rights Steering Committee.",
+    "doc_id": "D3",
+    "page": 4,
+    "substring": "oversees the implementation of our salient issue action plans and is monitoring our progress.",
+    "difficulty": "easy",
+    "rationale": "Connects the Human Rights Steering Committee with its oversight role on salient issue action plans and progress."
+  },
+  {
+    "category": "relational",
+    "question": "In the Nestlé Human Rights Policy, with which types of external actors does Nestlé aim to build strong relationships to address root causes across its value chain?",
+    "expected_answer": "Public authorities, international and local organizations, industry and multi-stakeholder platforms.",
+    "doc_id": "D3",
+    "page": 4,
+    "substring": "including public authorities, international and local organizations, industry and multi-stakeholder platforms.",
+    "difficulty": "medium",
+    "rationale": "Relates Nestlé’s collaboration strategy to specific categories of external actors across the value chain."
+  },
+  {
+    "category": "relational",
+    "question": "According to the Nestlé Human Rights Policy, how does Nestlé expect its suppliers to treat their own suppliers in terms of human rights principles?",
+    "expected_answer": "Nestlé commits to the same principles in its relationships with suppliers and expects them to act accordingly with their own suppliers.",
+    "doc_id": "D3",
+    "page": 4,
+    "substring": "We commit to the same principles in our relationships with suppliers and expect them to act accordingly with their own suppliers",
+    "difficulty": "medium",
+    "rationale": "Asks about the cascading relationship of human rights principles from Nestlé to suppliers and further down the supply chain."
+  },
+  {
+    "category": "relational",
+    "question": "Under the Nestlé Responsible Sourcing Core Requirements, to whom must Direct Suppliers cascade down human rights and environmental requirements?",
+    "expected_answer": "To their respective suppliers and subcontractors.",
+    "doc_id": "D4",
+    "page": 6,
+    "substring": "Direct Suppliers cascade down human rights and environmental requirements to their respective suppliers and subcontractors.",
+    "difficulty": "easy",
+    "rationale": "Examines the relational obligation of Direct Suppliers toward their own suppliers and subcontractors."
+  },
+  {
+    "category": "relational",
+    "question": "In the Nestlé Responsible Sourcing Core Requirements, whose supply chain information can Nestlé publicly disclose once consent is given?",
+    "expected_answer": "Supply chain information from suppliers and relevant third parties who have given consent.",
+    "doc_id": "D4",
+    "page": 7,
+    "substring": "Suppliers give their consent, and must obtain any other necessary consent from relevant third parties, for the public disclosure by Nestlé of supply chain information",
+    "difficulty": "medium",
+    "rationale": "Relates suppliers and relevant third parties to Nestlé’s public disclosure of supply chain information."
+  },
+  {
+    "category": "relational",
+    "question": "According to the Nestlé Employee Relations Policy, at what organizational levels within the Human Resources department are structures used to manage relationships with labour stakeholders?",
+    "expected_answer": "At Corporate and local levels.",
+    "doc_id": "D5",
+    "page": 4,
+    "substring": "through organized structures within the Human Resources department at Corporate and local levels",
+    "difficulty": "easy",
+    "rationale": "Connects HR structures at corporate and local levels with the management of labour stakeholder relationships."
+  },
+  {
+    "category": "relational",
+    "question": "Under the Nestlé Employee Relations Policy, which level of HR is responsible for setting direction and giving guidance to local operations to live up to the framework?",
+    "expected_answer": "The Corporate level Human Resources function.",
+    "doc_id": "D5",
+    "page": 4,
+    "substring": "at Corporate level to set direction and to give guidance to local operations to live up to this framework",
+    "difficulty": "easy",
+    "rationale": "Asks about the relationship between corporate-level HR and local operations in implementing the framework."
+  },
+  {
+    "category": "relational",
+    "question": "According to the Nestlé Employee Relations Policy, at which level are necessary actions taken to implement the Policy and enforce Nestlé group principles, policies and standards?",
+    "expected_answer": "At the local level within each country operation.",
+    "doc_id": "D5",
+    "page": 4,
+    "substring": "and at local level to take all necessary actions to implement the Policy.",
+    "difficulty": "easy",
+    "rationale": "Relates local-level operations to their responsibility for implementing the Policy and enforcing group principles."
+  },
+  {
+    "category": "relational",
+    "question": "In The Nestlé Human Resources Policy, who makes the final hiring decision even when adequate recruitment tools are used, and with whose support?",
+    "expected_answer": "The responsible manager makes the hiring decision, supported by the HR team.",
+    "doc_id": "D6",
+    "page": 4,
+    "substring": "the decision to hire a candidate remains in the hands of the responsible manager, supported by the HR team.",
+    "difficulty": "easy",
+    "rationale": "Examines the relationship between the responsible manager and the HR team in recruitment decisions."
+  },
+  {
+    "category": "relational",
+    "question": "According to The Nestlé Human Resources Policy, which HR structural elements deploy HR strategies within specific businesses and perform transactional activities?",
+    "expected_answer": "Business Partners deploy HR strategies within specific businesses, and Employee Services perform transactional activities.",
+    "doc_id": "D6",
+    "page": 4,
+    "substring": "Centres of Expertise), deploy HR strategies within a specific business (Business Partners) and perform transactional activities (Employee Services).",
+    "difficulty": "medium",
+    "rationale": "Relates different HR structural components (Business Partners and Employee Services) to their respective roles."
+  },
+  {
+    "category": "relational",
+    "question": "Under The Nestlé Human Resources Policy, with whom do line managers work to ensure that challenging objectives are set and effectively evaluated throughout the year?",
+    "expected_answer": "Line managers work together with employees.",
+    "doc_id": "D6",
+    "page": 6,
+    "substring": "The line manager and employee work together to ensure that challenging objectives are set and effectively evaluated throughout the year.",
+    "difficulty": "easy",
+    "rationale": "Connects line managers and employees in the joint process of setting and evaluating objectives."
+  },
+  {
+    "category": "relational",
+    "question": "In the Nestlé Policy on Safety and Health at Work, which local structures are established to provide specialist advice, and to whom is this advice given?",
+    "expected_answer": "Local safety and health organisations are established to provide specialist advice to managers and employees.",
+    "doc_id": "D7",
+    "page": 3,
+    "substring": "we establish local safety and health organisations that provide specialist advice to managers and employees.",
+    "difficulty": "easy",
+    "rationale": "Relates local safety and health organisations to the managers and employees they advise."
+  },
+  {
+    "category": "relational",
+    "question": "According to the Nestlé Policy on Safety and Health at Work, whose training and education does Nestlé seek to influence beyond its own employees?",
+    "expected_answer": "Contractors, suppliers and the community.",
+    "doc_id": "D7",
+    "page": 5,
+    "substring": "influencing training and education of contractors, suppliers and community.",
+    "difficulty": "medium",
+    "rationale": "Examines the relationship between Nestlé and external groups whose safety training and education it seeks to influence."
+  },
+  {
+    "category": "relational",
+    "question": "Under the Nestlé Policy on Safety and Health at Work, which external parties entering Nestlé sites must have sufficient relevant information and training and be properly equipped to execute their tasks safely?",
+    "expected_answer": "Contractors and other third parties entering Nestlé sites.",
+    "doc_id": "D7",
+    "page": 6,
+    "substring": "ensure that contractors and other third parties entering Nestlé sites have sufficient relevant information and training",
+    "difficulty": "medium",
+    "rationale": "Relates contractors and third parties to the safety information, training, and equipment they must receive when entering Nestlé sites."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "Under Nestlé's Code of Business Conduct, what must employees do regarding mandatory training that applies to them?",
+    "expected_answer": "They must complete any applicable mandatory training.",
+    "doc_id": "D1",
+    "page": 8,
+    "substring": "Complete any applicable mandatory training.",
+    "difficulty": "easy",
+    "rationale": "Asks directly what procedure employees are obliged to follow about mandatory training, using the explicit obligation statement."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "According to the Nestlé Code of Business Conduct, what are people managers expected to do to ensure their teams meet training requirements?",
+    "expected_answer": "They must ensure their team members complete their mandatory trainings.",
+    "doc_id": "D1",
+    "page": 8,
+    "substring": "Ensure your team members complete their mandatory trainings.",
+    "difficulty": "easy",
+    "rationale": "Focuses on the procedural obligation of people managers to ensure completion of mandatory trainings."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "When an employee is unsure about a decision under Nestlé's Code of Business Conduct, what procedural step must they take before proceeding?",
+    "expected_answer": "They must stop and seek guidance from their people manager, Human Resources or local Legal & Compliance team.",
+    "doc_id": "D1",
+    "page": 9,
+    "substring": "Stop and seek guidance from your people manager, Human Resources or local Legal & Compliance team.",
+    "difficulty": "easy",
+    "rationale": "Tests the required procedure for handling uncertainty about decisions, based on the explicit instruction to stop and seek guidance."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "If applicable laws conflict with Nestlé's Code or are unclear, what must employees do according to the Code of Business Conduct?",
+    "expected_answer": "They must consult the Legal and Compliance team for guidance.",
+    "doc_id": "D1",
+    "page": 10,
+    "substring": "consult the Legal and Compliance team for guidance.",
+    "difficulty": "medium",
+    "rationale": "Targets the procedural obligation to seek guidance from Legal and Compliance when laws are conflicting or unclear."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "Under the Nestlé Code of Business Conduct, how must employees behave in relation to conflicts of interest?",
+    "expected_answer": "They must be transparent and honest about conflict-of-interest situations.",
+    "doc_id": "D1",
+    "page": 21,
+    "substring": "Be transparent and honest about conflict-of-interest situations.",
+    "difficulty": "easy",
+    "rationale": "Asks about the required procedure for handling conflicts of interest, using the explicit obligation phrase."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "What procedural step must Nestlé employees take if they believe their judgment may be compromised by a conflict of interest?",
+    "expected_answer": "They must withdraw from any decision-making process if they think their judgment may be compromised.",
+    "doc_id": "D1",
+    "page": 21,
+    "substring": "Withdraw from any decision-making process if you think your judgment may be compromised.",
+    "difficulty": "medium",
+    "rationale": "Examines the obligation to recuse oneself from decision-making when judgment could be affected."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "According to the Nestlé Code of Business Conduct, what must employees do if they become aware of a breach of Nestlé’s standards?",
+    "expected_answer": "They must act on any breach of Nestlé’s standards.",
+    "doc_id": "D1",
+    "page": 19,
+    "substring": "Act on any breach of our standards.",
+    "difficulty": "medium",
+    "rationale": "Focuses on the procedural obligation to take action when a breach of standards is identified."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "Under Nestlé’s Corporate Business Principles, what must be the basis for all infant nutrition solutions?",
+    "expected_answer": "All solutions must be rooted in current, high quality nutritional and behavioral science.",
+    "doc_id": "D2",
+    "page": 5,
+    "substring": "All solutions must be rooted in current, high quality nutritional and behavioral science;",
+    "difficulty": "medium",
+    "rationale": "Tests the procedural requirement that infant nutrition solutions be based on specific scientific standards."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "According to the Nestlé Human Rights Policy, how must Nestlé manage human rights risks in its activities and business relationships?",
+    "expected_answer": "It must manage these risks by integrating controls into its policies and internal systems, acting on the findings, tracking its actions, and communicating with stakeholders about how it addresses impacts.",
+    "doc_id": "D3",
+    "page": 4,
+    "substring": "We manage these risks by integrating controls into our policies and internal systems, acting on the findings, tracking our actions, and communicating with our stakeholders about how we address impacts.",
+    "difficulty": "hard",
+    "rationale": "Requires recalling the multi-step procedural approach Nestlé must take to manage human rights risks."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "Under the Nestlé Responsible Sourcing Core Requirements, what must Direct Suppliers implement for stakeholders affected by their operations?",
+    "expected_answer": "Direct Suppliers must implement or ensure the existence of an effective grievance mechanism accessible to all affected stakeholders.",
+    "doc_id": "D4",
+    "page": 6,
+    "substring": "Direct Suppliers implement or ensure the existence of an effective grievance mechanism accessible to all affected stakeholders.",
+    "difficulty": "medium",
+    "rationale": "Focuses on the procedural obligation for Direct Suppliers to provide an accessible grievance mechanism."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "What must suppliers do upon Nestlé’s first demand regarding due diligence and remediation progress under the Responsible Sourcing Core Requirements?",
+    "expected_answer": "The supplier must send a report to Nestlé with detailed information on what has been achieved.",
+    "doc_id": "D4",
+    "page": 5,
+    "substring": "Upon Nestlé’s first demand, the supplier must send a report to Nestlé with detailed information on what has been achieved",
+    "difficulty": "medium",
+    "rationale": "Tests the procedural reporting obligation imposed on suppliers when Nestlé requests information."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "According to the Responsible Sourcing Core Requirements, what must suppliers ensure about workers’ personal documents such as passports and identity cards?",
+    "expected_answer": "They must ensure that retention of workers’ personal documents is prohibited.",
+    "doc_id": "D4",
+    "page": 8,
+    "substring": "Retention of workers’ personal documents (e.g. passport, identity card, birth certificate, work or residence permit or other travel documents) is prohibited.",
+    "difficulty": "easy",
+    "rationale": "Checks the obligation that suppliers must not retain workers’ personal documents."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "Under the Nestlé Employee Relations Policy, what must reported cases of non-compliance with the Nestlé Code of Business Conduct receive?",
+    "expected_answer": "They have to be properly investigated.",
+    "doc_id": "D5",
+    "page": 5,
+    "substring": "which have to be properly investigated.",
+    "difficulty": "easy",
+    "rationale": "Asks about the required procedure for handling reported non-compliance cases, based on the obligation to investigate."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "According to the Nestlé Policy on Safety and Health at Work, what are employees empowered to do when they see or perceive unsafe acts?",
+    "expected_answer": "They are empowered to challenge any unsafe acts they see or perceive.",
+    "doc_id": "D7",
+    "page": 4,
+    "substring": "– challenge any unsafe acts they see or perceive;",
+    "difficulty": "easy",
+    "rationale": "Tests the procedural empowerment/obligation for employees to challenge unsafe acts."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "Under the Nestlé Policy on Environmental Sustainability, what must suppliers demonstrate regarding their environmental performance?",
+    "expected_answer": "They must demonstrate continual improvement of their environmental performance.",
+    "doc_id": "D8",
+    "page": 3,
+    "substring": "and demonstrate continual improvement of their environmental performance;",
+    "difficulty": "medium",
+    "rationale": "Focuses on the procedural obligation for suppliers to continually improve environmental performance."
+  },
+  {
+    "category": "procedural_obligation",
+    "question": "According to the Appendix to the Nestlé Supplier Code on Responsible Use of Agricultural Materials, what must suppliers do to monitor their adherence to the requirements over time?",
+    "expected_answer": "They must continuously monitor and verify their performance and continuous improvement against these requirements.",
+    "doc_id": "D11",
+    "page": 2,
+    "substring": "Nestlé expects its suppliers to continuously monitor and verify their performance and continuous improvement against these requirements.",
+    "difficulty": "hard",
+    "rationale": "Assesses understanding of the ongoing procedural obligation for suppliers to monitor and verify performance and improvement."
+  },
+  {
+    "category": "negation_scope",
+    "question": "According to the Nestlé Code of Business Conduct, what type of reporting behavior is explicitly stated as unacceptable and therefore not permitted?",
+    "expected_answer": "Knowingly reporting false or misleading information.",
+    "doc_id": "D1",
+    "page": 11,
+    "substring": "Knowingly reporting false or misleading information is unacceptable and subject to disciplinary action.",
+    "difficulty": "easy",
+    "rationale": "Tests recognition of a prohibited behavior by focusing on what kind of reporting is not allowed."
+  },
+  {
+    "category": "negation_scope",
+    "question": "Under the Nestlé Code of Business Conduct, what action must managers avoid when it comes to reporting lines between family members, partners and close associates?",
+    "expected_answer": "They must avoid establishing direct reporting relationships between family members, partners and close associates.",
+    "doc_id": "D1",
+    "page": 22,
+    "substring": "Direct reporting relationship between family members, partners and close associates is not allowed.",
+    "difficulty": "easy",
+    "rationale": "Assesses understanding of an explicit prohibition on direct reporting relationships."
+  },
+  {
+    "category": "negation_scope",
+    "question": "According to the Nestlé Code of Business Conduct, what must employees never do regarding the safety of Nestlé products?",
+    "expected_answer": "They must never take risks with or compromise the safety of Nestlé products.",
+    "doc_id": "D1",
+    "page": 13,
+    "substring": "Never take risks with or compromise the safety of our products.",
+    "difficulty": "easy",
+    "rationale": "Checks comprehension of a clear 'never' prohibition related to product safety."
+  },
+  {
+    "category": "negation_scope",
+    "question": "In the Nestlé Code of Business Conduct, what kind of behavior toward others must employees never engage in or tolerate?",
+    "expected_answer": "Discriminatory behavior or harassment.",
+    "doc_id": "D1",
+    "page": 17,
+    "substring": "Never engage in or tolerate discriminatory behavior or harassment.",
+    "difficulty": "easy",
+    "rationale": "Targets the scope of a 'never' statement that bans specific behaviors."
+  },
+  {
+    "category": "negation_scope",
+    "question": "Under the Nestlé Code of Business Conduct, what are Nestlé and its agents explicitly not allowed to offer or promise to pay?",
+    "expected_answer": "Bribes.",
+    "doc_id": "D1",
+    "page": 24,
+    "substring": "We do not offer or promise to pay bribes, nor do we allow agents, intermediaries or other third parties to do so on our behalf.",
+    "difficulty": "easy",
+    "rationale": "Tests understanding of a categorical prohibition on offering or promising bribes."
+  },
+  {
+    "category": "negation_scope",
+    "question": "According to the Nestlé Responsible Sourcing Core Requirements, what kind of payments involving government officials are not to be offered, made, solicited, or accepted?",
+    "expected_answer": "Improper payments for or from government officials.",
+    "doc_id": "D4",
+    "page": 7,
+    "substring": "Improper payments for or from governments officials are not offered, made, solicited, or accepted, directly or indirectly",
+    "difficulty": "easy",
+    "rationale": "Focuses on a negative formulation that bans improper payments to or from government officials."
+  },
+  {
+    "category": "negation_scope",
+    "question": "Under the Nestlé Responsible Sourcing Core Requirements, what treatment of workers’ personal documents is explicitly prohibited?",
+    "expected_answer": "Retention of workers’ personal documents such as passports or identity cards.",
+    "doc_id": "D4",
+    "page": 8,
+    "substring": "Retention of workers’ personal documents (e.g. passport, identity card, birth certificate, work or residence permit or other travel documents) is prohibited.",
+    "difficulty": "easy",
+    "rationale": "Assesses knowledge of a specific prohibition concerning workers’ personal documents."
+  },
+  {
+    "category": "negation_scope",
+    "question": "According to the Nestlé Responsible Sourcing Core Requirements, what forms of abuse, intimidation or harassment must no worker ever be subjected to?",
+    "expected_answer": "No worker is to be subjected to psychological, physical, sexual or verbal abuse, intimidation, or harassment.",
+    "doc_id": "D4",
+    "page": 7,
+    "substring": "No worker is subject to any form of psychological, physical, sexual or verbal abuse, intimidation, or harassment.",
+    "difficulty": "medium",
+    "rationale": "Tests the scope of a 'no worker' prohibition covering multiple types of mistreatment."
+  },
+  {
+    "category": "negation_scope",
+    "question": "In the Appendix to the Nestlé Supplier Code on agricultural materials, what kind of discrimination in hiring and employment practices is not allowed under ILO Convention 111?",
+    "expected_answer": "Discrimination based on criteria such as race, colour, religion, sex, age, physical ability, maternity, ethnicity, physical conditions or political views.",
+    "doc_id": "D11",
+    "page": 3,
+    "substring": "Hiring and employment practices do notdiscriminate on the ground of criteria such as race, colour, religion, sex, age, physical ability, maternity, religion, ethnicity, physical conditions or political views as per ILO Convention 111.",
+    "difficulty": "medium",
+    "rationale": "Evaluates understanding of a negative requirement that hiring practices must not discriminate on listed grounds."
+  },
+  {
+    "category": "negation_scope",
+    "question": "Under the Nestlé Policy on Safety and Health at Work, what must employees challenge rather than ignore when they see or perceive it?",
+    "expected_answer": "Any unsafe acts they see or perceive.",
+    "doc_id": "D7",
+    "page": 4,
+    "substring": "– challenge any unsafe acts they see or perceive;",
+    "difficulty": "medium",
+    "rationale": "Tests recognition that unsafe acts are not to be left unchallenged, defining the limit of acceptable inaction."
+  },
+  {
+    "category": "negation_scope",
+    "question": "According to the Nestlé Policy on Environmental Sustainability, what are suppliers not permitted to do regarding their environmental performance over time?",
+    "expected_answer": "They are not permitted to remain static; they must demonstrate continual improvement of their environmental performance.",
+    "doc_id": "D8",
+    "page": 3,
+    "substring": "and demonstrate continual improvement of their environmental performance;",
+    "difficulty": "hard",
+    "rationale": "Requires inferring that failing to continually improve environmental performance falls outside permitted behavior."
+  },
+  {
+    "category": "negation_scope",
+    "question": "Under Nestlé’s Guidance on Commitment against Bribery and Corruption, on what basis does Nestlé state it does not promote its products?",
+    "expected_answer": "It does not promote its products on the basis of improper advantages.",
+    "doc_id": "D9",
+    "page": 1,
+    "substring": "and not on the basis of improper advantages.",
+    "difficulty": "easy",
+    "rationale": "Checks understanding of a negative condition specifying what cannot be used as a basis for promotion."
+  },
+  {
+    "category": "negation_scope",
+    "question": "According to Nestlé’s Guidance against Bribery and Corruption, what kind of conduct by employees, service providers and agents is strictly prohibited, including even its appearance or suspicion?",
+    "expected_answer": "Engaging in bribery and corruption or any conduct that could give rise to the appearance or suspicion of such illicit activities.",
+    "doc_id": "D9",
+    "page": 1,
+    "substring": "Nestlé is committed to a strong work ethic and strictly prohibits its employees, service providers and agents from engaging in bribery and corruption as well as any conduct which could give rise to the appearance or suspicion of such illicit activities.",
+    "difficulty": "medium",
+    "rationale": "Assesses understanding that both actual bribery and conduct creating its appearance are outside permitted scope."
+  },
+  {
+    "category": "negation_scope",
+    "question": "Under Nestlé’s Guidance against Bribery and Corruption, what use of third parties in dealings is Nestlé committed never to engage in?",
+    "expected_answer": "Nestlé will never use third parties to pay bribes or engage in corrupt practices.",
+    "doc_id": "D9",
+    "page": 2,
+    "substring": "Nestlé takes care in its dealings with third parties and will never use them to pay bribes or engage in corrupt practices.",
+    "difficulty": "easy",
+    "rationale": "Targets the explicit 'never' statement about prohibited use of third parties for corrupt purposes."
+  },
+  {
+    "category": "negation_scope",
+    "question": "According to the Nestlé Policy on Safety and Health at Work, what aspect of operations is described as non-negotiable, indicating it must never be compromised?",
+    "expected_answer": "Safety.",
+    "doc_id": "D7",
+    "page": 3,
+    "substring": "Safety is non-negotiable",
+    "difficulty": "easy",
+    "rationale": "Checks understanding that safety cannot be negotiated away or compromised, defining a hard limit."
+  },
+  {
+    "category": "negation_scope",
+    "question": "In the Appendix to the Nestlé Supplier Code, what outcome for small scale producers must the implementation of the requirements specifically avoid?",
+    "expected_answer": "It must avoid creating undue or disproportionate obstacles for small scale producers to become Nestlé suppliers.",
+    "doc_id": "D11",
+    "page": 4,
+    "substring": "Small scale producers do not face undue or disproportionate obstacles to becoming a Nestlé supplier as a result of the implementation of these requirements.",
+    "difficulty": "hard",
+    "rationale": "Tests recognition of a negative condition that implementation must not result in undue or disproportionate obstacles for small producers."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "According to the Corporate Business Principles – Structure section, how many main categories are listed before 'Transparent interaction and communication'?",
+    "expected_answer": "Four main categories: Consumers, Our People, Value Chain, and Business integrity.",
+    "doc_id": "D2",
+    "page": 4,
+    "substring": "1. Consumers\n2. Our People\n3. Value Chain\n4. Business integrity\n5. Transparent interaction and communication",
+    "difficulty": "easy",
+    "rationale": "Counts the number of categories appearing before 'Transparent interaction and communication' in the enumerated list."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "In the Nestlé Human Rights Policy, how many distinct vulnerable or marginalized groups are explicitly listed as examples that may be at greater risk?",
+    "expected_answer": "Six groups: migrant workers, children, women and girls, sexual and gender minorities, ethnic and racial groups, and indigenous peoples.",
+    "doc_id": "D3",
+    "page": 3,
+    "substring": "such as migrant workers, children, women and girls, sexual and gender minorities, ethnic and racial groups, and indigenous peoples.",
+    "difficulty": "easy",
+    "rationale": "Requires enumerating and counting the listed vulnerable or marginalized groups."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "Within the Nestlé Human Resources Policy, how many key elements are identified as defining 'Total Rewards'?",
+    "expected_answer": "Five key elements: Fixed Pay, Variable Pay, Benefits, Personal Growth and Development, and Work Life Environment.",
+    "doc_id": "D6",
+    "page": 5,
+    "substring": "Nestlé, therefore, focuses on Fixed Pay, Variable Pay, Benefits, Personal Growth and Development and Work Life Environment as the key elements that define Total Rewards.",
+    "difficulty": "easy",
+    "rationale": "The question asks for the count and enumeration of the elements explicitly named as defining Total Rewards."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "In the Nestlé Policy on Environmental Sustainability, how many specific focus areas are listed as being 'Specific to our food and beverage business'?",
+    "expected_answer": "Six focus areas: water preservation, natural resources efficiency, biodiversity conservation, air emissions reduction, climate change adaptation, and zero waste.",
+    "doc_id": "D8",
+    "page": 4,
+    "substring": "Specific to our food and beverage business we focus on water preservation, natural resources efficiency, biodiversity conservation, air emissions reduction, climate change adaptation, and zero waste.",
+    "difficulty": "easy",
+    "rationale": "The learner must identify and count the distinct focus areas named in the sentence."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "According to the Nestlé Human Resources Policy, how many structural components are listed as part of the HR structure (covering expertise, strategy deployment, and transactional activities)?",
+    "expected_answer": "Three components: Centres of Expertise, Business Partners, and Employee Services.",
+    "doc_id": "D6",
+    "page": 4,
+    "substring": "Centres of Expertise), deploy HR strategies within a specific business (Business Partners) and perform transactional activities (Employee Services).",
+    "difficulty": "easy",
+    "rationale": "Requires extracting and counting the named HR structure components in the quoted phrase."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "In the Nestlé Responsible Sourcing Core Requirements, how many types of worker mistreatment are explicitly prohibited in the clause beginning 'No worker is subject to any form of'?",
+    "expected_answer": "Five types: psychological, physical, sexual or verbal abuse, intimidation, or harassment.",
+    "doc_id": "D4",
+    "page": 7,
+    "substring": "No worker is subject to any form of psychological, physical, sexual or verbal abuse, intimidation, or harassment.",
+    "difficulty": "medium",
+    "rationale": "The question tests the ability to enumerate and count the distinct forms of mistreatment listed."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "In the Nestlé Policy on Safety and Health at Work, how many specific actions are employees empowered to take in the bullet point that begins with a dash?",
+    "expected_answer": "One specific action: challenge any unsafe acts they see or perceive.",
+    "doc_id": "D7",
+    "page": 4,
+    "substring": "employees are empowered to:\n– challenge any unsafe acts they see or perceive;",
+    "difficulty": "medium",
+    "rationale": "Focuses on recognizing that the bullet point lists a single empowered action and stating it explicitly."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "According to the Nestlé Policy on Environmental Sustainability, how many stakeholder groups are explicitly mentioned in the phrase describing 'proactive long-term engagement and partnerships with stakeholders'?",
+    "expected_answer": "Six stakeholder groups: regulators, scientists, customers, business partners, civil society organisations, and the community.",
+    "doc_id": "D8",
+    "page": 3,
+    "substring": "proactive long-term engagement and partnerships with stakeholders, including regulators, scientists, customers, business partners, civil society organisations and the community",
+    "difficulty": "medium",
+    "rationale": "Requires listing and counting the stakeholder categories named in the engagement and partnerships clause."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "In the Nestlé Human Rights Policy, how many types of actors are listed as part of the value chain stakeholders with whom Nestlé values dialogue?",
+    "expected_answer": "Eight types of actors: employees, on-site contractors, suppliers, business partners, workers and farmers in our supply chains, local communities, and consumers.",
+    "doc_id": "D3",
+    "page": 3,
+    "substring": "We value dialogue with stakeholders in our value chain, including our employees, on-site contractors, suppliers, business partners, workers and farmers in our supply chains, local communities, as well as our consumers.",
+    "difficulty": "hard",
+    "rationale": "The learner must parse the complex list of stakeholder groups, separate combined phrases, and count the distinct actor types."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "Under the Appendix to the Nestlé Supplier Code on Responsible Use of Agricultural Materials, how many examples of documentation are provided to illustrate clearly defined legal use rights to land?",
+    "expected_answer": "Four examples: ownership agreement, rental agreement, court order, and other similar documentation.",
+    "doc_id": "D11",
+    "page": 4,
+    "substring": "Legal use rights to the land are clearly defined and demonstrable (e.g. documented through an ownership agreement, rental agreement, court order, etc.).",
+    "difficulty": "medium",
+    "rationale": "Tests recognition and counting of the specific documentation examples given in the parenthetical phrase."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "In the Nestlé Employee Relations Policy, how many distinct international reference documents are cited as the basis for the Policy in the phrase starting 'based on the'?",
+    "expected_answer": "Two documents: the 'human rights and labour practices' chapter of the Nestlé Corporate Business Principles and the Human Resources Policy.",
+    "doc_id": "D5",
+    "page": 3,
+    "substring": "based on the “human rights and labour practices” chapter of the Nestlé Corporate Business Principles and on the Human Resources Policy.",
+    "difficulty": "medium",
+    "rationale": "Requires identifying and counting the two foundational documents referenced as the basis for the Employee Relations Policy."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "According to the Guidance on Nestlé’s Commitment against Bribery and Corruption, how many sections of the Code of Business Conduct does this guidance document provide additional and complementary guidance on?",
+    "expected_answer": "Two sections: 'Bribery and corruption' (Section 10) and 'Gifts, meals, entertainment' (Section 11).",
+    "doc_id": "D9",
+    "page": 1,
+    "substring": "This document provides additional and complementary guidance on the two sections of the Code of Business Conduct\n“Bribery and corruption” (Section 10) and “Gifts, meals, entertainment” (Section 11).",
+    "difficulty": "easy",
+    "rationale": "The question directly references the statement that the guidance applies to two specific sections and asks for enumeration."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "In the Appendix to the Nestlé Supplier Code, how many specific aspects of working conditions are listed that must comply with applicable laws and industry norms?",
+    "expected_answer": "Six aspects: working hours, housing (where applicable), water and sanitation, specific gender-related needs, medical provision, and welfare provision.",
+    "doc_id": "D11",
+    "page": 2,
+    "substring": "Working conditions comply with applicable laws and industry norms, including working hours, housing (where applicable), water and sanitation, specific gender-related needs, medical and welfare provision.",
+    "difficulty": "hard",
+    "rationale": "The learner must identify and count the distinct working condition aspects enumerated in the clause."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "According to the Nestlé Responsible Sourcing Core Requirements, how many categories of information related to products and services are explicitly mentioned as needing to be disclosed to Nestlé?",
+    "expected_answer": "Four categories: greenhouse gas emissions, packaging recyclability, regenerative agriculture practices, and sustainability commitments.",
+    "doc_id": "D4",
+    "page": 7,
+    "substring": "All information related to the products and services supplied to Nestlé, including but not limited to, greenhouse gas emissions, packaging recyclability, regenerative agriculture practices and sustainability commitments is disclosed to Nestlé.",
+    "difficulty": "medium",
+    "rationale": "Tests the ability to extract and count the specific information categories listed in the disclosure requirement."
+  },
+  {
+    "category": "numeric_enumeration",
+    "question": "In the Nestlé Policy on Environmental Sustainability, how many distinct commitments are listed in the phrase beginning 'implementing our commitments on' that the Responsible Sourcing Traceability Programme supports?",
+    "expected_answer": "Four commitments: no-deforestation, responsible use of water, sustainable fisheries, and animal welfare.",
+    "doc_id": "D8",
+    "page": 4,
+    "substring": "implementing our commitments on no-deforestation, responsible use of water, sustainable fisheries and animal welfare",
+    "difficulty": "easy",
+    "rationale": "The question requires enumerating and counting the commitments explicitly named in the traceability-related clause."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "How do Nestlé’s Corporate Business Principles describe the company’s promise to consumers regarding product quality and safety, and how is this promise reinforced by the Food Safety and Quality Policy?",
+    "expected_answer": "The Corporate Business Principles state that everywhere in the world the Nestlé name represents a promise that products are of the highest quality and safe, and the Food Safety and Quality Policy reinforces this by putting food safety and quality at the heart of everything Nestlé does and committing to deliver safe and nutritious products that strengthen trust in its brands and company.",
+    "anchors": [
+      {
+        "doc_id": "D2",
+        "page": 5,
+        "substring": "Everywhere in the world, the Nestlé name represents a promise to the consumer that the product is of the highest quality and safe."
+      },
+      {
+        "doc_id": "D10",
+        "page": 3,
+        "substring": "At Nestlé, Food Safety and Quality are at the heart of everything we do."
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "Requires combining the statement about the Nestlé name as a global promise with the centrality of food safety and quality in the Quality Policy."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "What do Nestlé’s policies say about the responsibilities of employees and suppliers in identifying and addressing adverse impacts on people and the environment across the value chain?",
+    "expected_answer": "Nestlé commits internally to take steps to identify and address actual or potential adverse impacts arising directly or indirectly through its own activities or business relationships, and it expects Direct Suppliers to assess actual and potential adverse impacts on people and the environment and use this information to prioritize issues, thereby extending this responsibility across the value chain.",
+    "anchors": [
+      {
+        "doc_id": "D3",
+        "page": 4,
+        "substring": "We take steps to identify and address actual or potential adverse impacts arising directly or indirectly through our own activities or our business relationships."
+      },
+      {
+        "doc_id": "D4",
+        "page": 6,
+        "substring": "Direct Suppliers assess actual and potential adverse impacts on people and the environment and use this information to prioritize issues"
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Requires synthesizing Nestlé’s own human rights due diligence commitment with supplier due diligence obligations in responsible sourcing."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "How do Nestlé’s Code of Business Conduct and Human Resources Policy together describe the role of managers in building trustful relationships and coaching employees?",
+    "expected_answer": "The Code of Business Conduct expects people managers to lead by example in everything they do, while the Human Resources Policy states that managers are responsible for guiding and coaching employees to succeed in their current positions and are committed to build and sustain, with their teams, an environment of mutual trust.",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 8,
+        "substring": "As a people manager, you are expected to lead by example in everything you do."
+      },
+      {
+        "doc_id": "D6",
+        "page": 5,
+        "substring": "Therefore, managers are committed to build and sustain, with their teams, an environment of mutual trust."
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "Combines expectations on managers’ role-modelling from the Code with HR’s emphasis on trustful relationships and coaching."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "What is Nestlé’s approach to engaging with stakeholders on human rights and environmental challenges, according to the Human Rights Policy and Environmental Sustainability Policy?",
+    "expected_answer": "Nestlé’s Human Rights Policy states that it values dialogue with stakeholders in its value chain, including employees, contractors, suppliers, business partners, workers, farmers, local communities, and consumers, and pays particular attention to vulnerable or marginalized groups. The Environmental Sustainability Policy adds that Nestlé seeks proactive long-term engagement and partnerships with stakeholders, including regulators, scientists, customers, business partners, civil society organisations and the community, to define, implement and evaluate solutions to complex environmental challenges.",
+    "anchors": [
+      {
+        "doc_id": "D3",
+        "page": 3,
+        "substring": "We value dialogue with stakeholders in our value chain, including our employees, on-site contractors, suppliers, business partners, workers and farmers in our supply chains, local communities, as well as our consumers."
+      },
+      {
+        "doc_id": "D8",
+        "page": 3,
+        "substring": "proactive long-term engagement and partnerships with stakeholders, including regulators, scientists, customers, business partners, civil society organisations and the community"
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Requires integrating stakeholder dialogue from the human rights perspective with long-term environmental partnerships."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "How do Nestlé’s policies link accident prevention and workplace safety responsibilities between the Safety and Health at Work Policy and the Code of Business Conduct?",
+    "expected_answer": "The Safety and Health at Work Policy states that all activities are considered with a perspective of prevention of all types of accidents and that employees are empowered to challenge any unsafe acts they see or perceive. The Code of Business Conduct complements this by saying each of us is responsible for upholding our culture of safety and health, preventing work-related incidents and work-related illnesses and that employees must never take shortcuts when it comes to safety.",
+    "anchors": [
+      {
+        "doc_id": "D7",
+        "page": 3,
+        "substring": "all activities are considered with a perspective of prevention of all types of accidents"
+      },
+      {
+        "doc_id": "D1",
+        "page": 16,
+        "substring": "Each of us is responsible for upholding our culture of safety and health, preventing work-related incidents and work-related illnesses"
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "Combines the overarching accident prevention perspective with individual responsibilities from the Code."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "What do Nestlé’s policies require regarding non-discrimination for workers in the supply chain and for hiring and employment practices of suppliers of agricultural materials?",
+    "expected_answer": "The Responsible Sourcing Core Requirements state that all workers have equal opportunities for employment and promotion and are not discriminated against in the course of their employment, while the Appendix to the Nestlé Supplier Code requires that hiring and employment practices do not discriminate on grounds such as race, colour, religion, sex, age, physical ability, maternity, ethnicity, physical conditions or political views as per ILO Convention 111.",
+    "anchors": [
+      {
+        "doc_id": "D4",
+        "page": 7,
+        "substring": "All workers have equal opportunities for employment and promotion and are not discriminated against in the course of their employment"
+      },
+      {
+        "doc_id": "D11",
+        "page": 3,
+        "substring": "Hiring and employment practices do notdiscriminate on the ground of criteria such as race, colour, religion, sex, age, physical ability, maternity, religion, ethnicity, physical conditions or political views as per ILO Convention 111."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Requires synthesizing non-discrimination obligations from two different supplier-focused documents."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "How do Nestlé’s Corporate Business Principles and Human Rights Policy together describe the company’s long-term strategic focus on trust and a regenerative food system?",
+    "expected_answer": "The Corporate Business Principles state that Nestlé must earn the trust of its employees, consumers, customers, suppliers, shareholders and wider society and take decisions with a long-term view while meeting current commitments. The Human Rights Policy adds that the commitment to respecting and promoting human rights is critical to its business strategy and is a key part of its ambition to enable a just transition to a regenerative food system at scale.",
+    "anchors": [
+      {
+        "doc_id": "D2",
+        "page": 3,
+        "substring": "we must earn the trust of our employees, consumers, customers, suppliers, shareholders and wider society."
+      },
+      {
+        "doc_id": "D3",
+        "page": 3,
+        "substring": "Our commitment to respecting and promoting human rights is critical to our business strategy"
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Combines the long-term trust focus in the Corporate Business Principles with the strategic human rights and regenerative food system ambition."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "What expectations do Nestlé’s policies place on suppliers regarding grievance mechanisms and respect for freedom of association and collective bargaining?",
+    "expected_answer": "The Responsible Sourcing Core Requirements require Direct Suppliers to implement or ensure the existence of an effective grievance mechanism accessible to all affected stakeholders, while the Appendix to the Nestlé Supplier Code states that freedom of association and collective bargaining is respected, unless prevented by law.",
+    "anchors": [
+      {
+        "doc_id": "D4",
+        "page": 6,
+        "substring": "Direct Suppliers implement or ensure the existence of an effective grievance mechanism accessible to all affected stakeholders."
+      },
+      {
+        "doc_id": "D11",
+        "page": 2,
+        "substring": "Freedom of association and collective bargaining is respected, unless prevented by law."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Requires connecting supplier grievance mechanisms with respect for workers’ collective rights in another supplier policy."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "How do Nestlé’s Employee Relations Policy and Human Resources Policy together describe the importance of dialogue between management and employees?",
+    "expected_answer": "The Employee Relations Policy states that Nestlé management and employees all over the world work daily to create and maintain positive individual and collective relationships and that direct and frequent communication is established at the workplace between management and employees, both union members and non-union members. The Human Resources Policy reinforces this by saying that in the spirit of continuous improvement, Nestlé encourages two-way dialogue with its employees.",
+    "anchors": [
+      {
+        "doc_id": "D5",
+        "page": 6,
+        "substring": "We ensure that direct and frequent communication is established at the workplace between management and our employees, both union members and non-union members."
+      },
+      {
+        "doc_id": "D6",
+        "page": 7,
+        "substring": "In the spirit of continuous improvement, we encourage two-way dialogue with our employees"
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "Combines explicit communication commitments from Employee Relations with the two-way dialogue emphasis in HR Policy."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "What do Nestlé’s policies require regarding environmental performance improvements from suppliers and the identification and reduction of significant environmental impacts?",
+    "expected_answer": "The Environmental Sustainability Policy expects suppliers to demonstrate continual improvement of their environmental performance, and the Appendix to the Nestlé Supplier Code further requires suppliers to identify and reduce their significant environmental impacts in a process of continuous improvement.",
+    "anchors": [
+      {
+        "doc_id": "D8",
+        "page": 3,
+        "substring": "and demonstrate continual improvement of their environmental performance;"
+      },
+      {
+        "doc_id": "D11",
+        "page": 3,
+        "substring": "Suppliers identify and reduce their significant environmental impacts in a process of continuous improvement"
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "Requires synthesizing general expectations of continual environmental improvement with specific requirements to identify and reduce impacts."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "How do Nestlé’s policies describe the handling of non-compliance with the Code of Business Conduct and the use of independent audits to verify adherence to employee-related principles?",
+    "expected_answer": "The Employee Relations Policy states that reported cases of non-compliance with the Nestlé Code of Business Conduct have to be properly investigated, and that one important tool is the Nestlé CARE programme which verifies, through independent auditors, that Nestlé operations comply with this Policy and the social and environmental aspects of the Nestlé Corporate Business Principles and of local legislation.",
+    "anchors": [
+      {
+        "doc_id": "D5",
+        "page": 5,
+        "substring": "which have to be properly investigated."
+      },
+      {
+        "doc_id": "D5",
+        "page": 5,
+        "substring": "One important tool is the Nestlé CARE programme which verifies, through independent auditors, that Nestlé operations comply with this Policy"
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Combines the requirement to investigate non-compliance with the role of independent auditors via the CARE programme; both facts must be linked to understand enforcement."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "What requirements do Nestlé’s policies place on suppliers regarding workers’ documentation and the provision of employment contracts in an understandable language?",
+    "expected_answer": "The Responsible Sourcing Core Requirements prohibit retention of workers’ personal documents such as passports, identity cards, birth certificates, work or residence permits or other travel documents, and require that all workers are provided with employment contracts in a language they understand.",
+    "anchors": [
+      {
+        "doc_id": "D4",
+        "page": 8,
+        "substring": "Retention of workers’ personal documents (e.g. passport, identity card, birth certificate, work or residence permit or other travel documents) is prohibited."
+      },
+      {
+        "doc_id": "D4",
+        "page": 8,
+        "substring": "All workers are provided with employment contracts in a language they understand."
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "Requires combining two separate but related supplier obligations about worker documentation and contract language."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "How do Nestlé’s policies connect the company’s commitment to good working conditions for its own employees with expectations placed on service providers and suppliers?",
+    "expected_answer": "The Human Resources Policy commits Nestlé to providing its employees all over the world with good working conditions, a safe and healthy work environment, and flexible employment possibilities, and states that Nestlé’s commitment goes beyond its own employees by insisting that service providers also take steps so that adequate working conditions are made available to them. The Appendix to the Nestlé Supplier Code further requires that working conditions comply with applicable laws and industry norms, including working hours, housing, water and sanitation, specific gender-related needs, medical and welfare provision.",
+    "anchors": [
+      {
+        "doc_id": "D6",
+        "page": 5,
+        "substring": "We are committed to providing our employees all over the world with good working conditions, a safe and healthy work environment, and flexible employment possibilities"
+      },
+      {
+        "doc_id": "D11",
+        "page": 2,
+        "substring": "Working conditions comply with applicable laws and industry norms, including working hours, housing (where applicable), water and sanitation, specific gender-related needs, medical and welfare provision."
+      }
+    ],
+    "difficulty": "hard",
+    "rationale": "Requires linking Nestlé’s internal commitment to working conditions with external expectations on service providers and suppliers, showing continuity across the value chain."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "What do Nestlé’s policies say about the role of training and education in promoting safety and environmental responsibility among employees?",
+    "expected_answer": "The Safety and Health at Work Policy commits to educating, training and equipping employees to ensure that they are empowered to avoid unsafe situations, and the Environmental Sustainability Policy states that Nestlé will provide environmental awareness training and education for its employees, alongside effective communication with employees.",
+    "anchors": [
+      {
+        "doc_id": "D7",
+        "page": 5,
+        "substring": "educating, training and equipping employees to ensure that they are empowered to avoid unsafe situations"
+      },
+      {
+        "doc_id": "D8",
+        "page": 3,
+        "substring": "environmental awareness training and education for our employees, alongside effective communication with employees"
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "Combines safety training commitments with environmental awareness training to show the broader role of education in responsibility."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "How do Nestlé’s policies describe the integration of safety and health into business management and the use of audits to ensure performance?",
+    "expected_answer": "The Safety and Health at Work Policy states that Nestlé integrates Safety and Health in the management of its business and that all activities are considered with a perspective of prevention of all types of accidents, and it further explains that the Occupational Safety and Health Management System includes periodic self-assessments and specific audits to drive implementation and continual improvement.",
+    "anchors": [
+      {
+        "doc_id": "D7",
+        "page": 3,
+        "substring": "We integrate Safety and Health in the management of our business"
+      },
+      {
+        "doc_id": "D7",
+        "page": 6,
+        "substring": "includes periodic self-assessments and specific audits."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Requires linking the integration of safety into business management with the formal audit and self-assessment mechanisms that support it."
+  },
+  {
+    "category": "multi_hop_synthesis",
+    "question": "What do Nestlé’s policies require regarding the transparency of supply chain information and the disclosure of environmental and sustainability data by suppliers?",
+    "expected_answer": "The Responsible Sourcing Core Requirements state that suppliers give their consent, and must obtain any other necessary consent from relevant third parties, for the public disclosure by Nestlé of supply chain information, and require that all information related to the products and services supplied to Nestlé, including greenhouse gas emissions, packaging recyclability, regenerative agriculture practices and sustainability commitments, is disclosed to Nestlé.",
+    "anchors": [
+      {
+        "doc_id": "D4",
+        "page": 7,
+        "substring": "Suppliers give their consent, and must obtain any other necessary consent from relevant third parties, for the public disclosure by Nestlé of supply chain information"
+      },
+      {
+        "doc_id": "D4",
+        "page": 7,
+        "substring": "All information related to the products and services supplied to Nestlé, including but not limited to, greenhouse gas emissions, packaging recyclability, regenerative agriculture practices and sustainability commitments is disclosed to Nestlé."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Combines requirements on consent for public disclosure with detailed disclosure obligations on environmental and sustainability data."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two Nestlé documents describe how the Corporate Business Principles relate to other frameworks. One says, \"Our Corporate Business Principles govern how we do business as a company and outline our responsibilities to shareholders, customers, employees, business partners and society.\" Another says, \"The Employee Relations Policy is grounded in the human rights and labour practices chapter of the Nestlé Corporate Business Principles and on the Human Resources Policy.\" Identify both documents and explain how each one positions the Corporate Business Principles.",
+    "expected_answer": "The first quote is from D1: Nestlé Code of Business Conduct (EN, 2025), which positions the Corporate Business Principles as governing how Nestlé does business and defining responsibilities toward key stakeholders. The second quote is from D5: Nestlé Employee Relations Policy (Sept 2010), which positions the Corporate Business Principles—specifically their human rights and labour practices chapter—as a foundational framework on which the Employee Relations Policy is based, alongside the Human Resources Policy.",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 5,
+        "substring": "Our Corporate Business Principles govern how we do business as a company and outline our responsibilities to shareholders, customers, employees, business partners and society."
+      },
+      {
+        "doc_id": "D5",
+        "page": 3,
+        "substring": "based on the “human rights and labour practices” chapter of the Nestlé Corporate Business Principles and on the Human Resources Policy."
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "Requires recognizing the Corporate Business Principles in two documents and distinguishing their described roles: one as overarching governance of business conduct and responsibilities, the other as a foundational chapter underpinning a specific policy."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two documents emphasize Nestlé’s inclusive and diverse workforce. One states, \"We promote the inclusion of all communities, cultures and ages in our workforce, continually working to enhance gender balance and provide equal opportunities.\" Another says, \"We are committed to ensuring sustainable conditions for a gender balanced and diverse company.\" Name both documents and explain how their diversity commitments are related but distinct.",
+    "expected_answer": "The first quote is from D1: Nestlé Code of Business Conduct (EN, 2025), which focuses on promoting inclusion of diverse communities, cultures, ages, and enhancing gender balance and equal opportunities as part of expected conduct. The second quote is from D6: The Nestlé Human Resources Policy (Sept 2012), which commits to ensuring sustainable conditions that support a gender-balanced and diverse company through HR practices and work environment design. Together, they show that diversity and gender balance are both a behavioral expectation (Code) and an HR structural commitment (HR Policy).",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 17,
+        "substring": "We promote the inclusion of all communities, cultures and ages in our workforce, continually working to enhance gender balance and provide equal opportunities."
+      },
+      {
+        "doc_id": "D6",
+        "page": 6,
+        "substring": "We are committed to ensuring sustainable conditions for a gender balanced and diverse company."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "The question requires identifying similar diversity language in two documents and articulating how one frames inclusion as a behavioral standard while the other frames it as an HR-driven structural condition."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Nestlé’s expectations of suppliers on human rights appear in two different documents. One says, \"We expect our suppliers and business partners to uphold similar standards and manage risks throughout their value chains.\" Another states, \"Direct Suppliers cascade down human rights and environmental requirements to their respective suppliers and subcontractors.\" Identify both documents and explain how they together describe Nestlé’s approach to extending human rights standards through the supply chain.",
+    "expected_answer": "The first quote is from D1: Nestlé Code of Business Conduct (EN, 2025), which broadly expects suppliers and business partners to uphold similar human rights standards and manage risks across their value chains. The second quote is from D4: Nestlé Responsible Sourcing Core Requirements, which operationalizes this by requiring Direct Suppliers to cascade human rights and environmental requirements to their own suppliers and subcontractors. Together, they show a top-level expectation in the Code and a detailed implementation mechanism in the Responsible Sourcing Requirements.",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 18,
+        "substring": "We expect our suppliers and business partners to uphold similar standards and manage risks throughout their value chains."
+      },
+      {
+        "doc_id": "D4",
+        "page": 6,
+        "substring": "Direct Suppliers cascade down human rights and environmental requirements to their respective suppliers and subcontractors."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Requires connecting a high-level expectation in the Code with a more technical requirement in the sourcing standard, and understanding how they jointly extend human rights obligations down the supply chain."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two Nestlé documents describe how the company identifies and addresses adverse impacts. One says, \"We take steps to identify and address any actual or potential adverse impacts arising directly or indirectly through our own activities or our business relationships.\" Another states, \"We take steps to identify and address actual or potential adverse impacts arising directly or indirectly through our own activities or our business relationships.\" Name both documents and explain why this duplicated language appears in two different contexts.",
+    "expected_answer": "The first quote is from D2: Corporate Business Principles, which uses this language to describe Nestlé’s general commitment to identifying and addressing adverse impacts, particularly in the context of human rights and responsible business. The second quote is from D3: Nestlé Human Rights Policy (June 2023), which repeats essentially the same commitment but specifically within the Human Rights Framework and Roadmap. The duplication reflects that the Corporate Business Principles set the overarching standard, while the Human Rights Policy restates it in a more detailed, human-rights-focused context.",
+    "anchors": [
+      {
+        "doc_id": "D2",
+        "page": 6,
+        "substring": "We take steps to identify and address any actual or potential adverse impacts arising directly or indirectly through our own activities or our business relationships."
+      },
+      {
+        "doc_id": "D3",
+        "page": 4,
+        "substring": "We take steps to identify and address actual or potential adverse impacts arising directly or indirectly through our own activities or our business relationships."
+      }
+    ],
+    "difficulty": "hard",
+    "rationale": "Demands careful cross-reading to notice nearly identical wording in two documents and then interpret the different scopes and frameworks (general Corporate Business Principles vs. specific Human Rights Policy) in which the commitment is embedded."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two documents describe Nestlé’s brand promise on safety and quality. One says, \"A Nestlé brand name should assure our consumers that our products are safe and of the highest quality.\" Another states, \"Everywhere in the world, the Nestlé name represents a promise to the consumer that the product is of the highest quality and safe.\" Identify both documents and explain how they reinforce the same brand promise from different angles.",
+    "expected_answer": "The first quote is from D1: Nestlé Code of Business Conduct (EN, 2025), which frames the brand name as an assurance to consumers about product safety and high quality, emphasizing employee responsibility to uphold that standard. The second quote is from D2: Corporate Business Principles, which presents the Nestlé name globally as a promise of highest quality and safety, emphasizing the corporate principle behind that promise. Together, they reinforce that safety and quality are both a corporate commitment and an individual behavioral obligation.",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 13,
+        "substring": "A Nestlé brand name should assure our consumers that our products are safe and of the highest quality."
+      },
+      {
+        "doc_id": "D2",
+        "page": 5,
+        "substring": "Everywhere in the world, the Nestlé name represents a promise to the consumer that the product is of the highest quality and safe."
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "Requires recognizing similar brand promise language in two documents and explaining how one is framed as a conduct expectation and the other as a corporate principle."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two Nestlé policies highlight the importance of dialogue with employees and stakeholders. One says, \"Nestlé management and employees all over the world work daily to create and maintain positive individual and collective relationships, and are expected to do so as a core part of their job.\" Another states, \"We value dialogue with stakeholders in our value chain, including our employees, on-site contractors, suppliers, business partners, workers and farmers in our supply chains, local communities, as well as our consumers.\" Identify both documents and explain how each frames dialogue as part of Nestlé’s responsibilities.",
+    "expected_answer": "The first quote is from D6: The Nestlé Human Resources Policy (Sept 2012), which emphasizes daily work by management and employees to maintain positive relationships as a core job responsibility, focusing on internal employee relations. The second quote is from D3: Nestlé Human Rights Policy (June 2023), which broadens the concept to valuing dialogue with a wide range of stakeholders across the value chain, including employees, contractors, suppliers, farmers, communities, and consumers. Together, they show dialogue as both an internal HR expectation and an external human-rights-oriented stakeholder engagement commitment.",
+    "anchors": [
+      {
+        "doc_id": "D6",
+        "page": 7,
+        "substring": "Nestlé management and employees all over the world work daily to create and maintain positive individual and collective relationships, and are expected to do so as a core part of their job."
+      },
+      {
+        "doc_id": "D3",
+        "page": 3,
+        "substring": "We value dialogue with stakeholders in our value chain, including our employees, on-site contractors, suppliers, business partners, workers and farmers in our supply chains, local communities, as well as our consumers."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "The question requires locating dialogue-related commitments in HR and Human Rights documents and contrasting internal relationship-building with broader stakeholder engagement across the value chain."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two documents describe the role of Corporate Business Principles in Nestlé’s governance. One states, \"Our Code of Business Conduct underpins our compliance program.\" Another says, \"The Corporate Business Principles refer to all the basic principles which Nestlé endorses and subscribes to on a worldwide basis.\" Identify both documents and explain how they distinguish between the Code of Business Conduct and the Corporate Business Principles in Nestlé’s overall governance framework.",
+    "expected_answer": "The first quote is from D1: Nestlé Code of Business Conduct (EN, 2025), which clarifies that the Code of Business Conduct underpins Nestlé’s compliance program, focusing on standards of behavior and legal/ethical compliance. The second quote is from D6: The Nestlé Human Resources Policy (Sept 2012), which describes the Corporate Business Principles as the basic principles Nestlé endorses globally, forming a broad values and principles framework. Together, they show that the Corporate Business Principles provide overarching principles, while the Code operationalizes them into concrete conduct standards that support the compliance program.",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 5,
+        "substring": "Our Code of Business Conduct underpins our compliance program."
+      },
+      {
+        "doc_id": "D6",
+        "page": 3,
+        "substring": "The Corporate Business Principles refer to all the basic principles which Nestlé endorses and subscribes to on a worldwide basis."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Requires understanding the relationship between the Code and Corporate Business Principles across two documents and articulating their different but complementary roles in governance and compliance."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two Nestlé documents address safety obligations for employees. One says, \"Each of us is responsible for upholding our culture of safety and health, preventing work-related incidents and work-related illnesses\" and \"Never take shortcuts when it comes to safety.\" Another states, \"all activities are considered with a perspective of prevention of all types of accidents\" and empowers employees to \"– challenge any unsafe acts they see or perceive;\". Identify both documents and explain how they jointly define employee responsibilities for safety.",
+    "expected_answer": "The first set of quotes is from D1: Nestlé Code of Business Conduct (EN, 2025), which assigns every employee responsibility for upholding a culture of safety and health, preventing incidents and illnesses, and explicitly forbids taking safety shortcuts. The second set is from D7: Nestlé Policy on Safety and Health at Work (Aug 2010), which requires that all activities be considered from an accident prevention perspective and empowers employees to challenge unsafe acts. Together, they define safety as a non-negotiable shared responsibility, combining behavioral rules (no shortcuts) with empowerment to intervene and a prevention mindset in all activities.",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 16,
+        "substring": "Each of us is responsible for upholding our culture of safety and health, preventing work-related incidents and work-related illnesses"
+      },
+      {
+        "doc_id": "D7",
+        "page": 4,
+        "substring": "all activities are considered with a perspective of prevention of all types of accidents"
+      }
+    ],
+    "difficulty": "hard",
+    "rationale": "The question requires integrating multiple safety-related obligations from two documents and explaining how they collectively shape employee duties: culture, prevention, prohibition of shortcuts, and empowerment to challenge unsafe acts."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two documents set expectations for suppliers regarding worker treatment. One states, \"Never engage in or tolerate discriminatory behavior or harassment.\" Another says, \"All workers have equal opportunities for employment and promotion and are not discriminated against in the course of their employment\" and \"No worker is subject to any form of psychological, physical, sexual or verbal abuse, intimidation, or harassment.\" Identify both documents and explain how they extend anti-discrimination and anti-harassment standards from employees to suppliers.",
+    "expected_answer": "The first quote is from D1: Nestlé Code of Business Conduct (EN, 2025), which prohibits employees from engaging in or tolerating discriminatory behavior or harassment within Nestlé. The second and third quotes are from D4: Nestlé Responsible Sourcing Core Requirements, which require suppliers to ensure equal employment and promotion opportunities without discrimination and to protect workers from abuse, intimidation, and harassment. Together, they show that Nestlé’s anti-discrimination and anti-harassment standards apply internally to employees and externally to suppliers’ workforces.",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 17,
+        "substring": "Never engage in or tolerate discriminatory behavior or harassment."
+      },
+      {
+        "doc_id": "D4",
+        "page": 7,
+        "substring": "No worker is subject to any form of psychological, physical, sexual or verbal abuse, intimidation, or harassment."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Requires connecting internal conduct standards in the Code with external supplier requirements in the sourcing document, and explaining the consistent application of anti-discrimination and anti-harassment principles."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two documents describe Nestlé’s stance on bribery and improper payments. One says, \"We do not offer or promise to pay bribes, nor do we allow agents, intermediaries or other third parties to do so on our behalf.\" Another states, \"Nestlé takes care in its dealings with third parties and will never use them to pay bribes or engage in corrupt practices.\" Identify both documents and explain how they together clarify Nestlé’s expectations regarding third parties and bribery.",
+    "expected_answer": "The first quote is from D1: Nestlé Code of Business Conduct (EN, 2025), which explicitly forbids offering or promising bribes and prohibits agents, intermediaries, or other third parties from doing so on Nestlé’s behalf. The second quote is from D9: Guidance on Nestlé's Commitment against Bribery and Corruption (Feb 2015), which reinforces that Nestlé will never use third parties to pay bribes or engage in corrupt practices. Together, they make clear that Nestlé’s anti-bribery stance applies not only to employees but also to any third parties acting for or with Nestlé.",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 24,
+        "substring": "We do not offer or promise to pay bribes, nor do we allow agents, intermediaries or other third parties to do so on our behalf."
+      },
+      {
+        "doc_id": "D9",
+        "page": 2,
+        "substring": "Nestlé takes care in its dealings with third parties and will never use them to pay bribes or engage in corrupt practices."
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "The question asks to identify similar anti-bribery language in the Code and the bribery guidance and explain the consistent prohibition on using third parties for corrupt practices."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two Nestlé documents emphasize continuous improvement in environmental and human rights performance. One says, \"Suppliers identify and reduce their significant environmental impacts in a process of continuous improvement.\" Another states, \"We manage these risks by integrating controls into our policies and internal systems, acting on the findings, tracking our actions, and communicating with our stakeholders about how we address impacts.\" Identify both documents and explain how they describe continuous improvement from supplier and corporate perspectives.",
+    "expected_answer": "The first quote is from D11: Appendix to the Nestlé Supplier Code (Responsible Use of Agricultural Materials), which requires suppliers to identify and reduce significant environmental impacts as part of continuous improvement. The second quote is from D3: Nestlé Human Rights Policy (June 2023), which describes Nestlé’s own process of managing human rights risks by integrating controls, acting on findings, tracking actions, and communicating with stakeholders. Together, they show that continuous improvement is expected both in suppliers’ environmental practices and in Nestlé’s internal human rights risk management systems.",
+    "anchors": [
+      {
+        "doc_id": "D11",
+        "page": 3,
+        "substring": "Suppliers identify and reduce their significant environmental impacts in a process of continuous improvement"
+      },
+      {
+        "doc_id": "D3",
+        "page": 4,
+        "substring": "We manage these risks by integrating controls into our policies and internal systems, acting on the findings, tracking our actions, and communicating with our stakeholders about how we address impacts."
+      }
+    ],
+    "difficulty": "hard",
+    "rationale": "Requires linking supplier-focused continuous environmental improvement with Nestlé’s internal continuous improvement in human rights risk management, and explaining the complementary perspectives across two documents."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two documents describe Nestlé’s commitment to safe and high-quality products. One states, \"Understand and apply our safety and quality rules, policies and standards, even when no one is watching.\" Another says, \"Challenging ourselves to continuously improve our management systems to guarantee product quality and safety aiming for zero defects;\". Identify both documents and explain how they connect individual behavior with system-level commitments on product safety and quality.",
+    "expected_answer": "The first quote is from D1: Nestlé Code of Business Conduct (EN, 2025), which instructs employees to understand and apply safety and quality rules and standards consistently, even without supervision, emphasizing individual responsibility. The second quote is from D2: Corporate Business Principles, which commits Nestlé to continuously improve management systems to guarantee product quality and safety with a goal of zero defects, emphasizing system-level commitments. Together, they link personal adherence to rules with organizational system improvements to achieve safe, high-quality products.",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 13,
+        "substring": "Understand and apply our safety and quality rules, policies and standards, even when no one is watching."
+      },
+      {
+        "doc_id": "D2",
+        "page": 5,
+        "substring": "Challenging ourselves to continuously improve our management systems to guarantee product quality and safety aiming for zero defects;"
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Requires connecting employee-level obligations in the Code with corporate-level system improvement commitments in the Corporate Business Principles, both focused on safety and quality."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two Nestlé documents link environmental responsibility to supplier expectations. One says, \"and demonstrate continual improvement of their environmental performance;\" referring to suppliers. Another states, \"All information related to the products and services supplied to Nestlé, including but not limited to, greenhouse gas emissions, packaging recyclability, regenerative agriculture practices and sustainability commitments is disclosed to Nestlé.\" Identify both documents and explain how they jointly define environmental expectations for suppliers.",
+    "expected_answer": "The first quote is from D8: The Nestlé Policy on Environmental Sustainability, which expects suppliers to demonstrate continual improvement in their environmental performance. The second quote is from D4: Nestlé Responsible Sourcing Core Requirements, which requires suppliers to disclose detailed environmental and sustainability information such as greenhouse gas emissions, packaging recyclability, regenerative agriculture practices, and sustainability commitments. Together, they define that suppliers must both improve their environmental performance over time and provide transparency about that performance and related practices.",
+    "anchors": [
+      {
+        "doc_id": "D8",
+        "page": 3,
+        "substring": "and demonstrate continual improvement of their environmental performance;"
+      },
+      {
+        "doc_id": "D4",
+        "page": 7,
+        "substring": "All information related to the products and services supplied to Nestlé, including but not limited to, greenhouse gas emissions, packaging recyclability, regenerative agriculture practices and sustainability commitments is disclosed to Nestlé."
+      }
+    ],
+    "difficulty": "hard",
+    "rationale": "Requires identifying supplier-related environmental obligations in two documents and explaining how improvement and transparency expectations work together in Nestlé’s supplier governance."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two documents describe Nestlé’s approach to training and education for employees. One states, \"Complete any applicable mandatory training.\" Another says, \"environmental awareness training and education for our employees, alongside effective communication with employees\". Identify both documents and explain how they show that mandatory training obligations can include environmental awareness.",
+    "expected_answer": "The first quote is from D1: Nestlé Code of Business Conduct (EN, 2025), which requires employees to complete any applicable mandatory training as part of their responsibilities under the Code. The second quote is from D8: The Nestlé Policy on Environmental Sustainability, which commits Nestlé to provide environmental awareness training and education for employees, along with effective communication. Together, they indicate that mandatory training under the Code can encompass specific areas such as environmental awareness, reflecting broader corporate commitments.",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 8,
+        "substring": "Complete any applicable mandatory training."
+      },
+      {
+        "doc_id": "D8",
+        "page": 3,
+        "substring": "environmental awareness training and education for our employees, alongside effective communication with employees"
+      }
+    ],
+    "difficulty": "easy",
+    "rationale": "Requires linking a general mandatory training obligation in the Code with a specific commitment to environmental awareness training in the sustainability policy."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two Nestlé documents emphasize creating shared value and sustainable rural development. One states, \"Nestlé’s business model is based on the creation of shared value for the company and the society.\" Another says, \"Farming, forestry, fishing and aquaculture activities contribute to sustainable rural development.\" Identify both documents and explain how they connect Nestlé’s shared value business model with expectations for rural development in the supply chain.",
+    "expected_answer": "The first quote is from D7: Nestlé Policy on Safety and Health at Work (Aug 2010), which describes Nestlé’s business model as based on creating shared value for the company and society, in the context of safety and health responsibilities toward communities and stakeholders. The second quote is from D11: Appendix to the Nestlé Supplier Code (Responsible Use of Agricultural Materials), which expects farming, forestry, fishing, and aquaculture activities to contribute to sustainable rural development. Together, they connect Nestlé’s shared value model with concrete expectations that upstream agricultural and related activities in the supply chain support sustainable rural communities.",
+    "anchors": [
+      {
+        "doc_id": "D7",
+        "page": 6,
+        "substring": "Nestlé’s business model is based on the creation of shared value for the company and the society."
+      },
+      {
+        "doc_id": "D11",
+        "page": 4,
+        "substring": "Farming, forestry, fishing and aquaculture activities contribute to sustainable rural development."
+      }
+    ],
+    "difficulty": "medium",
+    "rationale": "Requires relating a high-level shared value statement in the safety policy to specific rural development expectations in the supplier appendix, showing how the business model translates into supply-chain requirements."
+  },
+  {
+    "category": "cross_doc_disambiguation",
+    "question": "Two documents describe Nestlé’s efforts to support breastfeeding and responsible infant nutrition marketing. One says, \"We take great care in marketing products designed for infants and children in accordance with our internal guidelines and local laws and regulations\". Another states, \"We are committed to supporting breastfeeding as the ideal nutrition for babies;\" and \"Our infant food marketing is conducted in accordance with the World Health Organization (WHO) International Code of Marketing of Breast-milk Substitutes\". Identify both documents and explain how they jointly define Nestlé’s obligations in infant and child nutrition marketing.",
+    "expected_answer": "The first quote is from D1: Nestlé Code of Business Conduct (EN, 2025), which requires that marketing of products for infants and children follow Nestlé’s internal guidelines and local laws and regulations, emphasizing compliance and care in marketing practices. The second and third quotes are from D2: Corporate Business Principles, which commit Nestlé to support breastfeeding as the ideal nutrition for babies and to conduct infant food marketing in accordance with the WHO International Code of Marketing of Breast-milk Substitutes. Together, they show that Nestlé’s obligations include both adherence to international standards favoring breastfeeding and careful, law- and guideline-compliant marketing of infant and child products.",
+    "anchors": [
+      {
+        "doc_id": "D1",
+        "page": 14,
+        "substring": "We take great care in marketing products designed for infants and children in accordance with our internal guidelines and local laws and regulations"
+      },
+      {
+        "doc_id": "D2",
+        "page": 5,
+        "substring": "Our infant food marketing is conducted in accordance with the World Health Organization (WHO) International Code of Marketing of Breast-milk Substitutes"
+      }
+    ],
+    "difficulty": "hard",
+    "rationale": "Requires integrating Code obligations on infant and child product marketing with Corporate Business Principles commitments on breastfeeding and WHO Code compliance, and explaining the combined obligations."
+  },
+  {
+    "category": "unanswerable",
+    "question": "According to Nestlé’s Code of Business Conduct, what is the maximum number of business days allowed between an employee observing a potential breach and formally reporting it through the Speak Up system?",
+    "expected_answer": "Not answerable from the corpus. The Code requires employees to speak up but does not specify a maximum number of business days for reporting.",
+    "absence_keywords": [
+      "maximum number of business days",
+      "report within 5 business days",
+      "timeline for Speak Up reporting",
+      "deadline to report a breach"
+    ],
+    "difficulty": "medium",
+    "rationale": "The corpus states that employees must speak up about suspected breaches, but it does not define any specific reporting timeframe in business days."
+  },
+  {
+    "category": "unanswerable",
+    "question": "Under Nestlé’s Corporate Business Principles, how many times per year must the Sustainability Committee formally review progress on salient human rights issues?",
+    "expected_answer": "Not answerable from the corpus. The documents mention that the Sustainability Committee monitors progress but do not state a required annual review frequency.",
+    "absence_keywords": [
+      "quarterly review by the Sustainability Committee",
+      "twice per year review of salient issues",
+      "annual schedule of the Sustainability Committee",
+      "review frequency on salient human rights issues"
+    ],
+    "difficulty": "hard",
+    "rationale": "The Human Rights Policy notes that the Sustainability Committee monitors progress, goals, and targets, but no specific number of reviews per year is provided."
+  },
+  {
+    "category": "unanswerable",
+    "question": "In Nestlé’s Human Rights Policy, what is the exact minimum duration in months for supplier human rights due diligence cycles that the company requires?",
+    "expected_answer": "Not answerable from the corpus. The Human Rights Policy requires adequate due diligence systems but does not define a minimum cycle duration in months.",
+    "absence_keywords": [
+      "12-month human rights due diligence cycle",
+      "minimum duration of due diligence cycles",
+      "due diligence cycle length in months",
+      "standard supplier assessment cycle"
+    ],
+    "difficulty": "hard",
+    "rationale": "The policy discusses due diligence systems and regular verification of supplier compliance but omits any explicit timeframe for cycle length."
+  },
+  {
+    "category": "unanswerable",
+    "question": "According to the Nestlé Responsible Sourcing Core Requirements, what is the minimum percentage of a Direct Supplier’s materials that must be traceable to Origins by 2025?",
+    "expected_answer": "Not answerable from the corpus. The Responsible Sourcing Core Requirements mandate traceability systems but do not set a specific percentage target by 2025.",
+    "absence_keywords": [
+      "traceable to Origins by 2025",
+      "minimum 80% traceability requirement",
+      "percentage of materials traceable to farm",
+      "2025 traceability target"
+    ],
+    "difficulty": "hard",
+    "rationale": "The text requires Direct Suppliers to have traceability systems enabling risk assessment, yet it does not quantify the required share of traceable materials or a 2025 target."
+  },
+  {
+    "category": "unanswerable",
+    "question": "Under Nestlé’s Employee Relations Policy, what is the prescribed maximum response time in days for local management to address a grievance raised by trade union representatives at site level?",
+    "expected_answer": "Not answerable from the corpus. The Employee Relations Policy describes handling issues at site and national level but does not specify a maximum response time in days.",
+    "absence_keywords": [
+      "respond within 10 days to grievances",
+      "maximum response time for trade union grievances",
+      "site-level grievance resolution deadline",
+      "timeframe to address union concerns"
+    ],
+    "difficulty": "medium",
+    "rationale": "The policy explains escalation of issues and the importance of dialogue but does not define exact timelines for management responses."
+  },
+  {
+    "category": "unanswerable",
+    "question": "In the Nestlé Human Resources Policy, what is the minimum number of hours of formal training per year that managers must provide to each employee to support personal growth and development?",
+    "expected_answer": "Not answerable from the corpus. The HR Policy emphasizes coaching and development but does not mandate a minimum annual training hours figure.",
+    "absence_keywords": [
+      "minimum 40 hours of training per year",
+      "annual training hours requirement",
+      "training quota per employee",
+      "mandatory learning hours"
+    ],
+    "difficulty": "medium",
+    "rationale": "The document discusses encouraging skill upgrades and leadership programmes but does not quantify training time requirements."
+  },
+  {
+    "category": "unanswerable",
+    "question": "According to Nestlé’s Policy on Safety and Health at Work, what is the target percentage reduction in lost-time accidents the company aims to achieve over a five-year period?",
+    "expected_answer": "Not answerable from the corpus. The Safety and Health Policy aims to be at the forefront of accident prevention but does not specify a percentage reduction target for lost-time accidents.",
+    "absence_keywords": [
+      "50% reduction in lost-time accidents",
+      "five-year accident reduction target",
+      "percentage decrease in lost-time injuries",
+      "numerical safety performance target"
+    ],
+    "difficulty": "hard",
+    "rationale": "The policy focuses on prevention, continuous improvement, and ambitious goals, yet no numeric accident reduction target is mentioned."
+  },
+  {
+    "category": "unanswerable",
+    "question": "Under Nestlé’s Policy on Environmental Sustainability, what is the exact year by which all factories must achieve zero waste to landfill?",
+    "expected_answer": "Not answerable from the corpus. The Environmental Sustainability Policy refers to a focus on zero waste but does not provide a specific year for achieving zero waste to landfill.",
+    "absence_keywords": [
+      "zero waste to landfill by 2030",
+      "deadline for zero landfill waste",
+      "target year for zero waste",
+      "factory zero waste milestone"
+    ],
+    "difficulty": "hard",
+    "rationale": "The policy highlights zero waste as a focus area but does not set a dated commitment for full implementation across factories."
+  },
+  {
+    "category": "unanswerable",
+    "question": "In Nestlé’s Guidance on Commitment against Bribery and Corruption, what is the maximum duration in days that hospitality offered to government officials may cover for a single event?",
+    "expected_answer": "Not answerable from the corpus. The guidance allows reasonable meals and accommodation but does not specify a maximum number of days for hospitality per event.",
+    "absence_keywords": [
+      "hospitality limited to two days",
+      "maximum duration of hospitality",
+      "overnight stay limit for officials",
+      "number of days of hotel accommodation"
+    ],
+    "difficulty": "medium",
+    "rationale": "The document defines that hospitality must be reasonable and tied to legitimate events, but it does not set a numeric limit on duration."
+  },
+  {
+    "category": "unanswerable",
+    "question": "According to the Nestlé Food Safety and Quality Policy, what is the specified maximum allowable defect rate, expressed in parts per million, for products at the point of consumption?",
+    "expected_answer": "Not answerable from the corpus. The Quality Policy refers to aiming for zero defects but does not define a numerical defect rate in parts per million.",
+    "absence_keywords": [
+      "defect rate of 10 ppm",
+      "maximum allowable defects per million units",
+      "ppm quality threshold",
+      "numerical defect tolerance"
+    ],
+    "difficulty": "hard",
+    "rationale": "The corpus mentions aiming for zero defects and guaranteeing quality but does not quantify defect rates in ppm or any other metric."
+  },
+  {
+    "category": "unanswerable",
+    "question": "Under the Appendix to the Nestlé Supplier Code on Responsible Use of Agricultural Materials, what is the minimum interval in years at which High Conservation Value (HCV) management plans must be formally reviewed?",
+    "expected_answer": "Not answerable from the corpus. The appendix requires HCV areas to have management plans but does not specify how often those plans must be reviewed.",
+    "absence_keywords": [
+      "HCV plans reviewed every 3 years",
+      "review interval for HCV management plans",
+      "biennial HCV plan review",
+      "frequency of conservation plan updates"
+    ],
+    "difficulty": "hard",
+    "rationale": "The text describes the existence and objectives of HCV management plans but omits any explicit review frequency."
+  },
+  {
+    "category": "unanswerable",
+    "question": "In the Nestlé Responsible Sourcing Core Requirements, what is the maximum number of days Direct Suppliers are given to respond to Nestlé’s first demand for a detailed remediation progress report?",
+    "expected_answer": "Not answerable from the corpus. The Requirements state that suppliers must send a detailed report upon Nestlé’s first demand but do not define a response deadline in days.",
+    "absence_keywords": [
+      "respond within 30 days to Nestlé’s demand",
+      "supplier report submission deadline",
+      "maximum response time for remediation report",
+      "timeline for sending detailed information"
+    ],
+    "difficulty": "medium",
+    "rationale": "The document mandates reporting on achievements when requested but does not specify a time-bound requirement."
+  },
+  {
+    "category": "unanswerable",
+    "question": "According to Nestlé’s Employee Relations Policy, what is the minimum number of formal joint management–union meetings per year required at each factory to support collective dialogue?",
+    "expected_answer": "Not answerable from the corpus. The Employee Relations Policy promotes collective dialogue and negotiations but does not mandate a minimum number of joint meetings per factory per year.",
+    "absence_keywords": [
+      "at least four joint meetings per year",
+      "minimum number of management-union meetings",
+      "annual meeting quota with unions",
+      "factory-level joint dialogue frequency"
+    ],
+    "difficulty": "medium",
+    "rationale": "The policy emphasizes dialogue and negotiations with unions but does not quantify how many formal meetings must occur annually."
+  },
+  {
+    "category": "unanswerable",
+    "question": "In the Nestlé Human Resources Policy, what is the maximum number of consecutive years an employee may remain in the same position before a mandatory career development review is triggered?",
+    "expected_answer": "Not answerable from the corpus. The HR Policy discusses career moves and regular feedback but does not set a maximum tenure in a role before a mandatory review.",
+    "absence_keywords": [
+      "after five consecutive years in the same position",
+      "mandatory career review threshold",
+      "maximum tenure in role before review",
+      "time limit in position for development review"
+    ],
+    "difficulty": "hard",
+    "rationale": "The corpus mentions performance feedback and attractive career moves but does not prescribe a tenure-based trigger for formal career reviews."
+  },
+  {
+    "category": "unanswerable",
+    "question": "Under Nestlé’s Policy on Safety and Health at Work, what is the minimum number of hours of safety training per year that contractors working on Nestlé sites must complete?",
+    "expected_answer": "Not answerable from the corpus. The Safety and Health Policy requires that contractors receive sufficient information and training but does not specify a minimum annual training hours requirement.",
+    "absence_keywords": [
+      "minimum 8 hours of safety training per year",
+      "annual safety training requirement for contractors",
+      "training hours threshold on Nestlé sites",
+      "contractor safety training quota"
+    ],
+    "difficulty": "medium",
+    "rationale": "The policy obliges Nestlé to ensure contractors are properly equipped and trained, yet it does not quantify training time."
+  },
+  {
+    "category": "unanswerable",
+    "question": "According to Nestlé’s Policy on Environmental Sustainability, what is the exact percentage of renewable energy use that manufacturing sites must reach before a new facility can be certified as meeting Nestlé’s environmental design standards?",
+    "expected_answer": "Not answerable from the corpus. The Environmental Sustainability Policy aims to utilise sustainably managed renewable energy but does not define a specific percentage threshold for certification of new facilities.",
+    "absence_keywords": [
+      "minimum 60% renewable energy use",
+      "renewable energy percentage for facility certification",
+      "threshold for environmental design standards",
+      "required share of renewable energy in manufacturing"
+    ],
+    "difficulty": "hard",
+    "rationale": "The text commits to using renewable energy and incorporating sustainability objectives in facilities, but it does not set a numeric renewable energy percentage requirement."
+  }
+]

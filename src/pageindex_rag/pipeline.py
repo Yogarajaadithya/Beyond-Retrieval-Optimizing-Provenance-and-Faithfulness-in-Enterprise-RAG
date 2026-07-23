@@ -86,7 +86,7 @@ class PageIndexPipeline:
         # docs_root=data/document2 so it never loads corpus-1 trees/PDFs. Defaults
         # to corpus 1's locations.
         self._tree_dir = Path(tree_dir) if tree_dir else TREE_OUTPUT_DIR
-        self._docs_root = Path(docs_root) if docs_root else Path("data/documents")
+        self._docs_root = Path(docs_root) if docs_root else Path("data/document1")
 
         builder = TreeBuilder(output_dir=self._tree_dir)
 

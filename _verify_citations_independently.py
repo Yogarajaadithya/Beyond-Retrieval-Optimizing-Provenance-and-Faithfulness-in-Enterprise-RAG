@@ -15,6 +15,7 @@ Output feeds Stage 3 (build_review_queues.py) which builds the BLIND human
 review queue -- the human never sees the original system grade, only the
 claim and the independently-located best excerpt.
 """
+import argparse
 import json
 import os
 from collections import Counter
@@ -23,12 +24,15 @@ from pathlib import Path
 from dotenv import load_dotenv
 from openai import AzureOpenAI
 
+from src.evaluation.experiment_manager import CORPUS_CFG
 from src.normal_rag.pipeline import NormalRAGPipeline
 
 load_dotenv()
 
+# Defaults = corpus 1 (unchanged). main() overrides for --corpus corpus2.
 KEY_IN = Path("data/test_set/_human_annotation_answer_key.json")
 OUT = Path("data/test_set/_citation_verification_results.json")
+BM25_CHUNKS = None  # None -> NormalRAGPipeline default (corpus 1)
 
 TOP_K = 8
 ENSEMBLE_RUNS = 3
@@ -110,6 +114,18 @@ def majority(verdicts):
 
 
 def main():
+    global KEY_IN, OUT, BM25_CHUNKS
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--corpus", choices=["corpus1", "corpus2"], default="corpus1")
+    args = ap.parse_args()
+    if args.corpus == "corpus2":
+        cfg = CORPUS_CFG["corpus2"]
+        os.environ["QDRANT_COLLECTION"] = cfg["collection"]  # independent retrieval over corpus-2 store
+        KEY_IN = Path("data/test_set/_human_annotation_answer_key_corpus2.json")
+        OUT = Path("data/test_set/_citation_verification_results_corpus2.json")
+        BM25_CHUNKS = cfg["bm25"]
+    print(f"corpus={args.corpus}  key={KEY_IN.name}  out={OUT.name}")
+
     answer_key = json.loads(KEY_IN.read_text(encoding="utf-8"))
     claims = flatten_claims(answer_key)
     print(f"Flattened {len(claims)} claims from {len(answer_key)} answers")
@@ -117,11 +133,12 @@ def main():
     llm = AzureOpenAI(api_key=os.getenv("AZURE_OPENAI_API_KEY"),
                        api_version=os.getenv("AZURE_OPENAI_API_VERSION"),
                        azure_endpoint=os.getenv("AZURE_OPENAI_API_BASE"),
-                       timeout=90.0, max_retries=2)
+                       timeout=90.0, max_retries=6)
     dep = os.getenv("AZURE_OPENAI_DEPLOYMENT_NAME", "gpt-5.4")
 
     pipe = NormalRAGPipeline(use_dense=True, use_bm25=True, use_fusion=True,
-                              use_reranker=True, candidate_k=20, final_top_k=TOP_K, rrf_k=60)
+                              use_reranker=True, candidate_k=20, final_top_k=TOP_K, rrf_k=60,
+                              bm25_chunks_path=BM25_CHUNKS)
 
     results = []
     disagree_count = 0

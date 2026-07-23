@@ -55,6 +55,22 @@ REQ_TIMEOUT = 90.0
 QUESTION_TIMEOUT = 180  # per-question wall-clock cap (seconds); protects against hung API calls
 LIVE_CHUNK_STRATEGY = "hierarchical"   # the strategy the live Qdrant collection was built with
 
+# Per-corpus store/pipeline routing (mirrors api/routes/query.py CORPUS_CONFIG).
+# corpus1 values equal the historical hardcoded defaults, so an unspecified
+# --corpus (default corpus1) reproduces prior corpus-1 ablation behaviour exactly.
+CORPUS_CFG = {
+    "corpus1": {"collection": "faculty_handbook", "database": "thesis-mdv2",
+                "tree_dir": "data/pageindex", "docs_root": "data/document1",
+                "bm25": "data/processed/chunks_corpus1.json", "metadata_boost": False},
+    "corpus2": {"collection": "nestle_corpus2", "database": "corpus2",
+                "tree_dir": "data/pageindex_corpus2", "docs_root": "data/document2",
+                "bm25": "data/processed/chunks_corpus2.json", "metadata_boost": True},
+}
+# output filenames — main() overrides these per corpus so corpus-2 runs never
+# clobber corpus-1's ablation_results.json / comparison_table.csv.
+OUT_JSON = "ablation_results.json"
+OUT_CSV = "comparison_table.csv"
+
 # Azure GPT pricing (same hardcoded rates as api/routes/query.py)
 PRICE_PROMPT = 0.005 / 1000
 PRICE_COMPLETION = 0.015 / 1000
@@ -205,6 +221,7 @@ class ExperimentRunner:
                 candidate_k=nr.get("candidate_k", 10),
                 final_top_k=nr.get("final_top_k", 5),
                 rrf_k=nr.get("rrf_k", 60),
+                bm25_chunks_path=nr.get("bm25_chunks_path"),
             )
         elif self.mode == "graph":
             from src.graph_rag.graph_retriever import GraphRetriever
@@ -216,12 +233,15 @@ class ExperimentRunner:
                 use_chunk_direct=gr.get("use_chunk_direct", True),
                 use_chunk_ppr=gr.get("use_chunk_ppr", True),
                 ppr_seed_count=gr.get("ppr_seed_count", 5),
+                metadata_boost=gr.get("metadata_boost", False),
             )
             self._closers.append(self.pipe.close)
         elif self.mode == "pageindex":
             from src.pageindex_rag.pipeline import PageIndexPipeline
             pi = config.get("pageindex", {})
-            self.pipe = PageIndexPipeline(max_depth=pi.get("max_depth", None))
+            self.pipe = PageIndexPipeline(max_depth=pi.get("max_depth", None),
+                                          tree_dir=pi.get("tree_dir"),
+                                          docs_root=pi.get("docs_root"))
             self.top_k = pi.get("top_k", 5)
         elif self.mode == "full_context":
             self.fc_ctx = self._load_full_context(config.get("full_context", {}))
@@ -419,20 +439,20 @@ def aggregate(per_q):
 
 def write_outputs(results):
     RESULTS_DIR.mkdir(exist_ok=True)
-    (RESULTS_DIR / "ablation_results.json").write_text(
+    (RESULTS_DIR / OUT_JSON).write_text(
         json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
     # comparison_table.csv — one row per experiment
     cols = ["experiment_id", "mode", "status", "n", "accuracy", "correct", "partial", "incorrect",
             "abstention_rate", "green_rate", "red_rate", "retrieval_hit_at_5", "retrieval_mrr",
             "avg_latency_s", "max_latency_s", "avg_prompt_tokens", "est_cost_usd"]
-    with (RESULTS_DIR / "comparison_table.csv").open("w", newline="", encoding="utf-8") as f:
+    with (RESULTS_DIR / OUT_CSV).open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(cols)
         for r in results:
             m = r.get("metrics", {})
             w.writerow([r["experiment_id"], r["mode"], r["status"]] +
                        [m.get(k, "") for k in cols[3:]])
-    print(f"\nWrote {RESULTS_DIR/'ablation_results.json'} + {RESULTS_DIR/'comparison_table.csv'}")
+    print(f"\nWrote {RESULTS_DIR/OUT_JSON} + {RESULTS_DIR/OUT_CSV}")
 
 
 def print_table(results):
@@ -451,21 +471,59 @@ def print_table(results):
     print("=" * 96)
 
 
+def _inject_corpus(config, corpus):
+    """Inject per-corpus store/pipeline params into a loaded config (in place).
+    corpus1 injects the historical defaults, so behaviour is unchanged there."""
+    cfg = CORPUS_CFG[corpus]
+    mode = config.get("mode")
+    if mode == "normal":
+        config.setdefault("normal_rag", {})["bm25_chunks_path"] = cfg["bm25"]
+    elif mode == "graph":
+        config.setdefault("graph_rag", {})["metadata_boost"] = cfg["metadata_boost"]
+    elif mode == "pageindex":
+        pi = config.setdefault("pageindex", {})
+        pi["tree_dir"] = cfg["tree_dir"]
+        pi["docs_root"] = cfg["docs_root"]
+    # full_context reads Neo4j via NEO4J_DATABASE env (set below) — no config inject needed
+    return config
+
+
 def main():
+    global TEST, OUT_JSON, OUT_CSV
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", help="path to a single experiment YAML")
     ap.add_argument("--all", action="store_true", help="run every config in config/experiments/")
     ap.add_argument("--limit", type=int, default=None, help="run only the first N questions (smoke)")
+    ap.add_argument("--corpus", choices=["corpus1", "corpus2"], default="corpus1",
+                    help="which corpus's stores to target (default corpus1 = historical behaviour)")
+    ap.add_argument("--test", default=None, help="override test-set JSON path")
+    ap.add_argument("--out", default=None, help="output basename stem (writes <stem>.json + <stem>.csv)")
     args = ap.parse_args()
 
     if not args.config and not args.all:
         ap.error("pass --config <path> or --all")
 
+    # Corpus routing: env vars drive Qdrant collection + Neo4j database (read at
+    # pipeline construction); test-set + output paths chosen per corpus.
+    cfg = CORPUS_CFG[args.corpus]
+    os.environ["QDRANT_COLLECTION"] = cfg["collection"]
+    os.environ["NEO4J_DATABASE"] = cfg["database"]
+    if args.test:
+        TEST = Path(args.test)
+    elif args.corpus == "corpus2":
+        TEST = Path("data/test_set/test_questions_corpus2_v2.json")
+    if args.out:
+        OUT_JSON, OUT_CSV = f"{args.out}.json", f"{args.out}.csv"
+    elif args.corpus == "corpus2":
+        OUT_JSON, OUT_CSV = "ablation_results_corpus2.json", "comparison_table_corpus2.csv"
+    print(f"CORPUS={args.corpus}  collection={cfg['collection']}  db={cfg['database']}  "
+          f"test={TEST.name}  out={OUT_JSON}")
+
     questions = json.loads(TEST.read_text(encoding="utf-8"))["questions"]
     llm = AzureOpenAI(api_key=os.getenv("AZURE_OPENAI_API_KEY"),
                       api_version=os.getenv("AZURE_OPENAI_API_VERSION"),
                       azure_endpoint=os.getenv("AZURE_OPENAI_API_BASE"),
-                      timeout=REQ_TIMEOUT, max_retries=2)
+                      timeout=REQ_TIMEOUT, max_retries=6)
     dep = os.getenv("AZURE_OPENAI_DEPLOYMENT_NAME", "gpt-5.4")
 
     if args.all:
@@ -473,14 +531,12 @@ def main():
     else:
         config_paths = [Path(args.config)]
 
-    # Load any previously-written results so --config single runs merge rather than overwrite.
-    results_path = RESULTS_DIR / "ablation_results.json"
-    existing_ids = set()
+    # Load any previously-written results so single runs merge rather than overwrite.
+    results_path = RESULTS_DIR / OUT_JSON
     if results_path.exists():
         try:
             existing = json.loads(results_path.read_text(encoding="utf-8"))
             results = existing if isinstance(existing, list) else []
-            existing_ids = {r.get("experiment_id") for r in results}
         except Exception:
             results = []
     else:
@@ -491,6 +547,7 @@ def main():
         if "experiment" not in config or "mode" not in config:
             print(f"  skip {p.name}: not an experiment config")
             continue
+        _inject_corpus(config, args.corpus)
         eid = config.get("experiment", {}).get("id", p.stem)
         # Remove stale entry for this experiment so we replace it cleanly.
         results = [r for r in results if r.get("experiment_id") != eid]

@@ -11,6 +11,7 @@ Saves to data/test_set/_routing_eval_v2_results.json (crash-resume).
 NO routing priors — the numbers decide.
 """
 
+import argparse
 import json, os, re, time, traceback
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -24,6 +25,10 @@ from src.validation.citation_validator import validate_citations
 
 load_dotenv()
 TEST = Path("data/test_set/test_questions_v2.json")
+# Default OUT unchanged (preserves old behaviour if run bare). Pass --out to
+# target a new file — REQUIRED when re-running on a different model, since this
+# OUT path holds the original gpt-5.4 headline numbers and the script's resume
+# logic would otherwise silently skip everything already present in it.
 OUT  = Path("data/test_set/_routing_eval_v2_results.json")
 REQ_TIMEOUT = 90.0
 PRICE_P, PRICE_C = 0.005/1000, 0.015/1000
@@ -105,11 +110,19 @@ def ctx_pi(s):     return "\n---\n".join(f"[Source {i}]\nDocument: {x.doc_name}\
 
 
 def main():
+    global OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=None, help="override output path (required for a non-gpt-5.4 re-run)")
+    args = ap.parse_args()
+    if args.out:
+        OUT = Path(args.out)
+
     questions = json.loads(TEST.read_text(encoding="utf-8"))["questions"]
     print(f"Loaded {len(questions)} v2 questions")
     llm = AzureOpenAI(api_key=os.getenv("AZURE_OPENAI_API_KEY"), api_version=os.getenv("AZURE_OPENAI_API_VERSION"),
-                      azure_endpoint=os.getenv("AZURE_OPENAI_API_BASE"), timeout=REQ_TIMEOUT, max_retries=2)
+                      azure_endpoint=os.getenv("AZURE_OPENAI_API_BASE"), timeout=REQ_TIMEOUT, max_retries=6)
     dep = os.getenv("AZURE_OPENAI_DEPLOYMENT_NAME","gpt-5.4")
+    print(f"deployment={dep}  test={TEST.name}  out={OUT}")
     print("Init pipelines..."); npipe=NormalRAGPipeline(); gpipe=GraphRAGPipeline(top_k=5); ppipe=PageIndexPipeline(); print("Ready.")
 
     results = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []

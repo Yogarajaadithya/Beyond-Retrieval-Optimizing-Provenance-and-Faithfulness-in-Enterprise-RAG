@@ -14,16 +14,20 @@ Outputs:
   - results/significance_tests.json   (full numeric results)
   - results/significance_tests_summary.md (human-readable tables)
 """
+import argparse
 import json
 from pathlib import Path
 
 import numpy as np
 from scipy import stats
 
+# Defaults = corpus 1 (unchanged). main() overrides these per --corpus.
 ABLATION = Path("results/ablation_results.json")
 ROUTING_V2 = Path("data/test_set/_routing_eval_v2_results.json")
 OUT_JSON = Path("results/significance_tests.json")
 OUT_MD = Path("results/significance_tests_summary.md")
+CROSS_FMT = "flat"  # "flat" = corpus-1 routing file (paradigm-tagged rows);
+                    # "bymode" = corpus-2 eval file (per_question keyed by mode)
 
 N_BOOT = 10000
 SEED = 42
@@ -138,6 +142,10 @@ def load_ablation_per_question():
 
 def load_v2_by_paradigm():
     data = json.loads(ROUTING_V2.read_text(encoding="utf-8"))
+    if CROSS_FMT == "bymode":
+        # corpus-2 eval file: {"per_question": {"Normal": [...], "Graph": [...], "PageIndex": [...]}}
+        return {mode: rows for mode, rows in data["per_question"].items()}
+    # corpus-1 routing file: flat list of rows, each tagged with a "paradigm"
     by_paradigm = {}
     for r in data:
         by_paradigm.setdefault(r["paradigm"], []).append(r)
@@ -164,6 +172,18 @@ def fmt_wilcoxon(w):
 
 
 def main():
+    global ABLATION, ROUTING_V2, OUT_JSON, OUT_MD, CROSS_FMT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--corpus", choices=["corpus1", "corpus2"], default="corpus1")
+    args = ap.parse_args()
+    if args.corpus == "corpus2":
+        ABLATION = Path("results/ablation_results_corpus2.json")
+        ROUTING_V2 = Path("results/corpus2_v2_eval_gpt51.json")
+        OUT_JSON = Path("results/significance_tests_corpus2.json")
+        OUT_MD = Path("results/significance_tests_corpus2_summary.md")
+        CROSS_FMT = "bymode"
+    print(f"corpus={args.corpus}  ablation={ABLATION.name}  cross={ROUTING_V2.name}  out={OUT_JSON.name}")
+
     by_exp = load_ablation_per_question()
     by_paradigm = load_v2_by_paradigm()
 

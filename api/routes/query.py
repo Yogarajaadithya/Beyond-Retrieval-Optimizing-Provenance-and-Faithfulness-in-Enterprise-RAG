@@ -475,7 +475,7 @@ def query_stream(request: QueryRequest):
         try:
             # ── Graph mode: pipeline runs end-to-end; emit answer as one chunk ──
             if mode == "graph":
-                answer, sources = _run_graph(question, request.top_k, tracker)
+                answer, sources = _run_graph(question, request.top_k, tracker, request.corpus)
                 yield _sse("sources", {"sources": [s.model_dump() for s in sources]})
                 if answer:
                     yield _sse("token", {"token": answer})

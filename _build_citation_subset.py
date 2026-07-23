@@ -17,10 +17,12 @@ agreement.py) still joins by claim_id, so no downstream change is needed.
 Backs up the full 881-item queue, then writes the subset to the same path so
 `_annotate.py --queue citations` picks it up unchanged.
 """
+import argparse
 import json
 import random
 from pathlib import Path
 
+# Defaults = corpus 1 (unchanged). --corpus corpus2 repoints these.
 VERIF = Path("data/test_set/_citation_verification_results.json")
 QUEUE = Path("data/test_set/_review_queue_citations.json")
 BACKUP = Path("data/test_set/_review_queue_citations.full881.json")
@@ -31,6 +33,14 @@ TARGET_GREEN = 30    # of ~746
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--corpus", choices=["corpus1", "corpus2"], default="corpus1")
+    if ap.parse_args().corpus == "corpus2":
+        global VERIF, QUEUE, BACKUP
+        VERIF = Path("data/test_set/_citation_verification_results_corpus2.json")
+        QUEUE = Path("data/test_set/_review_queue_citations_corpus2.json")
+        BACKUP = Path("data/test_set/_review_queue_citations_corpus2.full.json")
+
     verif = {v["claim_id"]: v for v in json.loads(VERIF.read_text(encoding="utf-8"))
              if not v.get("error")}
     full_queue = json.loads(QUEUE.read_text(encoding="utf-8"))

@@ -11,6 +11,7 @@ Run any time after you've graded at least a few items -- it only reports on
 whatever's been graded so far, so you can check progress without finishing
 the whole queue first.
 """
+import argparse
 import json
 from collections import Counter
 from itertools import combinations
@@ -18,11 +19,22 @@ from pathlib import Path
 
 from sklearn.metrics import cohen_kappa_score, precision_recall_fscore_support, confusion_matrix
 
+# Defaults = corpus 1 (unchanged). --corpus corpus2 repoints these.
 ANSWER_KEY = Path("data/test_set/_human_annotation_answer_key.json")
 VERIFICATION = Path("data/test_set/_citation_verification_results.json")
 HUMAN_CORRECTNESS = Path("data/test_set/human_annotations_correctness.json")
 HUMAN_CITATIONS = Path("data/test_set/human_annotations_citations.json")
 OUT = Path("results/human_annotation_agreement.json")
+
+
+def _set_corpus(corpus):
+    global ANSWER_KEY, VERIFICATION, HUMAN_CORRECTNESS, HUMAN_CITATIONS, OUT
+    if corpus == "corpus2":
+        ANSWER_KEY = Path("data/test_set/_human_annotation_answer_key_corpus2.json")
+        VERIFICATION = Path("data/test_set/_citation_verification_results_corpus2.json")
+        HUMAN_CORRECTNESS = Path("data/test_set/human_annotations_correctness_corpus2.json")
+        HUMAN_CITATIONS = Path("data/test_set/human_annotations_citations_corpus2.json")
+        OUT = Path("results/human_annotation_agreement_corpus2.json")
 
 CORRECTNESS_LABELS = ["CORRECT", "PARTIAL", "INCORRECT"]
 CITATION_LABELS = ["GREEN", "YELLOW", "RED"]
@@ -134,6 +146,9 @@ def print_report(report):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--corpus", choices=["corpus1", "corpus2"], default="corpus1")
+    _set_corpus(ap.parse_args().corpus)
     report = {"correctness": correctness_section(), "citations": citations_section()}
     if not any(report[k]["n_graded_by_annotator"] for k in report):
         print("No annotations found yet. Run _annotate.py first.")

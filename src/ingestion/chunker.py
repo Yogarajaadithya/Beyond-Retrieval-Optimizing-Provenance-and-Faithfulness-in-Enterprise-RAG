@@ -26,6 +26,55 @@ load_dotenv()
 
 
 # ---------------------------------------------------------------------------
+# LlamaParse item-text extraction
+# ---------------------------------------------------------------------------
+# LlamaParse leaves `value` EMPTY for several item types and puts the content
+# only in `md`. Reading `value` alone silently drops that content at ingestion —
+# measured at 16% of items / 151k chars on corpus 1 and 12% / 55k chars on
+# corpus 2, including 184 + 79 `list` items. In policy documents bulleted lists
+# are where the obligations live ("must", "shall", eligibility, prohibitions),
+# so this was a material loss. PageIndex was unaffected (it reads the PDF
+# directly), which made the cross-paradigm comparison asymmetric.
+# Fix: fall back to `md` for CONTENT types; keep excluding page furniture
+# (header/footer) and image captions (known LlamaParse noise).
+_MD_FALLBACK_TYPES = {"list", "table", "text", "paragraph", "heading", "title"}
+_MD_EXCLUDED_TYPES = {"header", "footer", "image", "link"}
+
+_MD_TABLE_PIPE = re.compile(r"\s*\|\s*")
+_MD_LEADING = re.compile(r"^[ \t]*(?:[*\-+•]|\d+[.)]|#{1,6}|>)+[ \t]*", re.M)
+_MD_EMPHASIS = re.compile(r"(\*\*|__|\*|_|`|~~)")
+_MD_TABLE_RULE = re.compile(r"^[\s|:\-]+$", re.M)
+_MD_HTML = re.compile(r"</?[a-zA-Z][^>]*>")
+
+
+def strip_markdown(md: str) -> str:
+    """Flatten LlamaParse markdown to clean prose for embedding/BM25."""
+    t = _MD_HTML.sub("", md or "")
+    t = _MD_TABLE_RULE.sub(" ", t)
+    t = _MD_LEADING.sub("", t)
+    t = _MD_TABLE_PIPE.sub(" ", t)
+    t = _MD_EMPHASIS.sub("", t)
+    return re.sub(r"[ \t]+", " ", t).strip()
+
+
+def item_text(item) -> str:
+    """Usable text for a PageItem: `value`, falling back to `md` for content types.
+
+    Returns "" for page furniture (header/footer) and images, which carry no
+    retrievable content and previously polluted results as caption noise.
+    """
+    value = (getattr(item, "value", "") or "").strip()
+    if value:
+        return value
+    itype = (getattr(item, "type", "") or "").lower()
+    if itype in _MD_EXCLUDED_TYPES:
+        return ""
+    if itype in _MD_FALLBACK_TYPES or not itype:
+        return strip_markdown(getattr(item, "md", "") or "")
+    return ""
+
+
+# ---------------------------------------------------------------------------
 # Data models
 # ---------------------------------------------------------------------------
 
@@ -180,11 +229,11 @@ class Chunker:
                     if buffer:
                         flush()
                         buffer.clear()
-                    current_section = item.value
+                    current_section = item_text(item)
                     current_section_level = item.level
                     current_start_page = page.page_number
                 else:
-                    text = self.cleaner.clean(item.value)
+                    text = self.cleaner.clean(item_text(item))
                     if text:
                         buffer.append(text)
 
@@ -397,7 +446,7 @@ class Chunker:
 
     def _page_to_text(self, page: PageDocument) -> str:
         """Concatenate all text items on a page into a single string."""
-        parts = [item.value for item in page.items if item.value.strip()]
+        parts = [t for t in (item_text(item) for item in page.items) if t.strip()]
         return "\n".join(parts)
 
 

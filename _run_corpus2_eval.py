@@ -30,17 +30,19 @@ from src.validation.citation_validator import validate_citations
 load_dotenv()
 
 TEST = "data/test_set/test_questions_corpus2.json"
+TOP_K = 5          # retrieval budget; overridden by --top-k
+CANDIDATE_K = 10   # pre-rerank candidate pool; overridden by --candidate-k
 OUT = "results/corpus2_eval.json"
 
 llm = AzureOpenAI(api_key=os.getenv("AZURE_OPENAI_API_KEY"),
                    api_version=os.getenv("AZURE_OPENAI_API_VERSION"),
                    azure_endpoint=os.getenv("AZURE_OPENAI_API_BASE"),
-                   timeout=120, max_retries=2)
+                   timeout=120, max_retries=6)
 DEP = os.getenv("AZURE_OPENAI_DEPLOYMENT_NAME", "gpt-5.4")
 
 
 def retrieve_normal(pipe, q):
-    res = pipe.retrieve(q, top_k=5)
+    res = pipe.retrieve(q, top_k=TOP_K)
     ctx = "\n---\n".join(
         f"[Source {i}]\nDocument: {s.doc_name}\nPage: {s.page_number} | Section: {s.section}\nText: {s.text}\n"
         for i, s in enumerate(res.sources, 1))
@@ -62,7 +64,7 @@ def retrieve_graph(pipe, q):
 
 
 def retrieve_pageindex(pipe, q):
-    res = pipe.retrieve(q, top_k=5)
+    res = pipe.retrieve(q, top_k=TOP_K)
     ctx = "\n---\n".join(
         f"[Source {i}]\nDocument: {s.doc_name}\nSection: {s.section}\nPages: {s.start_page}-{s.end_page}\nText: {s.text}\n"
         for i, s in enumerate(res.sources, 1))
@@ -137,9 +139,23 @@ def aggregate(per_q):
 
 
 def main():
+    global TEST, OUT, TOP_K, CANDIDATE_K
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--test", default=TEST, help="test-set JSON path")
+    ap.add_argument("--out", default=OUT, help="results JSON path")
+    ap.add_argument("--collection", default=None, help="override Qdrant collection (Normal)")
+    ap.add_argument("--bm25", default="data/processed/chunks_corpus2.json", help="BM25 chunks file")
+    ap.add_argument("--modes", default="Normal,Graph,PageIndex", help="comma-separated modes to run")
+    ap.add_argument("--top-k", type=int, default=5, dest="top_k")
+    ap.add_argument("--candidate-k", type=int, default=10, dest="candidate_k")
     args = ap.parse_args()
+    TEST, OUT = args.test, args.out
+    if args.collection:
+        os.environ["QDRANT_COLLECTION"] = args.collection
+    want = {m.strip() for m in args.modes.split(",")}
+    TOP_K, CANDIDATE_K = args.top_k, args.candidate_k
+    print(f"retrieval budget: top_k={TOP_K} candidate_k={CANDIDATE_K}")
 
     questions = json.loads(open(TEST, encoding="utf-8").read())["questions"]
     if args.limit:
@@ -151,24 +167,28 @@ def main():
     from src.pageindex_rag.pipeline import PageIndexPipeline
 
     results = {}
-    # Normal (full pipeline, matches corpus-1 v2 head-to-head)
-    normal = NormalRAGPipeline(use_dense=True, use_bm25=True, use_fusion=True, use_reranker=True,
-                                bm25_chunks_path="data/processed/chunks_corpus2.json")
-    results["Normal"] = eval_mode("Normal", normal, retrieve_normal, questions)
-    _save(results, questions)
-    # Graph (full stack + metadata-boost fix, corpus-2 only)
-    graph = GraphRetriever(metadata_boost=True)
-    results["Graph"] = eval_mode("Graph", graph, retrieve_graph, questions)
-    try: graph.close()
-    except Exception: pass
-    _save(results, questions)
-    # PageIndex (full depth, corpus-2 trees)
-    pageindex = PageIndexPipeline(tree_dir="data/pageindex_corpus2", docs_root="data/document2")
-    results["PageIndex"] = eval_mode("PageIndex", pageindex, retrieve_pageindex, questions)
-    _save(results, questions)
+    if "Normal" in want:
+        # Normal (full pipeline, matches corpus-1 v2 head-to-head)
+        normal = NormalRAGPipeline(use_dense=True, use_bm25=True, use_fusion=True, use_reranker=True,
+                                    candidate_k=CANDIDATE_K, final_top_k=TOP_K,
+                                    bm25_chunks_path=args.bm25)
+        results["Normal"] = eval_mode("Normal", normal, retrieve_normal, questions)
+        _save(results, questions)
+    if "Graph" in want:
+        # Graph (full stack + metadata-boost fix, corpus-2 only)
+        graph = GraphRetriever(top_k=TOP_K, metadata_boost=True)
+        results["Graph"] = eval_mode("Graph", graph, retrieve_graph, questions)
+        try: graph.close()
+        except Exception: pass
+        _save(results, questions)
+    if "PageIndex" in want:
+        # PageIndex (full depth, corpus-2 trees)
+        pageindex = PageIndexPipeline(tree_dir="data/pageindex_corpus2", docs_root="data/document2")
+        results["PageIndex"] = eval_mode("PageIndex", pageindex, retrieve_pageindex, questions)
+        _save(results, questions)
 
     print("\n" + "=" * 70)
-    for mode in ("Normal", "Graph", "PageIndex"):
+    for mode in [m for m in ("Normal", "Graph", "PageIndex") if m in results]:
         m = aggregate(results[mode])
         print(f"{mode:<10} acc={m['accuracy']:.2f} ({m['correct']}/{m['n']})  abstain={m['abstention_rate']:.2f}  "
               f"GREEN={m['green_rate']}  RED={m['red_rate']}  Hit@5={m['retrieval_hit_at_5']}  "
@@ -177,7 +197,8 @@ def main():
 
 
 def _save(results, questions):
-    out = {"benchmark": "test_questions_corpus2.json (Nestlé, 62 Q)",
+    out = {"benchmark": TEST,
+           "model": DEP,
            "n": len(questions),
            "aggregate": {m: aggregate(r) for m, r in results.items()},
            "per_question": results}

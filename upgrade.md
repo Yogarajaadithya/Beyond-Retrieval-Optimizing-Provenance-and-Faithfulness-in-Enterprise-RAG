@@ -1708,4 +1708,90 @@ Answering the last open professor recommendation (*"add another corpus or the wo
 
 Finding: [[2026-07-08_corpus-switch-bm25-and-graph-metadata-fix]]. **Not yet committed at time of writing** (commit pending).
 
+---
+
+### 2026-07-14 — Azure model switch: gpt-5.4 retired → gpt-5.1 + streaming-corpus bug fix
+
+**gpt-5.4 deployment returned 404 DeploymentNotFound** — Azure retired it on the `assistant-genai` resource. Probed the resource's deployment list: gpt-5.1 IS available but behind the **legacy deployment name `gpt-4o`** (Azure resolves the *deployment name*, not the model name — so asking for `"gpt-5.1"` also 404s). Fix = one line in `.env`: `AZURE_OPENAI_DEPLOYMENT_NAME=gpt-4o` (verified end-to-end: `r.model = gpt-5.1-2025-11-13`). No code changes — every call site already reads that env var; `"gpt-5.4"` was only ever a fallback default. Embeddings unaffected (separate endpoint). **Deep compatibility check** (empirical, not assumed): gpt-5.1 accepts `temperature` (0.0–0.7), rejects nothing we use, no `max_tokens` anywhere in the code, tiktoken resolves `gpt-4o` natively, streaming + citation format + abstention all verified. The one real gap: **4 files hardcode gpt-5.4 cost rates** ($0.005/$0.015 per 1K; true gpt-5.1 is $0.00125/$0.01) — left unchanged pending decision (would shift Rec 6 cost numbers). **Thesis implication**: all existing numbers are gpt-5.4 → unreproducible; keep + note in Limitations; new runs labelled gpt-5.1. Memory [[project-azure-model-switch-20260714]].
+
+**Streaming-corpus bug** (pre-existing, from the 2026-07-08 corpus-switch work): `query.py:478` (the `/query/stream` Graph branch) called `_run_graph(question, top_k, tracker)` **without `request.corpus`**, so streamed Graph queries always hit corpus 1 — i.e. the chat UI's Nestlé+Graph silently returned Faculty Handbook answers. Normal/PageIndex streaming branches passed corpus correctly; only Graph was broken. **Fixed**: added `request.corpus`. Verified all 6 mode×corpus combos end-to-end on gpt-5.1 (incl. corpus-2 Graph metadata-boost live: "issuing department → Group Legal and Compliance").
+
+---
+
+### 2026-07-18 — Corpus-2 v2 stress eval (fresh 100-Q, gpt-5.1): over-abstention dominates; structure-dependence reproduces
+
+Robustness test: does the corpus-2 result hold on a **different** question set? Built a second, fully-independent 100-Q corpus-2 benchmark and re-ran all 3 modes on gpt-5.1.
+
+**Build** ([`_build_corpus2_v2.py`](_build_corpus2_v2.py)): fresh mine of **325 verified facts** (excluding every quote used by the first set + excluding front-matter trivia) → no-duplicate authoring (each category prompt carried the existing 22 Qs as a forbidden list) → deterministic verify + token-Jaccard dedup gate (25 rejected: 17 reused-anchor, 4 near-dup, 4 unverifiable). Final `data/test_set/test_questions_corpus2_v2.json` = **100 Q, 9 cats, all 11 docs, 0 overlap**, every answerable anchor an exact substring.
+
+**Eval** ([`_run_corpus2_eval.py`](_run_corpus2_eval.py) `--test`/`--out`; resumed via [`_resume_corpus2_v2.py`](_resume_corpus2_v2.py) after an Azure-overload window poisoned 14 Normal rows — resilient client max_retries=6 + auto re-run of stragglers; 0 errors final). **PageIndex 60 / Normal 55 / Graph 54** (`results/corpus2_v2_eval_gpt51.json`).
+
+~~**The dominant story is over-abstention, NOT the ranking.**~~ ⚠️ **RETRACTED 2026-07-22** — see [[2026-07-22_errata-retrieval-metric-and-overabstention]]. The over-abstention reading was inferred from *page-level* `hit_rank` (±1 page), which does not establish that the *chunk* passed to the model contained the fact. Chunk-level verification: **11 of 83 answerable refusals had the gold anchor in context; 72 of 83 did NOT** — the refusals were overwhelmingly **correct**. The 12-Q "fairness read" displayed the test set's `verbatim_source_text` (proof the anchor exists in the *document*) and never checked the retrieved context, so it could not catch this. NV2-010 is in fact the cleanest counter-example: Normal/Graph lacked the anchor and refused; PageIndex had it and answered. **Real bottleneck = retrieval precision (right page, wrong chunk).** The questions remain fair; the causal claim is withdrawn.
+
+**Robust across fresh set + new model**: PageIndex **cross-doc collapse 1/11** (worst type again — structure-dependence holds); **synthesis ceiling** multi-hop 2/1/2; faithfulness GREEN 81–98%/RED ≤1%; unanswerable 11/11 all; cost/latency ordering unchanged. **Honesty point**: the first corpus-2 "Normal 84 wins" was partly propped up by trivia Qs favouring metadata lookup; strip them and the three converge — the structure-dependence conclusion is the robust claim, not any fixed ranking. **Caveats recorded**: model change, harder auto-authored set with mild fact-redundancy, high abstention. Kept as a **labelled gpt-5.1 table, never merged with gpt-5.4**. Finding: [[2026-07-18_corpus2-v2-stress-eval-gpt51]].
+
+---
+
+### 2026-07-18 (same session) — Corpus-2 ablation (14 configs, gpt-5.1): the corpus-1 battery reproduced; four structure-dependence reversals
+
+Replicated the corpus-1 ablation for corpus 2 (Professor's "same tests for corpus 2" directive). Made [`experiment_manager.py`](src/evaluation/experiment_manager.py) **corpus-aware** — added `--corpus`/`--test`/`--out` flags + a `CORPUS_CFG` dict routing Qdrant collection / Neo4j DB (env) + BM25 file / PageIndex tree_dir+docs_root / Graph metadata_boost (config-injected); **corpus 1 behaviour unchanged by default** (verified: corpus-1 result files untouched). Ran `--all --corpus corpus2` on the v2 100-Q set, gpt-5.1, resilient client (max_retries=6) + per-config incremental save. **14 configs, 1,400 questions, 0 errors.** Output `results/ablation_results_corpus2.json` + `comparison_table_corpus2.csv`.
+
+**Four cross-corpus reversals (C2 gpt5.1 / C1 gpt5.4), all reinforcing structure-dependence:**
+1. **PageIndex depth ladder goes FLAT** — shallow 64 ≈ medium 61 ≈ full 63 (C2) vs monotone 83<88<91 (C1). Cleanest ablation proof of the degenerate-tree diagnosis.
+2. **Normal ladder INVERTS** — bm25-only **62** > dense-only **49** (C2), the exact opposite of C1 (12 vs 73); the full pipeline (fusion/reranker/hierarchical 53–56) doesn't beat bm25-only. Flat docs → lexical retrieval wins.
+3. **full_context stuffing WINS C2 (72, top score, lowest abstain 0.22)** vs near-worst on C1 (56). "Why not long context?" is **corpus-size-dependent** — refuted for large corpora, best option for a small flat one.
+4. **Graph chunk-direct is the one load-bearing pillar on BOTH** — entity-only 28→+chunk 55 (C2), 27→67 (C1); PPR/floor add nothing either time.
+
+**Compression caveat**: everything except full-context (72) and entity-only (28) clusters 49–64 on C2 vs C1's 12–91 spread — gpt-5.1 over-abstention (abstention tracks inversely with accuracy across the table). Lead with the *relative* reversals, not absolute scores. Cost ~$38 is on the old gpt-5.4 constants (over-counts). Finding: [[2026-07-21_corpus2-ablation-gpt51]].
+
+**Corpus-2 parity #3 (significance) + #5 (cost/latency) — DONE same session ($0, on saved data):**
+- **#3** ([`_significance_tests.py --corpus corpus2`](_significance_tests.py) — made corpus-aware; corpus 1 unchanged): paired McNemar/Wilcoxon/bootstrap → `results/significance_tests_corpus2.json`. **Statistically confirms the four reversals**: no paradigm sig. beats another (Normal 55 ≈ Graph 54 ≈ PageIndex 60, p≥0.42 — vs corpus-1 PageIndex sig. best); **bm25-only sig. beats dense-only (+0.13, p=0.007)**; **full-context sig. beats Normal & Graph (p<0.001)** (inverse of corpus 1); chunk-direct the one sig. Graph pillar (+0.26, p<0.001, transfers); PageIndex depth n.s. (flat); latency all sig.
+- **#5** ([`_cost_analysis_corpus2.py`](_cost_analysis_corpus2.py) — new script, corpus-1 untouched; **correct gpt-5.1 rates** $0.00125/$0.01 per 1K): 3 Pareto plots `results/cost_*_corpus2.png` + `cost_analysis_numbers_corpus2.json`. Cost/q Normal $0.0024 / Graph $0.0022 / PageIndex $0.0054. **Type-router (oracle) 68/100 at −43% cost / −35% latency vs always-PageIndex — +8pp vs corpus-1's +4pp**, because no single paradigm dominates the flat corpus so per-type routing pays off more. Both documented in the ablation finding [[2026-07-21_corpus2-ablation-gpt51]].
+
+**Remaining for corpus-2 parity**: #9 continuous score SKIPPED (corpus 1 never had a real continuous-score result — only synthetic functional-test); human annotation (done 2026-07-22, below). **Then the corpus-1 gpt-5.1 re-run** for a same-model comparison.
+
+---
+
+### 2026-07-22 — Corpus-2 human annotation (Prof Rec 2): the gpt-5.1 judge validated → corpus-2 parity COMPLETE
+
+The last piece of corpus-2 test parity, and more consequential than a routine replication: corpus 1's validation covered the **retired gpt-5.4** judge, leaving the **gpt-5.1** judge behind every corpus-2 number formally unvalidated.
+
+**Pipeline**: all 6 annotation scripts made corpus-aware via `--corpus` (corpus 1 untouched by default). Stage 0 regenerated **300** answers (100 Q × 3 modes) on corpus-2 stores + gpt-5.1 with hidden answer key; Stage 1–2 independently verified **610 claims** (609 usable) by re-retrieving evidence for each *claim text* over the full corpus + gpt-5.1 ×3 self-consistency → **477 GREEN / 110 YELLOW / 22 RED**, 17 disagreements (2.8%); Stage 3 built blind queues + a stratified **119**-item citation subset (all 22 RED + all 17 disagreements + 61 YELLOW + 36 GREEN); Stage 4 the human (`yogi`) graded **300 + 119** blind; Stage 5 computed agreement.
+
+**Results** (`results/human_annotation_agreement_corpus2.json`):
+- **Correctness judge 93.7%** (n=300) — F1 CORRECT 0.966 / INCORRECT 0.965 / **PARTIAL 0.558**.
+- **Citation verifier 85.8% population-adjusted** (75.6% raw on the deliberately-hard stratified sample) — GREEN 91.7% / YELLOW 57.4% / **RED 100% (22/22)**.
+- **vs corpus 1** (gpt-5.4): 94.3% / 88.9%. **Essentially identical → the model-retirement hole is CLOSED**: both judges independently human-validated, across two corpora and two models.
+- **Not reported as headline**: "LLM citation judge vs human = 52.1%" (corpus 1's analogue was 50.4%, likewise excluded) — confounded because the human graded *verifier-located* evidence, not the source the original answer cited, and the subset was stratified on the verifier's verdicts. Recorded openly in the finding.
+- **Notable**: RED 100% → hallucination detection is trustworthy (the core promise of Contribution 2). PARTIAL 0.429→0.558 and YELLOW 26.3→57.4% improved but remain the weakest class — now a **two-corpus, two-model confirmed pattern**.
+- **Caveat**: 1 annotator → no Cohen's Kappa (identical outstanding gap on both corpora).
+
+**Engineering lesson recorded**: Stage 0 originally saved only at the very end with no per-item timeout; under Azure instability it hung twice and lost ~180 in-memory items each time. Hardened with a **200s per-item timeout + incremental save + resume** (deterministic `HA-` ids keyed on `(mode, question_id)`). The rebuilt run absorbed 5 timeouts and a single re-invocation resumed and filled all 5 → clean 300/300. Same lesson as the earlier ablation data-loss incident: **long LLM batches must save incrementally and be resumable.**
+
+Finding: [[2026-07-22_corpus2-human-annotation-gpt51]]. **Corpus-2 test parity is now COMPLETE** (eval, ablation, significance, cost/latency, per-type, Hit@5, G/Y/R, abstention, human validation). Remaining: corpus-1 gpt-5.1 re-run + 2nd-annotator Kappa.
+
+---
+
+### 2026-07-23 — CHUNKER INGESTION BUG (root cause of corpus-2's low scores) + corpus-1 model-controlled re-run
+
+**The big one.** Root-caused the 2026-07-22 erratum. The erratum said "bottleneck = retrieval precision (right page, wrong chunk)"; a deterministic diagnostic ([`_diagnose_retrieval_precision.py`](_diagnose_retrieval_precision.py)) found it one level deeper: **19 of 89 corpus-2 answerable questions (21%) had their gold anchor in NO indexed chunk at all** — an *ingestion* bug, not retrieval.
+
+**The bug**: [`chunker.py`](src/ingestion/chunker.py) read text via **`item.value` only**. LlamaParse leaves `value` empty for some item types and puts content in **`md`** → those items were silently dropped. Scale: corpus 2 = 227/1821 items (12%, 55k chars, **79 lists + 6 tables**); corpus 1 = 484/2962 (16%, **151k chars, 184 lists + 15 tables**). Bulleted lists are where policy obligations live. **PageIndex unaffected** (reads PDF directly) → the 3-mode comparison had been asymmetric.
+
+**The fix**: `item_text()` + `strip_markdown()` md-fallback (keep list/table/text/heading, drop header/footer/image/link noise). Wired into all 3 chunker text paths. **Corpus 2 evidence coverage 76%→97%**, chunks 376→417, 18/19 lost anchors recovered, anchor-recall@5 62%→74%.
+
+**Honesty point**: corpus-1 coverage was **100% before AND after** the fix (despite losing more content) — its v2 questions were authored from already-indexed Neo4j dumps, so never probed the dropped material. The bug is real for both indexes; only corpus 2's test set exposed it. (Corrects an earlier over-strong claim that PageIndex's corpus-1 lead was distorted — index handicapped, but corpus-1 numbers not affected.)
+
+**Re-ingest (NEW stores only; published untouched)**: [`_reingest_corpus2_fixed.py`](_reingest_corpus2_fixed.py) → Qdrant `nestle_corpus2_fixed` (417 pts) + `chunks_corpus2_fixed.json`; [`_reingest_graph_corpus2fixed.py`](_reingest_graph_corpus2fixed.py) → Neo4j `corpus2fixed` (11 docs, 417 chunks, **2073 entities** vs published 2461 — fewer, because lists yield fewer named entities).
+
+**top_k sweep** (fixed index, Normal): k5=63 → k10=69 → k15=72 → k20=72 (plateau; cost $0.70→$2.12). **k=15 = operating point.** Sub-finding: retrieval budget arithmetically caps synthesis — of 22 two-anchor Qs, both facts in-context only 4/22 at k=5, 10/22 at k=15.
+
+**FAIR fixed-index/k=15 corpus-2 3-mode table (gpt-5.1)**: **Normal 55→72 (+17), PageIndex 60→66 (+6), Graph 54→58 (+4).** Accuracy AND faithfulness rose together (RED ≤0.7%), zero prompt changes. Gain attribution: Normal gets both fixes; PageIndex's +6 is pure budget (already saw content); Graph +4 structural (lists→few entities). **Ranking FLIPS: Normal now clearly wins corpus 2** — the earlier PageIndex-on-top was a bug artifact → strengthens structure-dependence. Multi-hop/cross-doc barely moved even with both facts present → **genuine synthesis ceiling** (deep-research names it the "compositionality gap"; fixes = decomposition/Self-Ask/IRCoT, no-fine-tuning, deferred). Finding: [[2026-07-23_corpus2-ingestion-bug-and-retrieval-fix]].
+
+**Corpus-1 v2 re-run on gpt-5.1 (model-controlled)** — same set, same ORIGINAL index, same top_k=5, only model changes vs its gpt-5.4 baseline. [`_run_routing_eval.py --out …_gpt51.json`](_run_routing_eval.py) (added `--out`; original gpt-5.4 file untouched, 2026-06-04). **Normal 77→79, Graph 78→77, PageIndex 91→84** (barely moves; PageIndex −7 from abstention 10→15, gpt-5.1 more conservative on broad tree-sections). PageIndex synthesis dominance model-robust (multi_hop 11→11, cross_doc 10→9). **Payoff — same-model cross-corpus comparison**: PageIndex tops corpus 1 (84), Normal tops corpus 2 (72) → **the ranking flip survives the model confound**, the single strongest structure-dependence result. Config caveat: corpus 1 = orig index/k=5, corpus 2 = fixed index/k=15; flip holds directionally. Finding: [[2026-07-23_corpus1-gpt51-model-controlled-eval]].
+
+**Two code bugs fixed** ([[2026-07-23_two-ingestion-and-pageindex-bugs]]): (1) chunker md-drop (above); (2) `PageIndexPipeline()` default `docs_root=data/documents` → renamed dir → any bare instantiation crashed; fixed to `data/document1`.
+
+**End of plan. Last reviewed:** 2026-07-23.
+
 **End of plan. Last reviewed:** 2026-07-08.

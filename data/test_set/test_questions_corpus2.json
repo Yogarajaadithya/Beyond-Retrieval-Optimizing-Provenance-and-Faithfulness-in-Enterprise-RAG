@@ -3,16 +3,16 @@
     {
       "id": "NQ-001",
       "category": "local_fact",
-      "question": "What is the issuing department for the Nestlé Code of Business Conduct (EN, 2025)?",
-      "expected_answer": "Group Legal and Compliance",
+      "question": "According to the Nestlé Code of Business Conduct, what is prohibited against anyone who makes a report in good faith?",
+      "expected_answer": "Retaliation is strictly prohibited.",
       "source": {
         "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
-        "page_number": 2,
+        "page_number": 11,
         "section": ""
       },
-      "verbatim_source_text": "Issuing department Group Legal and Compliance",
+      "verbatim_source_text": "Retaliation against anyone who makes a report in good faith is strictly prohibited. Knowingly reporting false or misleading information is unacceptable and subject to disciplinary action. It may also lead to civil or criminal action.",
       "difficulty": "easy",
-      "rationale": "This asks for a single named department stated directly in one place in the document."
+      "rationale": "rebalanced: substantive replacement for a front-matter-metadata question. This asks for a single explicit prohibition stated directly in one sentence of the policy."
     },
     {
       "id": "NQ-002",
@@ -31,16 +31,16 @@
     {
       "id": "NQ-003",
       "category": "local_fact",
-      "question": "Who approved the Nestlé Human Rights Policy (June 2023)?",
-      "expected_answer": "Executive Board of Nestlé S.A.",
+      "question": "According to Nestlé’s Human Rights Policy, what does the company have in place to assess, address, and transparently report actual and potential human rights risks across its value chain?",
+      "expected_answer": "Due diligence processes.",
       "source": {
         "doc_name": "Nestlé Human Rights Policy (June 2023)",
-        "page_number": 2,
+        "page_number": 4,
         "section": ""
       },
-      "verbatim_source_text": "Approver Executive Board of Nestlé S.A.",
+      "verbatim_source_text": "We have due diligence processes in place to assess, address and report transparently on actual and potential human rights risks across our value chain in line with the UNGPs. Our <u>salient issue action plans</u> articulate our strategy for assessing, addressing, monitoring and reporting on each human rights-related issue we identified as salient, defining what we need to do across our value chain, as well as what collective action can be taken.",
       "difficulty": "easy",
-      "rationale": "This is a straightforward approver lookup from one document header."
+      "rationale": "rebalanced: substantive replacement for a front-matter-metadata question. This asks for a single explicit fact stated directly in one sentence of the policy."
     },
     {
       "id": "NQ-004",
@@ -73,16 +73,16 @@
     {
       "id": "NQ-006",
       "category": "local_fact",
-      "question": "What is the issuing department for The Nestlé Human Resources Policy (Sept 2012)?",
-      "expected_answer": "Human Resources",
+      "question": "According to The Nestlé Human Resources Policy, who has the prime responsibility for building and sustaining an environment?",
+      "expected_answer": "Line managers.",
       "source": {
         "doc_name": "The Nestlé Human Resources Policy (Sept 2012)",
-        "page_number": 2,
+        "page_number": 4,
         "section": ""
       },
-      "verbatim_source_text": "Issuing departement Human Resources",
+      "verbatim_source_text": "Line managers have the prime responsibility for building and sustaining an environment where people have a sense of personal commitment to their work and give their best to ensure our Company’s success. They care for and develop the leaders of tomorrow.",
       "difficulty": "easy",
-      "rationale": "This is a direct document-metadata fact from one location."
+      "rationale": "rebalanced: substantive replacement for a front-matter-metadata question. This asks for a directly stated responsible party from a single sentence in the policy."
     },
     {
       "id": "NQ-007",
@@ -171,16 +171,16 @@
     {
       "id": "NQ-013",
       "category": "relational",
-      "question": "Which department issued the Nestlé Code of Business Conduct (EN, 2025)?",
-      "expected_answer": "Group Legal and Compliance",
+      "question": "According to the Nestlé Code of Business Conduct, what standards are suppliers and business partners expected to follow in relation to Nestlé's own ethical practices?",
+      "expected_answer": "They are expected to follow equivalent standards of ethical practice.",
       "source": {
         "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
-        "page_number": 2,
+        "page_number": 8,
         "section": ""
       },
-      "verbatim_source_text": "Issuing department Group Legal and Compliance",
+      "verbatim_source_text": "Our suppliers and business partners are expected to follow equivalent standards of ethical practice as set out in the Nestlé Responsible Sourcing Core Requirements and our Corporate Business Principles.",
       "difficulty": "easy",
-      "rationale": "This asks for the relationship between the Code of Business Conduct and its issuing department."
+      "rationale": "rebalanced: substantive replacement for a front-matter-metadata question. This asks about the relationship between suppliers/business partners and the ethical standards they are expected to follow under the policy."
     },
     {
       "id": "NQ-014",
@@ -758,16 +758,16 @@
     {
       "id": "NQ-051",
       "category": "local_fact",
-      "question": "Under what identifier is The Nestlé Policy on Environmental Sustainability registered?",
-      "expected_answer": "GI-14.000.",
+      "question": "According to The Nestlé Policy on Environmental Sustainability, what does Nestlé call its approach to creating value for shareholders and society?",
+      "expected_answer": "Creating Shared Value (CSV)",
       "source": {
         "doc_name": "The Nestlé Policy on Environmental Sustainability",
-        "page_number": 2,
+        "page_number": 3,
         "section": ""
       },
-      "verbatim_source_text": "This policy is also registered as GI-14.000.",
+      "verbatim_source_text": "At Nestlé, the recognised world’s leading Nutrition, Health and Wellness company, we believe that to be successful over the long-term we need to create value for our shareholders and for society as a whole. We call this Creating Shared Value (CSV). As an essential prerequisite for CSV we not only have to comply with all applicable legal requirements and The Nestlé Corporate Business Principles but also ensure that the principle of sustainable development is embedded in our activities, brands and products.",
       "difficulty": "easy",
-      "rationale": "This asks for a specific document identifier explicitly stated on page 2."
+      "rationale": "rebalanced: substantive replacement for a front-matter-metadata question. This asks for a named definition explicitly stated in one sentence on page 3."
     },
     {
       "id": "NQ-052",
@@ -814,16 +814,16 @@
     {
       "id": "NQ-055",
       "category": "local_fact",
-      "question": "Which department issued the Nestlé Quality Policy document?",
-      "expected_answer": "Corporate Quality Management.",
+      "question": "According to the Nestlé Quality Policy, what does the policy define quality as in terms of scope across operations?",
+      "expected_answer": "Quality is end-to-end.",
       "source": {
         "doc_name": "Nestlé Quality Policy (March 2017)",
-        "page_number": 2,
+        "page_number": 3,
         "section": ""
       },
-      "verbatim_source_text": "Issuing department Corporate Quality Management",
+      "verbatim_source_text": "Quality is End-to-End",
       "difficulty": "easy",
-      "rationale": "This asks for a specific document fact explicitly stated on page 2."
+      "rationale": "rebalanced: substantive replacement for a front-matter-metadata question. This asks for a direct definition stated explicitly in one place in the policy."
     },
     {
       "id": "NQ-056",
@@ -926,16 +926,16 @@
     {
       "id": "NQ-063",
       "category": "local_fact",
-      "question": "Who is the target audience for the Nestlé Code of Business Conduct (EN, 2025)?",
-      "expected_answer": "All employees",
+      "question": "According to the Nestlé Code of Business Conduct, what type of reporting relationship is not allowed when it involves family members, partners, or close associates?",
+      "expected_answer": "A direct reporting relationship is not allowed.",
       "source": {
         "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
-        "page_number": 2,
+        "page_number": 22,
         "section": ""
       },
-      "verbatim_source_text": "Target audience All employees",
+      "verbatim_source_text": "Direct reporting relationship between family members, partners and close associates is not allowed. Indirect reporting lines must be declared and assessed on a case-by-case basis.",
       "difficulty": "easy",
-      "rationale": "This asks for a single explicit field value stated on the document metadata page."
+      "rationale": "rebalanced substantive local_fact. This asks for a specific prohibited conflict-of-interest arrangement stated directly in one sentence."
     },
     {
       "id": "NQ-064",
@@ -954,16 +954,16 @@
     {
       "id": "NQ-065",
       "category": "local_fact",
-      "question": "According to the Nestlé Human Rights Policy (June 2023), what groups are included in the target audience?",
-      "expected_answer": "Public; all employees",
+      "question": "According to Nestlé’s Human Rights Policy, who are human rights defenders?",
+      "expected_answer": "They are individuals or groups who act to promote, protect or strive for the protection and realization of human rights.",
       "source": {
         "doc_name": "Nestlé Human Rights Policy (June 2023)",
-        "page_number": 2,
+        "page_number": 3,
         "section": ""
       },
-      "verbatim_source_text": "Target audience Public; all employees",
+      "verbatim_source_text": "<sup>1</sup> Human rights defenders are individuals or groups who act to promote, protect or strive for the protection and realization of human rights and fundamental freedoms through peaceful means.",
       "difficulty": "easy",
-      "rationale": "This is a straightforward retrieval of the target audience line from the policy header information."
+      "rationale": "rebalanced: substantive replacement for a front-matter-metadata question. This asks for a direct definition stated explicitly in one sentence of the policy."
     },
     {
       "id": "NQ-066",
@@ -1206,21 +1206,21 @@
     {
       "id": "NQ-083",
       "category": "multi_hop_synthesis",
-      "question": "Which department issued both the Nestlé Code of Business Conduct and the Nestlé Human Rights Policy?",
-      "expected_answer": "Group Legal and Compliance.",
+      "question": "If a Nestlé employee is considering giving a cash gift to a third party during customary business occasions, what do Nestlé's policies indicate about whether this is allowed?",
+      "expected_answer": "It is not allowed. Even if gifts may be offered on customary business and cultural occasions, cash or cash equivalents must never be offered or accepted.",
       "source": {
-        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
-        "page_number": 2,
+        "doc_name": "Guidance on Nestlé's Commitment against Bribery and Corruption (Feb 2015)",
+        "page_number": 1,
         "section": ""
       },
-      "verbatim_source_text": "Issuing department Group Legal and Compliance",
-      "difficulty": "easy",
-      "rationale": "Requires combining the issuing-department facts from two separate documents to identify the common department.",
+      "verbatim_source_text": "Gifts offered to third parties (such as customers, distributors, vendors, service providers, government officials, doctors or other professionals) must be reasonable, modest and appropriate under the circumstances and must not create the appearance of improper influence or illegitimate advantage. Gifts should normally be offered only on customary business and cultural occasions and shall never include cash or cash equivalents.",
       "source_secondary": {
-        "doc_name": "Nestlé Human Rights Policy (June 2023)",
-        "page_number": 2
+        "doc_name": "Nestlé Code of Business Conduct (EN, 2025)",
+        "page_number": 23
       },
-      "verbatim_source_text_secondary": "Issuing department Group Legal and Compliance"
+      "verbatim_source_text_secondary": "* We discourage the exchange of gifts, entertainment and hospitality. * If cultural traditions or local practices warrant their exchange, use good judgment and make sure they are modest, reasonable and connected to a legitimate purpose. * Comply with your local policy and value limits and follow the rules for disclosing and registering gifts, entertainment and hospitality. If no such policy is available, our minimum requirements and the strictest local practice should be followed. * Never offer or accept any gift, entertainment or hospitality taking the form of cash, loans, **kickbacks** or other cash equivalents, regardless of their value.",
+      "difficulty": "easy",
+      "rationale": "rebalanced substantive multi-hop. Requires combining the general allowance for gifts on customary occasions with the separate prohibition on cash or cash-equivalent gifts."
     },
     {
       "id": "NQ-084",
